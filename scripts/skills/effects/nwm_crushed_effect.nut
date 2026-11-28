@@ -1,12 +1,12 @@
 // Crushed (applied by every mace hit with the reworked Bone Breaker perk,
 // see nwm/mace/hooks/skills/perks/perk_rf_bone_breaker.nut)
-// Per stack: -5 Melee Defense and -5 Initiative for the rest of the battle.
+// Per stack: -5 Melee Skill and -5 Initiative for the rest of the battle.
 // The maximum number of stacks is the highest maximum of all maces that hit the target (2H: 3, 1H: 5).
 this.nwm_crushed_effect <- ::inherit("scripts/skills/skill", {
 	m = {
 		Stacks = 0,
 		MaxStacks = 3,
-		MeleeDefensePerStack = 5,
+		MeleeSkillPerStack = 5,
 		InitiativePerStack = 5
 	},
 
@@ -14,7 +14,7 @@ this.nwm_crushed_effect <- ::inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "effects.nwm_crushed";
 		this.m.Name = "Crushed";
-		this.m.Description = "Bones have been cracked and joints battered. This character moves and defends noticeably worse for the rest of the battle.";
+		this.m.Description = "Bones have been cracked and joints battered. This character moves and strikes noticeably worse for the rest of the battle.";
 		this.m.Icon = "skills/nwm_crushed.png";		// gfx/skills
 		this.m.IconMini = "nwm_crushed_mini";		// shown above the HP bar (brushes/nwm_icons.brush)
 		this.m.Type = ::Const.SkillType.StatusEffect;
@@ -46,8 +46,8 @@ this.nwm_crushed_effect <- ::inherit("scripts/skills/skill", {
 			{
 				id = 10,
 				type = "text",
-				icon = "ui/icons/melee_defense.png",
-				text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("-" + this.m.MeleeDefensePerStack) + " [Melee Defense|Concept.MeleeDefense] per stack" + total(this.m.MeleeDefensePerStack))
+				icon = "ui/icons/melee_skill.png",
+				text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("-" + this.m.MeleeSkillPerStack) + " [Melee Skill|Concept.MeleeSkill] per stack" + total(this.m.MeleeSkillPerStack))
 			},
 			{
 				id = 11,
@@ -67,7 +67,7 @@ this.nwm_crushed_effect <- ::inherit("scripts/skills/skill", {
 
 	function onUpdate( _properties )
 	{
-		_properties.MeleeDefense -= this.m.MeleeDefensePerStack * this.m.Stacks;
+		_properties.MeleeSkill -= this.m.MeleeSkillPerStack * this.m.Stacks;
 		_properties.Initiative -= this.m.InitiativePerStack * this.m.Stacks;
 	}
 });

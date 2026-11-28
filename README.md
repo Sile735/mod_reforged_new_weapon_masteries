@@ -37,7 +37,7 @@ Ironbreaker) and **Executioner**.
 
 | Effect | Per stack | Duration | Notes |
 |---|---|---|---|
-| **Crushed** | −5 Melee Defense, −5 Initiative | Rest of the battle | Up to 5 stacks from one-handed maces, 3 from two-handed maces |
+| **Crushed** | −5 Melee Skill, −5 Initiative | Rest of the battle | Up to 5 stacks from one-handed maces, 3 from two-handed maces |
 | **Winded** | −3 Fatigue Recovery | Rest of the battle | Up to 5 stacks, one-handed maces only. **Removed when the character uses Recover** |
 
 Both show a small icon above the character's HP bar, and the icon flashes each time a stack is added.
@@ -48,7 +48,7 @@ Both show a small icon above the character's HP bar, and the icon flashes each t
 |---|---|
 | Concussive Strikes only | Head-hit dazes, cheaper attacks on Controlled targets (1H) or shockwave dazes when stunning (2H) |
 | Mastery only | Guaranteed stuns and Bear Down (1H); every hit Dazes, so Bear Down is on from the second hit (2H) |
-| Bone Breaker only | One-handed + shield anchor: Crushed and Winded stacks so allies hit more often |
+| Bone Breaker only | One-handed + shield anchor: Crushed and Winded stacks so the enemy hits less often and tires |
 | Concussive + Mastery | **Utility Stunner** (1H + shield): stun, +10 Melee Defense, cheaper follow-ups on stunned targets |
 | Mastery + Bone Breaker | **Big Bonk** (2H): every hit Dazes, every following hit ignores +15% armor |
 | Concussive + Bone Breaker | **Attrition Fighter**: dazes, Crushed and Winded stacks, built for long fights and bosses |
@@ -144,6 +144,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.2.5**
+- Crushed (Bone Breaker): **−5 Melee Skill** per stack instead of −5 Melee Defense (still −5 Initiative)
 
 **0.2.4**
 - Ironbreaker tooltip shortened: the attacks of opportunity / Rebuke rule now lives in the **Full Armor Break**

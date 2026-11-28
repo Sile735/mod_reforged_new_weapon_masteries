@@ -1,5 +1,5 @@
 // T7 Bone Breaker (rework of Reforged's perk)
-//  Core:       every mace hit adds a stack of Crushed (-5 Melee Defense, -5 Initiative, whole battle),
+//  Core:       every mace hit adds a stack of Crushed (-5 Melee Skill, -5 Initiative, whole battle),
 //              also against stun-immune enemies.
 //  One-handed: up to 5 Crushed stacks, and every hit also adds a stack of Winded (-3 Fatigue Recovery, up to 5).
 //  Two-handed: up to 3 Crushed stacks, and attacks on controlled targets ignore an additional 15% of armor.
