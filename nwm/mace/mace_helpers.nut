@@ -14,7 +14,7 @@
 //  T7 Bone Breaker       - payoff:   every hit adds Crushed (-Melee Defense, -Initiative, whole battle).
 //                                    1H: up to 5 Crushed stacks, and every hit also adds Winded (-Fatigue Recovery).
 //                                    2H: up to 3 Crushed stacks, guaranteed injury vs controlled targets,
-//                                    +20% damage vs stun-immune targets.
+//                                    one additional injury when injuring a stun-immune enemy.
 // =====================================================================================================
 
 ::NWM.Mace <- {
@@ -28,7 +28,6 @@
 	CrushedMaxStacks1H = 5,
 	CrushedMaxStacks2H = 3,
 	WindedMaxStacks = 5,				// 1H Bone Breaker
-	BoneBreakerStunImmuneDamageMult = 1.2,	// 2H: damage vs stun-immune targets
 
 	// Status effects that count as "controlled" (same list as Reforged's Bear Down)
 	ControlEffects = [
@@ -65,6 +64,12 @@
 	{
 		local effects = this.ControlEffects;
 		return _target.getSkills().getSkillsByFunction(@(_s) effects.find(_s.getID()) != null).len() != 0;
+	}
+
+	// Number of temporary injuries a character currently has (used to detect whether a hit injured it)
+	function countInjuries( _target )
+	{
+		return _target.getSkills().getAllSkillsOfType(::Const.SkillType.TemporaryInjury).len();
 	}
 
 	// ---- Effects

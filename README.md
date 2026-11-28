@@ -19,7 +19,7 @@ Currently reworked: **Mace**.
 |---|---|---|---|---|
 | 2 | **Concussive Strikes** | Head hits **Daze** for 1 turn | Bash and Knock Out cost **1 AP less** against **controlled** targets, and hits against them refund **25%** of the skill's Fatigue cost | When **Strike Down / Knock Over** stuns, **1 random adjacent enemy is Dazed** for 1 turn |
 | 4 | **Mace Mastery** | 25% less Fatigue, Bear Down, **100% stun** with Knock Out / Knock Over / Strike Down, no Polemace adjacency penalty (as in Reforged) | After you stun, **+10 Melee Defense** until your next turn | Attacks on **controlled** targets ignore **+15%** more armor |
-| 7 | **Bone Breaker** | Every hit adds **Crushed** for the whole battle – also on stun-immune enemies | Up to **5** Crushed stacks, and every hit also adds **Winded** (up to 5) | Up to **3** Crushed stacks. Hits on controlled targets **always injure** (once per target per turn). **+20% damage** vs stun-immune |
+| 7 | **Bone Breaker** | Every hit adds **Crushed** for the whole battle – also on stun-immune enemies | Up to **5** Crushed stacks, and every hit also adds **Winded** (up to 5) | Up to **3** Crushed stacks. Hits on controlled targets **always injure**. Injuring a **stun-immune** enemy inflicts **1 additional injury** (each once per target per turn) |
 
 **New status effects**
 - **Crushed:** -5 Melee Defense and -5 Initiative per stack, for the rest of the battle

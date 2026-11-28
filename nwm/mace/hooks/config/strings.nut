@@ -59,7 +59,7 @@ local getDescriptions = function()
 					Description = [
 						"Every hit applies a stack of [Crushed|Skill+nwm_crushed_effect] for the rest of the battle. Also works against targets that cannot be stunned.",
 						"One-handed: up to " + ::MSU.Text.colorPositive(M.CrushedMaxStacks1H) + " stacks of Crushed, and every hit also applies a stack of [Winded|Skill+nwm_winded_effect] (up to " + ::MSU.Text.colorPositive(M.WindedMaxStacks) + " stacks).",
-						"Two-handed: up to " + ::MSU.Text.colorPositive(M.CrushedMaxStacks2H) + " stacks of Crushed. Hits against " + controlled + " targets always inflict an [injury|Concept.InjuryTemporary] (once per target per turn). Deal " + pct(::Math.round((M.BoneBreakerStunImmuneDamageMult - 1) * 100)) + " more damage against targets that cannot be stunned."
+						"Two-handed: up to " + ::MSU.Text.colorPositive(M.CrushedMaxStacks2H) + " stacks of Crushed. Hits against " + controlled + " targets always inflict an [injury|Concept.InjuryTemporary] (once per target per turn). When you injure a target that cannot be [stunned|Skill+stunned_effect], inflict " + ::MSU.Text.colorPositive(1) + " additional [injury|Concept.InjuryTemporary] (once per target per turn)."
 					]
 				}]
 			})
