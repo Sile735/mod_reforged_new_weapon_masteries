@@ -62,7 +62,9 @@ Two-handed hammers were already the strongest hammers. The rework makes **one-ha
 worth playing without making two-handed hammers stronger. It does this without separate one-handed / two-handed
 riders: the rules themselves favor weapons that attack often and use Destroy Armor or Demolish Armor.
 
-A **Full Armor Break** = a hammer hit takes a head or body armor piece with at least **200 maximum durability** down to 0.
+A **Full Armor Break** = a hammer hit takes a head or body armor piece with at least **150 maximum durability** down to 0.
+That covers noble footmen and up, orc warriors, Fallen Knights and Heroes, the heavier Ancient Dead, brigand
+marauders and leaders - but not common brigands, goblins, militia or beasts (whose toughness is not an armor item).
 Lighter pieces, and pieces that were already at 0, don't count. It plays its own sound (an impact with a ringing bell).
 In game, "Full Armor Break" can be hovered in the Rattle and Ironbreaker tooltips.
 
@@ -126,7 +128,7 @@ Disarmed and Distracted targets now count as well.
   with a tooltip line. It flashes when the armor breaks, and the combat log says so. The discounted AP cost shows on the
   skill bar.
 - **Steadfast:** shown in the effect row and above the HP bar, flashes when a stack is added.
-- **Armor break sound:** every full break of a 200+ armor piece by a character with Rattle or Ironbreaker.
+- **Armor break sound:** every full break of a 150+ armor piece by a character with Rattle or Ironbreaker.
 - **Tooltips:** all perk descriptions are rewritten; Controlled, Crushed, Winded, Steadfast and every listed effect can
   be hovered.
 
@@ -142,6 +144,12 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.2.3**
+- Full Armor Break threshold lowered from 200 to **150** maximum durability, so the hammer perks also work in
+  mid-game fights (noble footmen, standard bearers, Reforged squires / heralds / marauders, elite Ancient Dead)
+- Armor break sound: about 5 dB louder, played a bit louder in game and 250 ms after the hit so it no longer
+  overlaps the regular hit sound
 
 **0.2.2**
 - Rattle: Steadfast is now also gained from hammer hits during the enemies' turns: attacks of opportunity and

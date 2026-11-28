@@ -24,7 +24,7 @@
 
 ::NWM.Hammer <- {
 	// ---- Numbers (all tunable here)
-	ArmorBreakMinDurability = 200,		// minimum maximum durability of an armor piece for a break to count
+	ArmorBreakMinDurability = 150,		// minimum maximum durability of an armor piece for a break to count
 	RattledMaxStacks = 2,				// Rattled: -3 Reach per stack (Reforged's ReachModifier)
 	SteadfastDamageTakenPerStack = 0.05,
 	SteadfastMaxStacks = 4,
@@ -35,7 +35,9 @@
 	IronbreakerFatigueMult = 0.5,
 	ShatterHitChanceBonus = 5,			// Ironbreaker, two-handed: Shatter -10% -> -5% chance to hit
 
-	ArmorBreakSound = "sounds/nwm_armor_break.wav",	// sounds/ (impact + temple bell + dock bell, ~2.5s)
+	ArmorBreakSound = "sounds/nwm_armor_break.wav",	// sounds/ (impact + temple bell + dock bell, ~2.5s, soft-limited)
+	ArmorBreakSoundVolume = 1.6,		// x Const.Sound.Volume.Skill (vanilla goes up to x2.25 for big impacts)
+	ArmorBreakSoundDelay = 250,			// ms after the hit, so it rings out after the regular hit sound instead of over it
 
 	// Skills that make an armor break worth 2 Steadfast stacks (Rattle)
 	ArmorSkills = [
@@ -100,10 +102,22 @@
 
 	// ---- Feedback
 
-	// Sound of a full armor break (played once per break, see Rattle / Ironbreaker)
+	// Sound of a full armor break (played once per break, see Rattle / Ironbreaker).
+	// Delayed by ArmorBreakSoundDelay so it doesn't drown in the weapon's own hit sound. Virtual time, like
+	// Reforged's Rebuke delay, so it stays in step with the combat speed. The position is taken now, because the
+	// target may have died or been knocked back by the time the sound plays.
 	function playArmorBreakSound( _target )
 	{
-		if (_target.isPlacedOnMap() && _target.getTile().IsVisibleForPlayer)
-			::Sound.play(this.ArmorBreakSound, ::Const.Sound.Volume.Skill, _target.getPos());
+		if (!_target.isPlacedOnMap() || !_target.getTile().IsVisibleForPlayer)
+			return;
+
+		local data = {
+			Sound = this.ArmorBreakSound,
+			Volume = ::Const.Sound.Volume.Skill * this.ArmorBreakSoundVolume,
+			Pos = _target.getPos()
+		};
+		::Time.scheduleEvent(::TimeUnit.Virtual, this.ArmorBreakSoundDelay, function( _d ) {
+			::Sound.play(_d.Sound, _d.Volume, _d.Pos);
+		}, data);
 	}
 };
