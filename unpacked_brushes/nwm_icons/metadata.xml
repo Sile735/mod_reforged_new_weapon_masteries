@@ -5,4 +5,8 @@
   <sprite id="nwm_crushed" ic="FF3F4E6E" img="skills\nwm_crushed.png" />
   <sprite id="nwm_winded_mini" offsetY="35" ic="FF0A1448" img="skills\mini\nwm_winded_mini.png" />
   <sprite id="nwm_winded" ic="FF3F4E6E" img="skills\nwm_winded.png" />
+  <sprite id="nwm_steadfast_mini" offsetY="35" ic="FF0A1448" img="skills\mini\nwm_steadfast_mini.png" />
+  <sprite id="nwm_steadfast" ic="FF3F4E6E" img="skills\nwm_steadfast.png" />
+  <sprite id="nwm_ironbreaker_mini" offsetY="35" ic="FF0A1448" img="skills\mini\nwm_ironbreaker_mini.png" />
+  <sprite id="nwm_ironbreaker" ic="FF3F4E6E" img="skills\nwm_ironbreaker.png" />
 </brush>

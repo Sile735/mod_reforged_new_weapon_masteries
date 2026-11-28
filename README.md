@@ -9,10 +9,11 @@ A **Battle Brothers** mod for **[Reforged](https://github.com/Battle-Modders/mod
 Every reworked perk has a **core** effect for everyone, plus a **one-handed** rider (tempo: cheap, precise, repeatable)
 and a **two-handed** rider (impact: big hits, crowd control).
 
-Currently reworked: **Mace** (Concussive Strikes, Mace Mastery, Bone Breaker) and **Executioner**.
+Currently reworked: **Mace** (Concussive Strikes, Mace Mastery, Bone Breaker), **Hammer** (Rattle, Hammer Mastery,
+Ironbreaker) and **Executioner**.
 
-> All perk descriptions are rewritten in game. Hover **Controlled**, **Crushed**, **Winded** or any effect name in a
-> perk tooltip to see exactly what it does.
+> All perk descriptions are rewritten in game. Hover **Controlled**, **Crushed**, **Winded**, **Steadfast** or any
+> effect name in a perk tooltip to see exactly what it does.
 
 ---
 
@@ -55,6 +56,47 @@ Both show a small icon above the character's HP bar, and the icon flashes each t
 
 ---
 
+## Hammer
+
+Two-handed hammers were already the strongest hammers. The rework makes **one-handed hammers** and the **Polehammer**
+worth playing without making two-handed hammers stronger. It does this without separate one-handed / two-handed
+riders: the rules themselves favor weapons that attack often and use Destroy Armor or Demolish Armor.
+
+A **full armor break** = a hammer hit takes a head or body armor piece with at least **200 maximum durability** down to 0.
+It plays its own sound (an impact with a ringing bell).
+
+| Tier | Perk | Effect |
+|---|---|---|
+| 3 | **Rattle** | Hammer hits apply **Rattled** (−3 Reach), **up to 2 stacks**, until the end of the target's next turn. Each hammer attack that hits during your turn grants **Steadfast** (−5% damage taken per stack, up to **4** stacks, until your next turn). A full armor break with **Destroy Armor** or **Demolish Armor** grants **2** stacks instead of 1. |
+| 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Demolish Armor costs 1 AP less**; no Polehammer adjacency penalty |
+| 6 | **Ironbreaker** (replaces Deep Impact) | After a full armor break during your turn, your next **Batter** (not the Polehammer's), **Destroy Armor**, **Demolish Armor**, **Shatter**, **Pummel** or **Split Shield** this turn costs **3 AP less**, deals **50%** damage and builds **50%** Fatigue. Once per turn. Two-handed hammers gain **Pummel**, and **Shatter** gets **+5%** chance to hit. |
+
+### What changed compared to Reforged
+
+| Perk | Reforged | This mod |
+|---|---|---|
+| **Rattle** | Hits apply Rattled (−3 Reach) until the end of the target's turn | Rattled stacks twice; new Steadfast self-buff |
+| **Hammer Mastery** | Also Shatter +5% and Pummel for two-handed hammers | Shatter +5% and Pummel moved to Ironbreaker; Demolish Armor −1 AP |
+| **Deep Impact → Ironbreaker** | An extra Deep Impact attack that weakens the target | Armor breaks make the next hammer skill cheaper; Pummel and Shatter +5% for two-handed hammers |
+
+### New status effect
+
+| Effect | Per stack | Duration | Notes |
+|---|---|---|---|
+| **Steadfast** | −5% damage taken | Until the character's next turn | Up to 4 stacks. Only gained during your own turn (attacks of opportunity don't count) |
+
+### How each hammer plays (9 AP)
+
+| Weapon | Typical breaking turn | Steadfast |
+|---|---|---|
+| One-handed (Warhammer, Military Pick, Pickaxe) | Batter → Destroy Armor breaks → Batter for **1 AP** (half damage) = **3 hits** | 4 stacks (−20%) |
+| Polehammer | Demolish Armor (5 AP) breaks → Demolish Armor for **2 AP** | 3 stacks |
+| Two-handed (Two-Handed Hammer, Mallet, Skull Hammer) | Smite breaks → Shatter or Pummel for **3 AP** (half damage, full knockback / stagger) | 1 stack |
+
+Smite is never discounted, so two-handed hammers gain control, not damage.
+
+---
+
 ## Controlled
 
 A character is **Controlled** while affected by any of these effects:
@@ -79,7 +121,13 @@ Disarmed and Distracted targets now count as well.
   and above their head, with a tooltip line about the bonus. It flashes when the stun lands, and the combat log says so.
 - **AP preview:** hovering a Controlled enemy with Bash or Knock Out shows the discounted AP cost. With only enough AP
   for the discounted cost, you can still select the skill, and only Controlled enemies are valid targets.
-- **Tooltips:** all perk descriptions are rewritten; Controlled, Crushed, Winded and every listed effect can be hovered.
+- **Ironbreaker:** while the discount is ready, the perk icon shows in the effect row and above the character's head,
+  with a tooltip line. It flashes when the armor breaks, and the combat log says so. The discounted AP cost shows on the
+  skill bar.
+- **Steadfast:** shown in the effect row and above the HP bar, flashes when a stack is added.
+- **Armor break sound:** every full break of a 200+ armor piece by a character with Rattle or Ironbreaker.
+- **Tooltips:** all perk descriptions are rewritten; Controlled, Crushed, Winded, Steadfast and every listed effect can
+  be hovered.
 
 ## Requirements
 
@@ -93,6 +141,14 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.2.0** – Hammer rework
+- Rattle: Rattled stacks up to 2 times; new Steadfast self-buff (−5% damage taken per stack, up to 4), 2 stacks on a
+  full armor break with Destroy / Demolish Armor
+- Hammer Mastery: Demolish Armor costs 1 AP less; Pummel and Shatter +5% moved to Ironbreaker
+- Deep Impact replaced by **Ironbreaker**: a full armor break makes the next hammer skill this turn cost 3 AP less at
+  50% damage and Fatigue (not Smite or the Polehammer's Batter); two-handed hammers gain Pummel and Shatter +5%
+- New armor break sound, Steadfast and Ironbreaker icons with flashes
 
 **0.1.0** – first release
 - Mace rework: Concussive Strikes, Mace Mastery, Bone Breaker

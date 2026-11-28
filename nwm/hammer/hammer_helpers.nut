@@ -1,0 +1,108 @@
+// =====================================================================================================
+// Hammer rework - shared rules and numbers
+// =====================================================================================================
+// Design: the hammer is the weapon that breaks heavy armor and gains tempo and footing from it. Instead of
+// separate one-handed / two-handed riders, the rules favor the weaker hammers on their own:
+//   - Steadfast counts attacks, and one-handed hammers attack most often;
+//   - only Destroy Armor / Demolish Armor (1H hammers, Polehammer, Halberd) give the bonus stacks on a break;
+//   - Ironbreaker's discount never applies to Smite (no double Smite) or the Polehammer's Batter.
+//
+//  T3 Rattle        - hammer hits apply Rattled (-3 Reach, up to 2 stacks, until the end of the target's next turn).
+//                     Each hammer attack that hits grants Steadfast (-5% damage taken per stack, up to 4 stacks,
+//                     until your next turn). A full armor break with Destroy / Demolish Armor grants 2 stacks.
+//  T4 Hammer Mastery - Reforged's mastery (25% less Fatigue, +33% armor damage and Dented Armor for Destroy /
+//                     Demolish Armor, no Polehammer adjacency penalty) plus Demolish Armor -1 AP.
+//                     Moved away: Pummel and Shatter's +5% chance to hit (both now in Ironbreaker).
+//  T6 Ironbreaker   - replaces Deep Impact. A full armor break makes the next eligible hammer skill this turn
+//                     cost 3 AP less, at 50% damage and 50% Fatigue. Once per turn.
+//                     Two-handed hammers gain Pummel, and Shatter gets +5% chance to hit.
+//
+// "Full armor break" = a hammer hit takes a head or body armor piece with at least ArmorBreakMinDurability maximum
+// durability down to 0 (see isArmorBreak).
+// =====================================================================================================
+
+::NWM.Hammer <- {
+	// ---- Numbers (all tunable here)
+	ArmorBreakMinDurability = 200,		// minimum maximum durability of an armor piece for a break to count
+	RattledMaxStacks = 2,				// Rattled: -3 Reach per stack (Reforged's ReachModifier)
+	SteadfastDamageTakenPerStack = 0.05,
+	SteadfastMaxStacks = 4,
+	SteadfastStacksOnBreak = 2,			// Destroy / Demolish Armor breaking an armor piece: stacks instead of 1
+	MasteryDemolishAPDiscount = 1,		// Hammer Mastery: Demolish Armor 6 -> 5 AP (stacks with Polearm Mastery)
+	IronbreakerAPDiscount = 3,
+	IronbreakerDamageMult = 0.5,
+	IronbreakerFatigueMult = 0.5,
+	ShatterHitChanceBonus = 5,			// Ironbreaker, two-handed: Shatter -10% -> -5% chance to hit
+
+	ArmorBreakSound = "sounds/nwm_armor_break.wav",	// sounds/ (impact + temple bell + dock bell, ~2.5s)
+
+	// Skills that make an armor break worth 2 Steadfast stacks (Rattle)
+	ArmorSkills = [
+		"actives.crush_armor",		// Destroy Armor (one-handed hammers)
+		"actives.demolish_armor"	// Demolish Armor (Polehammer, Halberd)
+	],
+
+	// Skills that Ironbreaker's discount applies to (only when used with a hammer, see isIronbreakerSkill).
+	// Not listed on purpose: Smite (actives.smite) and the Polehammer's Batter (actives.batter).
+	IronbreakerSkills = [
+		"actives.hammer",			// Batter of one-handed hammers
+		"actives.crush_armor",		// Destroy Armor
+		"actives.demolish_armor",	// Demolish Armor
+		"actives.shatter",			// Shatter
+		"actives.rf_pummel",		// Pummel (Reforged)
+		"actives.split_shield"		// Split Shield (Axehammer, two-handed hammers)
+	],
+
+	// ---- Checks
+
+	// A blunt attack made with a hammer (same rule as Reforged's Rattle: the Halberd's Impale does not count)
+	function isHammerAttack( _skill )
+	{
+		if (_skill == null || !_skill.isAttack() || !_skill.getDamageType().contains(::Const.Damage.DamageType.Blunt))
+			return false;
+
+		return this.isHammer(_skill.getItem());
+	}
+
+	function isHammer( _item )
+	{
+		return !::MSU.isNull(_item) && _item.isItemType(::Const.Items.ItemType.Weapon) && _item.isWeaponType(::Const.Items.WeaponType.Hammer);
+	}
+
+	// Whether this hit took a big enough armor piece of _target down to 0. Called from onTargetHit, i.e. after the
+	// damage was applied: the armor item stays equipped at 0 durability, so it can still be read here.
+	// _damageInflictedArmor > 0 makes sure the piece still had durability before this hit.
+	function isArmorBreak( _target, _bodyPart, _damageInflictedArmor )
+	{
+		if (_damageInflictedArmor <= 0)
+			return false;
+
+		local armor = _bodyPart == ::Const.BodyPart.Head ? _target.getHeadItem() : _target.getBodyItem();
+		return armor != null && armor.getArmor() <= 0 && armor.getArmorMax() >= this.ArmorBreakMinDurability;
+	}
+
+	// Whether Ironbreaker's discount can apply to _skill (eligible skill, used with a hammer)
+	function isIronbreakerSkill( _skill )
+	{
+		return this.IronbreakerSkills.find(_skill.getID()) != null && this.isHammer(_skill.getItem());
+	}
+
+	// Whether Ironbreaker's discount currently applies to _skill: its owner has a pending discount this turn
+	function isIronbreakerDiscounted( _skill )
+	{
+		if (_skill.getContainer() == null || !this.isIronbreakerSkill(_skill))
+			return false;
+
+		local perk = _skill.getContainer().getSkillByID("perk.rf_deep_impact");
+		return perk != null && perk.m.NWM_IsDiscountReady;
+	}
+
+	// ---- Feedback
+
+	// Sound of a full armor break (played once per break, see Rattle / Ironbreaker)
+	function playArmorBreakSound( _target )
+	{
+		if (_target.isPlacedOnMap() && _target.getTile().IsVisibleForPlayer)
+			::Sound.play(this.ArmorBreakSound, ::Const.Sound.Volume.Skill, _target.getPos());
+	}
+};

@@ -1,13 +1,14 @@
 // Reforged New Weapon Masteries - preload / registration
 // Reworks Reforged's weapon perk groups so that one-handed and two-handed weapons get different
 // benefits from the same perks, and builds can sensibly take 1, 2 or all 3 perks of a group.
-// Currently reworked: Mace (Concussive Strikes, Mace Mastery, Bone Breaker).
+// Currently reworked: Mace (Concussive Strikes, Mace Mastery, Bone Breaker) and
+// Hammer (Rattle, Hammer Mastery, Ironbreaker - replaces Deep Impact).
 // Also: Executioner counts every "Controlled" target (nwm/controlled.nut), not only stunned/netted/... ones.
 
 ::NWM <- {
 	ID = "mod_reforged_new_weapon_masteries",
 	Name = "Reforged New Weapon Masteries",
-	Version = "0.1.0",	// keep in sync with the GitHub release tag
+	Version = "0.2.0",	// keep in sync with the GitHub release tag
 	GitHubURL = "https://github.com/Sile735/mod_reforged_new_weapon_masteries",
 	// Functions pushed here run once when the first world is initialized, after Reforged (perk descriptions)
 	FirstWorldInit = []
