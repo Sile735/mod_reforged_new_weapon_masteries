@@ -1,16 +1,20 @@
 // T6 Ironbreaker - replaces Reforged's Deep Impact (same perk ID "perk.rf_deep_impact" and icon, so existing
 // characters keep the perk; renamed in nwm/hammer/hooks/config/strings.nut).
 //
-// When your hammer hit fully breaks a heavy armor piece during your turn (::NWM.Hammer.isArmorBreak), your next
-// Batter (not the Polehammer's), Destroy Armor, Demolish Armor, Shatter, Pummel or Split Shield this turn costs
-// 3 AP less, deals 50% damage and builds 50% Fatigue (::NWM.Hammer.IronbreakerSkills). Once per turn.
+// When your hammer hit fully breaks a heavy armor piece (::NWM.Hammer.isArmorBreak), your next Batter (not the
+// Polehammer's), Destroy Armor, Demolish Armor, Shatter, Pummel or Split Shield costs 3 AP less, deals 50% damage
+// and builds 50% Fatigue (::NWM.Hammer.IronbreakerSkills). Once per turn.
 // Two-handed hammers gain Pummel, and Shatter gets +5% chance to hit (hooks/skills/actives/hammer_skills.nut).
 //
-// States, all reset every turn:
+// Breaks count at any time, also from attacks of opportunity and Rebuke counterattacks during the enemies' turns
+// (free uses of the attack skill, which MSU also reports through onAnySkillExecuted). A discount gained that way
+// waits for your next turn. Free attacks never use the discount up and are never halved.
+//
+// States:
 //   NWM_IsBreakPending   - the attack in progress broke armor; becomes a ready discount once the attack is over
 //   NWM_IsDiscountReady  - the next eligible skill is discounted (AP in onAfterUpdate, damage in onAnySkillUsed,
-//                          Fatigue through FatigueCostMult). Used up by that skill, lost at the end of the turn.
-//   NWM_IsUsedThisTurn   - the discount was already granted this turn
+//                          Fatigue through FatigueCostMult). Used up by that skill, lost at the end of your turn.
+//   NWM_IsUsedThisTurn   - the discount was already granted since your last turn started (reset at turn start)
 // While the discount is ready, the perk shows up in the status effect row (icon + mini icon above the character),
 // like the Mace Mastery's Melee Defense bonus.
 ::NWM.HooksMod.hook("scripts/skills/perks/perk_rf_deep_impact", function(q) {
@@ -41,7 +45,7 @@
 				id = 20,
 				type = "text",
 				icon = "ui/icons/action_points.png",
-				text = ::Reforged.Mod.Tooltips.parseString("The next [$ $|Skill+hammer], [$ $|Skill+crush_armor], [$ $|Skill+demolish_armor_skill], [$ $|Skill+shatter_skill], [$ $|Skill+rf_pummel_skill] or [$ $|Skill+split_shield] this [turn|Concept.Turn] costs " + ::MSU.Text.colorPositive(::NWM.Hammer.IronbreakerAPDiscount) + " [Action Points|Concept.ActionPoints] less, deals " + ::MSU.Text.colorNegative(::Math.round(::NWM.Hammer.IronbreakerDamageMult * 100) + "%") + " damage and builds " + ::MSU.Text.colorPositive(::Math.round(::NWM.Hammer.IronbreakerFatigueMult * 100) + "%") + " [Fatigue|Concept.Fatigue]")
+				text = ::Reforged.Mod.Tooltips.parseString("The next [$ $|Skill+hammer], [$ $|Skill+crush_armor], [$ $|Skill+demolish_armor_skill], [$ $|Skill+shatter_skill], [$ $|Skill+rf_pummel_skill] or [$ $|Skill+split_shield] costs " + ::MSU.Text.colorPositive(::NWM.Hammer.IronbreakerAPDiscount) + " [Action Points|Concept.ActionPoints] less, deals " + ::MSU.Text.colorNegative(::Math.round(::NWM.Hammer.IronbreakerDamageMult * 100) + "%") + " damage and builds " + ::MSU.Text.colorPositive(::Math.round(::NWM.Hammer.IronbreakerFatigueMult * 100) + "%") + " [Fatigue|Concept.Fatigue]. Lost at the end of your [turn|Concept.Turn]")
 			});
 		}
 		return ret;
@@ -83,9 +87,8 @@
 		}
 	}}.onRemoved;
 
-	// ---- Break detection. Only during this character's own turn, so breaks from attacks of opportunity
-	// never carry a discount into the next turn. The break sound plays for every break, also after the discount
-	// was used this turn.
+	// ---- Break detection, at any time (also attacks of opportunity and Rebuke). The break sound plays for every
+	// break, also after the discount was already granted.
 	q.onTargetHit = @(__original) { function onTargetHit( _skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor )
 	{
 		__original(_skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor);
@@ -94,19 +97,20 @@
 
 		::NWM.Hammer.playArmorBreakSound(_targetEntity);
 
-		if (!this.m.NWM_IsUsedThisTurn && ::Tactical.TurnSequenceBar.isActiveEntity(this.getContainer().getActor()))
+		if (!this.m.NWM_IsUsedThisTurn && !this.m.NWM_IsDiscountReady)
 			this.m.NWM_IsBreakPending = true;
 	}}.onTargetHit;
 
 	// After a skill use: first use up a ready discount (if this skill was discounted), then turn a break of this
 	// attack into a ready discount. In this order the breaking attack never uses up its own discount.
+	// Free uses (attacks of opportunity, Rebuke) cost no AP, so they never use up the discount.
 	q.onAnySkillExecuted = @(__original) { function onAnySkillExecuted( _skill, _targetTile, _targetEntity, _forFree )
 	{
 		__original(_skill, _targetTile, _targetEntity, _forFree);
 		local actor = this.getContainer().getActor();
 		local changed = false;
 
-		if (this.m.NWM_IsDiscountReady && ::NWM.Hammer.isIronbreakerSkill(_skill))
+		if (this.m.NWM_IsDiscountReady && !_forFree && ::NWM.Hammer.isIronbreakerSkill(_skill))
 		{
 			this.m.NWM_IsDiscountReady = false;
 			changed = true;
@@ -158,10 +162,11 @@
 
 	// Damage: also lowers the damage shown in the skill's tooltip while the discount is ready.
 	// Split Shield's shield damage does not use these properties; it is halved in hammer_skills.nut.
+	// Only on this character's own turn: free attacks during the enemies' turns keep their full damage.
 	q.onAnySkillUsed = @(__original) { function onAnySkillUsed( _skill, _targetEntity, _properties )
 	{
 		__original(_skill, _targetEntity, _properties);
-		if (this.m.NWM_IsDiscountReady && ::NWM.Hammer.isIronbreakerSkill(_skill))
+		if (this.m.NWM_IsDiscountReady && ::NWM.Hammer.isIronbreakerSkill(_skill) && ::Tactical.TurnSequenceBar.isActiveEntity(this.getContainer().getActor()))
 			_properties.DamageTotalMult *= ::NWM.Hammer.IronbreakerDamageMult;
 	}}.onAnySkillUsed;
 
@@ -174,10 +179,13 @@
 		this.m.NWM_IsUsedThisTurn = false;
 	}
 
+	// A discount gained during the enemies' turns is kept for this turn and counts as this turn's discount
+	// (once per turn); otherwise the once-per-turn lock is released.
 	q.onTurnStart = @(__original) { function onTurnStart()
 	{
 		__original();
-		this.NWM_reset();
+		this.m.NWM_IsBreakPending = false;
+		this.m.NWM_IsUsedThisTurn = this.m.NWM_IsDiscountReady;
 	}}.onTurnStart;
 
 	// An unused discount is lost at the end of the turn

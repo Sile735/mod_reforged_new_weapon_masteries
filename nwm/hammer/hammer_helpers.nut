@@ -13,8 +13,9 @@
 //  T4 Hammer Mastery - Reforged's mastery (25% less Fatigue, +33% armor damage and Dented Armor for Destroy /
 //                     Demolish Armor, no Polehammer adjacency penalty) plus Demolish Armor -1 AP.
 //                     Moved away: Pummel and Shatter's +5% chance to hit (both now in Ironbreaker).
-//  T6 Ironbreaker   - replaces Deep Impact. A full armor break makes the next eligible hammer skill this turn
-//                     cost 3 AP less, at 50% damage and 50% Fatigue. Once per turn.
+//  T6 Ironbreaker   - replaces Deep Impact. A full armor break makes the next eligible hammer skill cost
+//                     3 AP less, at 50% damage and 50% Fatigue. Once per turn. Breaks from attacks of opportunity
+//                     and Rebuke count too; their discount waits for your next turn.
 //                     Two-handed hammers gain Pummel, and Shatter gets +5% chance to hit.
 //
 // "Full armor break" = a hammer hit takes a head or body armor piece with at least ArmorBreakMinDurability maximum
@@ -87,7 +88,7 @@
 		return this.IronbreakerSkills.find(_skill.getID()) != null && this.isHammer(_skill.getItem());
 	}
 
-	// Whether Ironbreaker's discount currently applies to _skill: its owner has a pending discount this turn
+	// Whether Ironbreaker's discount currently applies to _skill: its owner has a ready discount
 	function isIronbreakerDiscounted( _skill )
 	{
 		if (_skill.getContainer() == null || !this.isIronbreakerSkill(_skill))

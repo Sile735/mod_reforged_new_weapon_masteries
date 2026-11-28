@@ -1,7 +1,7 @@
 // Steadfast (granted to the attacker by the reworked Rattle perk, see nwm/hammer/hooks/skills/perks/perk_rf_rattle.nut)
 // Per stack: -5% damage taken. Up to 4 stacks. Lasts until the character's next turn.
-// Stacks are gained during the character's own turn: 1 per hammer attack that hits, 2 when Destroy Armor or
-// Demolish Armor fully breaks a heavy armor piece.
+// Stacks: 1 per hammer attack that hits (also attacks of opportunity and Rebuke's counterattacks during the
+// enemies' turns), 2 when Destroy Armor or Demolish Armor fully breaks a heavy armor piece.
 this.nwm_steadfast_effect <- ::inherit("scripts/skills/skill", {
 	m = {
 		Stacks = 0

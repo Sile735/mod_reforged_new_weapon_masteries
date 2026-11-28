@@ -30,7 +30,7 @@ local getDescriptions = function()
 					Type = ::UPD.EffectType.Passive,
 					Description = [
 						"Every hit applies the [$ $|Skill+rf_rattled_effect] effect until the end of the target\'s next [turn|Concept.Turn]. Stacks up to " + ::MSU.Text.colorPositive(H.RattledMaxStacks) + " times.",
-						"Each attack that hits during your [turn|Concept.Turn] grants a stack of [Steadfast|Skill+nwm_steadfast_effect] (" + pct(H.SteadfastDamageTakenPerStack) + " less damage taken per stack, up to " + ::MSU.Text.colorPositive(H.SteadfastMaxStacks) + " stacks, until your next [turn|Concept.Turn]).",
+						"Each attack that hits, including attacks of opportunity and [$ $|Perk+perk_rf_rebuke] counterattacks, grants a stack of [Steadfast|Skill+nwm_steadfast_effect] (" + pct(H.SteadfastDamageTakenPerStack) + " less damage taken per stack, up to " + ::MSU.Text.colorPositive(H.SteadfastMaxStacks) + " stacks, until your next [turn|Concept.Turn]).",
 						"A " + fullBreak + " with [$ $|Skill+crush_armor] or [$ $|Skill+demolish_armor_skill] grants " + ::MSU.Text.colorPositive(H.SteadfastStacksOnBreak) + " stacks of Steadfast instead of 1."
 					]
 				}]
@@ -63,7 +63,8 @@ local getDescriptions = function()
 					{
 						Type = ::UPD.EffectType.Passive,
 						Description = [
-							"After a " + fullBreak + " during your [turn|Concept.Turn], your next [$ $|Skill+hammer] (not the Polehammer\'s), [$ $|Skill+crush_armor], [$ $|Skill+demolish_armor_skill], [$ $|Skill+shatter_skill], [$ $|Skill+rf_pummel_skill] or [$ $|Skill+split_shield] this [turn|Concept.Turn] costs " + ::MSU.Text.colorPositive(H.IronbreakerAPDiscount) + " [Action Points|Concept.ActionPoints] less, deals " + ::MSU.Text.colorNegative(::Math.round(H.IronbreakerDamageMult * 100) + "%") + " damage and builds " + pct(H.IronbreakerFatigueMult) + " [Fatigue|Concept.Fatigue]. Once per [turn|Concept.Turn].",
+							"After a " + fullBreak + ", your next [$ $|Skill+hammer] (not the Polehammer\'s), [$ $|Skill+crush_armor], [$ $|Skill+demolish_armor_skill], [$ $|Skill+shatter_skill], [$ $|Skill+rf_pummel_skill] or [$ $|Skill+split_shield] costs " + ::MSU.Text.colorPositive(H.IronbreakerAPDiscount) + " [Action Points|Concept.ActionPoints] less, deals " + ::MSU.Text.colorNegative(::Math.round(H.IronbreakerDamageMult * 100) + "%") + " damage and builds " + pct(H.IronbreakerFatigueMult) + " [Fatigue|Concept.Fatigue]. Once per [turn|Concept.Turn].",
+							"Also triggers on attacks of opportunity and [$ $|Perk+perk_rf_rebuke] counterattacks during the enemies\' turns: the discount then waits for your next [turn|Concept.Turn]. An unused discount is lost at the end of your [turn|Concept.Turn].",
 							"Two-handed: [$ $|Skill+shatter_skill] gains " + ::MSU.Text.colorPositive("+" + H.ShatterHitChanceBonus + "%") + " chance to hit."
 						]
 					},
@@ -85,7 +86,7 @@ local getDescriptions = function()
 	concepts.NWM_FullArmorBreak <- ::MSU.Class.BasicTooltip("Full Armor Break", ::Reforged.Mod.Tooltips.parseString(
 		"A Full Armor Break happens when a hammer hit reduces a head or body armor piece to " + ::MSU.Text.colorNegative("0") + " durability, and that piece has at least " + ::MSU.Text.colorPositive(H.ArmorBreakMinDurability) + " maximum durability.\n\n"
 		+ "Lighter pieces (below " + ::MSU.Text.colorPositive(H.ArmorBreakMinDurability) + " maximum durability) and pieces that were already at " + ::MSU.Text.colorNegative("0") + " do not count. The maximum durability is the piece\'s full value, not what is left of it.\n\n"
-		+ "Its bonuses only apply during your own [turn|Concept.Turn] (not from attacks of opportunity). A ringing sound plays when it happens. Used by [$ $|Perk+perk_rf_rattle] and [$ $|Perk+perk_rf_deep_impact]."
+		+ "Every hammer hit counts, also attacks of opportunity and [$ $|Perk+perk_rf_rebuke] counterattacks. A ringing sound plays when it happens. Used by [$ $|Perk+perk_rf_rattle] and [$ $|Perk+perk_rf_deep_impact]."
 	));
 
 	foreach (entry in getDescriptions())

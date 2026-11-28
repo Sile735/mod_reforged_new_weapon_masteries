@@ -68,9 +68,9 @@ In game, "Full Armor Break" can be hovered in the Rattle and Ironbreaker tooltip
 
 | Tier | Perk | Effect |
 |---|---|---|
-| 3 | **Rattle** | Hammer hits apply **Rattled** (−3 Reach), **up to 2 stacks**, until the end of the target's next turn. Each hammer attack that hits during your turn grants **Steadfast** (−5% damage taken per stack, up to **4** stacks, until your next turn). A full armor break with **Destroy Armor** or **Demolish Armor** grants **2** stacks instead of 1. |
+| 3 | **Rattle** | Hammer hits apply **Rattled** (−3 Reach), **up to 2 stacks**, until the end of the target's next turn. Each hammer attack that hits, including attacks of opportunity and **Rebuke** counterattacks, grants **Steadfast** (−5% damage taken per stack, up to **4** stacks, until your next turn). A full armor break with **Destroy Armor** or **Demolish Armor** grants **2** stacks instead of 1. |
 | 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Demolish Armor costs 1 AP less**; no Polehammer adjacency penalty |
-| 6 | **Ironbreaker** (replaces Deep Impact) | After a full armor break during your turn, your next **Batter** (not the Polehammer's), **Destroy Armor**, **Demolish Armor**, **Shatter**, **Pummel** or **Split Shield** this turn costs **3 AP less**, deals **50%** damage and builds **50%** Fatigue. Once per turn. Two-handed hammers gain **Pummel**, and **Shatter** gets **+5%** chance to hit. |
+| 6 | **Ironbreaker** (replaces Deep Impact) | After a full armor break, your next **Batter** (not the Polehammer's), **Destroy Armor**, **Demolish Armor**, **Shatter**, **Pummel** or **Split Shield** costs **3 AP less**, deals **50%** damage and builds **50%** Fatigue. Once per turn. Also triggers on attacks of opportunity and **Rebuke** counterattacks; the discount then waits for your next turn. Two-handed hammers gain **Pummel**, and **Shatter** gets **+5%** chance to hit. |
 
 ### What changed compared to Reforged
 
@@ -84,7 +84,7 @@ In game, "Full Armor Break" can be hovered in the Rattle and Ironbreaker tooltip
 
 | Effect | Per stack | Duration | Notes |
 |---|---|---|---|
-| **Steadfast** | −5% damage taken | Until the character's next turn | Up to 4 stacks. Only gained during your own turn (attacks of opportunity don't count) |
+| **Steadfast** | −5% damage taken | Until the character's next turn | Up to 4 stacks. Every hammer attack that hits counts, also attacks of opportunity and Rebuke counterattacks during the enemies' turns |
 
 ### How each hammer plays (9 AP)
 
@@ -142,6 +142,12 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.2.2**
+- Rattle: Steadfast is now also gained from hammer hits during the enemies' turns: attacks of opportunity and
+  Rebuke counterattacks
+- Ironbreaker: breaks from attacks of opportunity and Rebuke counterattacks count too; the discount then waits for
+  your next turn (free attacks never use it up or get halved)
 
 **0.2.1**
 - New hoverable **Full Armor Break** keyword in the Rattle and Ironbreaker tooltips, explaining exactly what counts
