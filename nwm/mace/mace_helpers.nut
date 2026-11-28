@@ -10,17 +10,18 @@
 //  T4 Mace Mastery       - focus:    vanilla/Reforged (25% less Fatigue, Bear Down, 100% stun, no Polemace
 //                                    adjacency penalty).
 //                                    1H: +10 Melee Defense until your next turn after stunning.
-//                                    2H: +15% armor ignore vs controlled targets.
+//                                    2H: hits always daze the target.
 //  T7 Bone Breaker       - payoff:   every hit adds Crushed (-Melee Defense, -Initiative, whole battle).
 //                                    1H: up to 5 Crushed stacks, and every hit also adds Winded (-Fatigue Recovery).
-//                                    2H: up to 3 Crushed stacks, guaranteed injury vs controlled targets,
-//                                    one additional injury when injuring a stun-immune enemy.
+//                                    2H: up to 3 Crushed stacks, +15% armor ignore vs controlled targets.
+//
+// "Controlled" = any effect in ::NWM.ControlEffects (nwm/controlled.nut).
 // =====================================================================================================
 
 ::NWM.Mace <- {
 	// ---- Numbers (all tunable here)
 	MasteryGuardMeleeDefense = 10,		// 1H: Melee Defense until your next turn after stunning
-	MasteryArmorIgnore = 0.15,			// 2H: additional damage ignoring armor vs controlled targets
+	MasteryDazeTurns = 1,				// 2H: every hit dazes the target for this many turns
 	ConcussiveDazeTurns = 1,			// head hits daze for this many turns
 	ConcussiveControlledAPDiscount = 1,	// 1H: Bash / Knock Out cost this much less against a controlled target
 	ConcussiveControlledFatigueRefund = 0.25,	// 1H: share of the skill's Fatigue cost refunded on a hit against one
@@ -28,18 +29,7 @@
 	CrushedMaxStacks1H = 5,
 	CrushedMaxStacks2H = 3,
 	WindedMaxStacks = 5,				// 1H Bone Breaker
-
-	// Status effects that count as "controlled" (same list as Reforged's Bear Down)
-	ControlEffects = [
-		"effects.stunned",
-		"effects.dazed",
-		"effects.rf_rattled",
-		"effects.net",
-		"effects.sleeping",
-		"effects.staggered",
-		"effects.rooted",
-		"effects.web"
-	],
+	BoneBreakerArmorIgnore = 0.15,		// 2H: additional damage ignoring armor vs controlled targets
 
 	// ---- Checks
 
@@ -58,18 +48,6 @@
 	{
 		local weapon = _skill.getItem();
 		return !::MSU.isNull(weapon) && weapon.isItemType(::Const.Items.ItemType.TwoHanded);
-	}
-
-	function isControlled( _target )
-	{
-		local effects = this.ControlEffects;
-		return _target.getSkills().getSkillsByFunction(@(_s) effects.find(_s.getID()) != null).len() != 0;
-	}
-
-	// Number of temporary injuries a character currently has (used to detect whether a hit injured it)
-	function countInjuries( _target )
-	{
-		return _target.getSkills().getAllSkillsOfType(::Const.SkillType.TemporaryInjury).len();
 	}
 
 	// ---- Effects
@@ -174,7 +152,7 @@
 			return false;
 
 		local actor = _skill.getContainer().getActor();
-		return actor.getSkills().hasSkill("perk.rf_concussive_strikes") && !_target.isAlliedWith(actor) && this.isControlled(_target);
+		return actor.getSkills().hasSkill("perk.rf_concussive_strikes") && !_target.isAlliedWith(actor) && ::NWM.isControlled(_target);
 	}
 
 	// AP cost of _skill without any cost target (the normal, undiscounted cost)

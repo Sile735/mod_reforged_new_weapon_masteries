@@ -1,7 +1,8 @@
 // Reforged New Weapon Masteries - preload / registration
-// Reworks Reforged's weapon perk groups so that one-handed, two-handed and reach weapons get different
+// Reworks Reforged's weapon perk groups so that one-handed and two-handed weapons get different
 // benefits from the same perks, and builds can sensibly take 1, 2 or all 3 perks of a group.
 // Currently reworked: Mace (Concussive Strikes, Mace Mastery, Bone Breaker).
+// Also: Executioner counts every "Controlled" target (nwm/controlled.nut), not only stunned/netted/... ones.
 
 ::NWM <- {
 	ID = "mod_reforged_new_weapon_masteries",

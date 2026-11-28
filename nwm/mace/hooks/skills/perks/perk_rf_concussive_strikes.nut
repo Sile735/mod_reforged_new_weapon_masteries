@@ -10,7 +10,7 @@
 	q.onBeforeTargetHit = @(__original) { function onBeforeTargetHit( _skill, _targetEntity, _hitInfo )
 	{
 		__original(_skill, _targetEntity, _hitInfo);
-		this.m.NWM_TargetWasControlled = _targetEntity != null && ::NWM.Mace.isControlled(_targetEntity);
+		this.m.NWM_TargetWasControlled = _targetEntity != null && ::NWM.isControlled(_targetEntity);
 	}}.onBeforeTargetHit;
 
 	// Replaces Reforged's version (which stunned on 2H head hits and only dazed with 1H)

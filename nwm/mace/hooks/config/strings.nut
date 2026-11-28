@@ -1,4 +1,4 @@
-// Perk descriptions of the reworked Mace perks (UPD format, like Reforged) and the "Controlled" keyword.
+// Perk descriptions of the reworked Mace perks and Executioner (UPD format, like Reforged) and the "Controlled" keyword.
 // Everything is applied at first world init, after Reforged has registered its nested-tooltip concepts and set and
 // parsed its own perk descriptions (this mod loads after Reforged).
 //
@@ -43,7 +43,7 @@ local getDescriptions = function()
 						"[$ $|Skill+knock_out], [$ $|Skill+knock_over_skill] and [$ $|Skill+strike_down_skill] have a " + pct(100) + " chance to [stun|Skill+stunned_effect] the target if not immune.",
 						"The Polemace no longer has a penalty for attacking targets directly adjacent.",
 						"One-handed: after you stun a target, gain " + pos(M.MasteryGuardMeleeDefense) + " [Melee Defense|Concept.MeleeDefense] until your next [turn|Concept.Turn].",
-						"Two-handed: attacks against " + controlled + " targets ignore an additional " + pct(::Math.round(M.MasteryArmorIgnore * 100)) + " of armor."
+						"Two-handed: hits always apply [$ $|Skill+dazed_effect] to the target for " + ::MSU.Text.colorPositive(M.MasteryDazeTurns) + " [turn|Concept.Turn]."
 					]
 				}]
 			})
@@ -59,7 +59,21 @@ local getDescriptions = function()
 					Description = [
 						"Every hit applies a stack of [Crushed|Skill+nwm_crushed_effect] for the rest of the battle. Also works against targets that cannot be stunned.",
 						"One-handed: up to " + ::MSU.Text.colorPositive(M.CrushedMaxStacks1H) + " stacks of Crushed, and every hit also applies a stack of [Winded|Skill+nwm_winded_effect] (up to " + ::MSU.Text.colorPositive(M.WindedMaxStacks) + " stacks).",
-						"Two-handed: up to " + ::MSU.Text.colorPositive(M.CrushedMaxStacks2H) + " stacks of Crushed. Hits against " + controlled + " targets always inflict an [injury|Concept.InjuryTemporary] (once per target per turn). When you injure a target that cannot be [stunned|Skill+stunned_effect], inflict " + ::MSU.Text.colorPositive(1) + " additional [injury|Concept.InjuryTemporary] (once per target per turn)."
+						"Two-handed: up to " + ::MSU.Text.colorPositive(M.CrushedMaxStacks2H) + " stacks of Crushed. Attacks against " + controlled + " targets ignore an additional " + pct(::Math.round(M.BoneBreakerArmorIgnore * 100)) + " of armor."
+					]
+				}]
+			})
+		},
+		{
+			// Not a mace perk: Executioner now uses the same Controlled list (nwm/hooks/skills/perks/perk_coup_de_grace.nut)
+			ID = "perk.coup_de_grace",
+			Key = "CoupDeGrace",
+			Description = ::UPD.getDescription({
+				Fluff = "\'Off with their heads!\'",
+				Effects = [{
+					Type = ::UPD.EffectType.Passive,
+					Description = [
+						"Damage is increased by " + pct(20) + " against enemies who have sustained an [injury|Concept.Injury] or are " + controlled + "."
 					]
 				}]
 			})
@@ -71,7 +85,7 @@ local getDescriptions = function()
 	// The "Controlled" keyword: hovering it lists the effects, each of which can be hovered again
 	local concepts = ::MSU.System.Tooltips.Mods[::Reforged.ID].Concept;
 	concepts.NWM_Controlled <- ::MSU.Class.BasicTooltip("Controlled", ::Reforged.Mod.Tooltips.parseString(
-		"A character is Controlled while affected by any of these effects: [Dazed|Skill+dazed_effect], [Stunned|Skill+stunned_effect], [Staggered|Skill+staggered_effect], [Rattled|Skill+rf_rattled_effect], [Netted|Skill+net_effect], [Webbed|Skill+web_effect], [Rooted|Skill+rooted_effect] or [Sleeping|Skill+sleeping_effect].\n\nThese are the same effects that [$ $|Perk+perk_rf_bear_down] rewards."
+		"A character is Controlled while affected by any of these effects: [Dazed|Skill+dazed_effect], [Stunned|Skill+stunned_effect], [Staggered|Skill+staggered_effect], [Rattled|Skill+rf_rattled_effect], [Netted|Skill+net_effect], [Webbed|Skill+web_effect], [Rooted|Skill+rooted_effect], [Sleeping|Skill+sleeping_effect], [Disarmed|Skill+disarmed_effect] or [Distracted|Skill+distracted_effect].\n\nUsed by the reworked Mace perks and [$ $|Perk+perk_coup_de_grace]. [$ $|Perk+perk_rf_bear_down] uses the same list except Disarmed and Distracted."
 	));
 
 	foreach (entry in getDescriptions())
