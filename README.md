@@ -23,7 +23,7 @@ Currently reworked: **Mace**.
 
 **New status effects**
 - **Crushed:** -5 Melee Defense and -5 Initiative per stack, for the rest of the battle
-- **Winded:** -3 Fatigue Recovery per stack, for the rest of the battle
+- **Winded:** -3 Fatigue Recovery per stack, for the rest of the battle; removed when the character uses **Recover**
 
 *Controlled* = Dazed, Stunned, Staggered, Rattled, netted, webbed, rooted or sleeping (same as Reforged's Bear Down).
 

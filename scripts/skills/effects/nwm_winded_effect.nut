@@ -51,6 +51,12 @@ this.nwm_winded_effect <- ::inherit("scripts/skills/skill", {
 				type = "text",
 				icon = "ui/icons/special.png",
 				text = "Lasts until the end of the battle. Up to " + this.m.MaxStacks + " stacks"
+			},
+			{
+				id = 12,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = ::Reforged.Mod.Tooltips.parseString("Removed when this character uses [Recover|Skill+recover_skill]")
 			}
 		]);
 		return ret;
@@ -59,5 +65,12 @@ this.nwm_winded_effect <- ::inherit("scripts/skills/skill", {
 	function onUpdate( _properties )
 	{
 		_properties.FatigueRecoveryRate -= this.m.FatigueRecoveryPerStack * this.m.Stacks;
+	}
+
+	// Catching your breath: using Recover removes all stacks (MSU event, fires after the skill was used)
+	function onAnySkillExecuted( _skill, _targetTile, _targetEntity, _forFree )
+	{
+		if (_skill.getID() == "actives.recover")
+			this.removeSelf();
 	}
 });
