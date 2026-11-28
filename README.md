@@ -2,7 +2,7 @@
 
 A **Battle Brothers** mod for **[Reforged](https://github.com/Battle-Modders/mod-reforged)** that reworks the weapon perk groups so that:
 
-- **one-handed, two-handed and reach weapons** get *different* benefits from the same perks,
+- **one-handed and two-handed weapons** get *different* benefits from the same perks,
 - builds can sensibly take **1, 2 or all 3** perks of a group,
 - you have to decide **what kind of fighter** you want – a utility stunner, a big basher or an attrition fighter.
 
