@@ -1,8 +1,9 @@
 // T2 Concussive Strikes (rework of Reforged's perk)
 //  Core:       mace hits to the head daze the target for 1 turn.
-//  One-handed: hits against controlled targets refund 1 Action Point and 25% of the skill's Fatigue cost.
+//  One-handed: Bash / Knock Out cost 1 AP less against controlled targets (see "AP discount" in mace_helpers.nut),
+//              and hits against controlled targets refund 25% of the skill's Fatigue cost.
 //              "Controlled" is checked before the hit, so this hit's own daze does not count.
-//  Two-handed: stunning with Strike Down / Knock Over dazes all adjacent enemies (see ::NWM.Mace.onStun).
+//  Two-handed: stunning with Strike Down / Knock Over dazes 1 random adjacent enemy (see ::NWM.Mace.onStun).
 ::NWM.HooksMod.hook("scripts/skills/perks/perk_rf_concussive_strikes", function(q) {
 	q.m.NWM_TargetWasControlled <- false;	// set right before each hit
 
@@ -23,10 +24,9 @@
 
 		local actor = this.getContainer().getActor();
 
-		// One-handed: refund on hits against controlled targets (also if the hit kills)
+		// One-handed: Fatigue refund on hits against controlled targets (also if the hit kills)
 		if (wasControlled && !::NWM.Mace.isTwoHanded(_skill))
 		{
-			actor.setActionPoints(::Math.min(actor.getActionPointsMax(), actor.getActionPoints() + ::NWM.Mace.ConcussiveControlledAPRefund));
 			local fatigueRefund = ::Math.round(_skill.getFatigueCost() * ::NWM.Mace.ConcussiveControlledFatigueRefund);
 			actor.setFatigue(::Math.max(0, actor.getFatigue() - fatigueRefund));
 			actor.setDirty(true);

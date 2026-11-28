@@ -17,7 +17,7 @@ Currently reworked: **Mace**.
 
 | Tier | Perk | Core | One-handed | Two-handed |
 |---|---|---|---|---|
-| 2 | **Concussive Strikes** | Head hits **Daze** for 1 turn | Hits against **controlled** targets refund **1 AP** and **25%** of the skill's Fatigue cost | When **Strike Down / Knock Over** stuns, all **adjacent enemies are Dazed** for 1 turn |
+| 2 | **Concussive Strikes** | Head hits **Daze** for 1 turn | Bash and Knock Out cost **1 AP less** against **controlled** targets, and hits against them refund **25%** of the skill's Fatigue cost | When **Strike Down / Knock Over** stuns, **1 random adjacent enemy is Dazed** for 1 turn |
 | 4 | **Mace Mastery** | 25% less Fatigue, Bear Down, **100% stun** with Knock Out / Knock Over / Strike Down, no Polemace adjacency penalty (as in Reforged) | After you stun, **+10 Melee Defense** until your next turn | Attacks on **controlled** targets ignore **+15%** more armor |
 | 7 | **Bone Breaker** | Every hit adds **Crushed** for the whole battle – also on stun-immune enemies | Up to **5** Crushed stacks, and every hit also adds **Winded** (up to 5) | Up to **3** Crushed stacks. Hits on controlled targets **always injure** (once per target per turn). **+20% damage** vs stun-immune |
 
@@ -31,10 +31,10 @@ Currently reworked: **Mace**.
 
 | Perks | Build |
 |---|---|
-| Concussive Strikes only | Head-hit dazes, cheap follow-ups against controlled targets (1H) or shockwave stuns (2H) |
+| Concussive Strikes only | Head-hit dazes, cheaper attacks against controlled targets (1H) or shockwave stuns (2H) |
 | Mastery only | Net user / weapon swapper: guaranteed stuns, Bear Down cashes in on allies' control |
 | Bone Breaker only | One-handed + shield anchor: Crushed and Winded stacks so allies hit more often |
-| Concussive + Mastery | **Utility Stunner** (1H + shield): stun, +10 Melee Defense, refunded AP on follow-ups |
+| Concussive + Mastery | **Utility Stunner** (1H + shield): stun, +10 Melee Defense, cheaper follow-ups on stunned targets |
 | Mastery + Bone Breaker | **Big Bonk** (2H): armor-ignoring hits and guaranteed injuries on controlled targets |
 | Concussive + Bone Breaker | **Attrition Fighter**: dazes, Crushed and Winded stacks, built for long fights and bosses |
 | All three | **Mace Master**: everything above |

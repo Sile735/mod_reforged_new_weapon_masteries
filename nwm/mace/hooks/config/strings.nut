@@ -16,8 +16,8 @@ local descriptions = [
 				Type = ::UPD.EffectType.Passive,
 				Description = [
 					"Hits to the head apply [$ $|Skill+dazed_effect] for " + ::MSU.Text.colorPositive(M.ConcussiveDazeTurns) + " [turn|Concept.Turn].",
-					"One-handed: hits against " + controlledList + " targets refund " + ::MSU.Text.colorPositive(M.ConcussiveControlledAPRefund) + " [Action Point|Concept.ActionPoints] and " + pct(::Math.round(M.ConcussiveControlledFatigueRefund * 100)) + " of the skill\'s [Fatigue|Concept.Fatigue] cost.",
-					"Two-handed: when [$ $|Skill+strike_down_skill] or [$ $|Skill+knock_over_skill] stuns a target, all enemies adjacent to it are [Dazed|Skill+dazed_effect] for " + ::MSU.Text.colorPositive(M.ConcussiveShockwaveDazeTurns) + " [turn|Concept.Turn]."
+					"One-handed: [$ $|Skill+bash] and [$ $|Skill+knock_out] cost " + ::MSU.Text.colorPositive(M.ConcussiveControlledAPDiscount) + " [Action Point|Concept.ActionPoints] less against " + controlledList + " targets, and hits against them refund " + pct(::Math.round(M.ConcussiveControlledFatigueRefund * 100)) + " of the skill\'s [Fatigue|Concept.Fatigue] cost.",
+					"Two-handed: when [$ $|Skill+strike_down_skill] or [$ $|Skill+knock_over_skill] stuns a target, " + ::MSU.Text.colorPositive(1) + " random enemy adjacent to it is [Dazed|Skill+dazed_effect] for " + ::MSU.Text.colorPositive(M.ConcussiveShockwaveDazeTurns) + " [turn|Concept.Turn]."
 				]
 			}]
 		})

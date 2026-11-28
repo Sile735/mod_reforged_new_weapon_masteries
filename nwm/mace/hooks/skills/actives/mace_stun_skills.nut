@@ -4,3 +4,8 @@
 ::NWM.Mace.hookStunSkill("scripts/skills/actives/knock_out", 1);
 ::NWM.Mace.hookStunSkill("scripts/skills/actives/knock_over_skill", 1);
 ::NWM.Mace.hookStunSkill("scripts/skills/actives/strike_down_skill", 2);
+
+// Bash and Knock Out are the only one-handed mace skills: they get the Concussive Strikes AP discount
+// against controlled targets (::NWM.Mace.hookDiscountSkill; the discount only applies to mace attacks).
+::NWM.Mace.hookDiscountSkill("scripts/skills/actives/bash");
+::NWM.Mace.hookDiscountSkill("scripts/skills/actives/knock_out");

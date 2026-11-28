@@ -4,8 +4,9 @@
 // Design: every perk has a shared core plus a one-handed rider (tempo) and a two-handed rider (impact).
 //
 //  T2 Concussive Strikes - control:  head hits daze.
-//                                    1H: hits on controlled targets refund 1 AP and 25% of the skill's Fatigue cost.
-//                                    2H: stuns from Strike Down / Knock Over daze adjacent enemies.
+//                                    1H: attacks on controlled targets cost 1 AP less (see "AP discount" below),
+//                                        and hits on them refund 25% of the skill's Fatigue cost.
+//                                    2H: stuns from Strike Down / Knock Over daze 1 random adjacent enemy.
 //  T4 Mace Mastery       - focus:    vanilla/Reforged (25% less Fatigue, Bear Down, 100% stun, no Polemace
 //                                    adjacency penalty).
 //                                    1H: +10 Melee Defense until your next turn after stunning.
@@ -21,9 +22,9 @@
 	MasteryGuardMeleeDefense = 10,		// 1H: Melee Defense until your next turn after stunning
 	MasteryArmorIgnore = 0.15,			// 2H: additional damage ignoring armor vs controlled targets
 	ConcussiveDazeTurns = 1,			// head hits daze for this many turns
-	ConcussiveControlledAPRefund = 1,	// 1H: AP refunded on a hit against a controlled target
-	ConcussiveControlledFatigueRefund = 0.25,	// 1H: share of the skill's Fatigue cost refunded on such a hit
-	ConcussiveShockwaveDazeTurns = 1,	// 2H: dazes adjacent enemies when stunning
+	ConcussiveControlledAPDiscount = 1,	// 1H: Bash / Knock Out cost this much less against a controlled target
+	ConcussiveControlledFatigueRefund = 0.25,	// 1H: share of the skill's Fatigue cost refunded on a hit against one
+	ConcussiveShockwaveDazeTurns = 1,	// 2H: dazes 1 random adjacent enemy when stunning
 	CrushedMaxStacks1H = 5,
 	CrushedMaxStacks2H = 3,
 	WindedMaxStacks = 5,				// 1H Bone Breaker
@@ -106,9 +107,11 @@
 
 		local twoHanded = this.isTwoHanded(_skill);
 
-		// T2, two-handed: shockwave - dazes the enemies adjacent to the stunned target
+		// T2, two-handed: shockwave - dazes 1 random enemy adjacent to the stunned target.
+		// Only enemies that can actually be dazed are candidates (not immune, not already dazed).
 		if (twoHanded && _user.getSkills().hasSkill("perk.rf_concussive_strikes") && _target.isPlacedOnMap())
 		{
+			local candidates = [];
 			local tile = _target.getTile();
 			for (local i = 0; i < 6; i++)
 			{
@@ -118,9 +121,11 @@
 				if (!next.IsOccupiedByActor)
 					continue;
 				local other = next.getEntity();
-				if (other.getID() != _user.getID() && other.getID() != _target.getID() && !other.isAlliedWith(_user))
-					this.applyDaze(_user, other, this.ConcussiveShockwaveDazeTurns);
+				if (other.getID() != _user.getID() && other.isAlive() && !other.isAlliedWith(_user) && !other.getCurrentProperties().IsImmuneToDaze && !other.getSkills().hasSkill("effects.dazed"))
+					candidates.push(other);
 			}
+			if (candidates.len() != 0)
+				this.applyDaze(_user, ::MSU.Array.rand(candidates), this.ConcussiveShockwaveDazeTurns);
 		}
 
 		// T4, one-handed: guard up after stunning
@@ -133,6 +138,151 @@
 				_user.getSkills().update();
 			}
 		}
+	}
+
+	// ---- AP discount (T2 Concussive Strikes, one-handed): Bash and Knock Out cost 1 AP less against a controlled target.
+	// The game fixes a skill's AP cost before a target is chosen, so the discount works through a "cost target"
+	// stored on the skill (m.NWM_CostTarget) that getActionPointCost() looks at:
+	//   1. Charge:    while use() runs, the cost target is the attacked entity -> the AP actually paid is discounted.
+	//   2. Preview:   while hovering, the cost target is the hovered entity -> the AP bar preview shows the discount.
+	//   3. Selection: with only enough AP for the discounted cost, the skill still counts as affordable if a
+	//                 controlled enemy is in reach, and then only controlled enemies are valid targets.
+
+	// Whether the discount applies to _skill used by its owner against _target
+	function isDiscountTarget( _skill, _target )
+	{
+		if (_target == null || !::MSU.isKindOf(_target, "actor") || !_target.isAlive())
+			return false;
+		if (!this.isMaceAttack(_skill) || this.isTwoHanded(_skill))
+			return false;
+
+		local actor = _skill.getContainer().getActor();
+		return actor.getSkills().hasSkill("perk.rf_concussive_strikes") && !_target.isAlliedWith(actor) && this.isControlled(_target);
+	}
+
+	// AP cost of _skill without any cost target (the normal, undiscounted cost)
+	function getFullCost( _skill )
+	{
+		local saved = _skill.m.NWM_CostTarget;
+		_skill.m.NWM_CostTarget = null;
+		local cost = _skill.getActionPointCost();
+		_skill.m.NWM_CostTarget = saved;
+		return cost;
+	}
+
+	// Whether a controlled enemy is in reach of _skill (used for part 3)
+	function hasDiscountTargetInReach( _skill )
+	{
+		local actor = _skill.getContainer().getActor();
+		if (!actor.isPlacedOnMap())
+			return false;
+
+		local tile = actor.getTile();
+		for (local i = 0; i < 6; i++)
+		{
+			if (!tile.hasNextTile(i))
+				continue;
+			local next = tile.getNextTile(i);
+			if (next.IsOccupiedByActor && this.isDiscountTarget(_skill, next.getEntity()) && _skill.onVerifyTarget(tile, next))
+				return true;
+		}
+		return false;
+	}
+
+	// Pushes the AP/Fatigue preview of _skill to the turn sequence bar (only for the active, player-controlled entity)
+	function updateCostPreview( _skill )
+	{
+		local actor = _skill.getContainer().getActor();
+		if (!actor.isPlayerControlled() || !::Tactical.TurnSequenceBar.isActiveEntity(actor))
+			return;
+
+		local cost = _skill.getActionPointCost();
+		if (cost == _skill.m.NWM_PreviewCost)
+			return;	// the game calls the hover callback every frame; only update when the cost changes
+
+		_skill.m.NWM_PreviewCost = cost;
+		::Tactical.TurnSequenceBar.setActiveEntityCostsPreview({
+			ActionPoints = cost,
+			Fatigue = _skill.getFatigueCost(),
+			SkillID = _skill.getID()
+		});
+	}
+
+	function hookDiscountSkill( _script )
+	{
+		::NWM.HooksMod.hook(_script, function(q) {
+			q.m.NWM_CostTarget <- null;		// entity the current cost is calculated for (see above)
+			q.m.NWM_PreviewCost <- -1;		// last AP cost pushed to the preview bar
+
+			q.getActionPointCost = @(__original) { function getActionPointCost()
+			{
+				local cost = __original();
+				if (cost > 0 && this.m.NWM_CostTarget != null && ::NWM.Mace.isDiscountTarget(this, this.m.NWM_CostTarget))
+					cost = ::Math.max(0, cost - ::NWM.Mace.ConcussiveControlledAPDiscount);
+				return cost;
+			}}.getActionPointCost;
+
+			// 1. Charge
+			q.use = @(__original) { function use( _targetTile, _forFree = false )
+			{
+				this.m.NWM_CostTarget = _targetTile != null && _targetTile.IsOccupiedByActor ? _targetTile.getEntity() : null;
+				local ret = __original(_targetTile, _forFree);
+				this.m.NWM_CostTarget = null;
+				this.m.NWM_PreviewCost = -1;
+				return ret;
+			}}.use;
+
+			// 2. Preview while hovering
+			q.onTargetSelected = @(__original) { function onTargetSelected( _targetTile )
+			{
+				__original(_targetTile);
+				this.m.NWM_CostTarget = _targetTile.IsOccupiedByActor ? _targetTile.getEntity() : null;
+				::NWM.Mace.updateCostPreview(this);
+			}}.onTargetSelected;
+
+			q.onTargetDeselected = @(__original) { function onTargetDeselected()
+			{
+				__original();
+				this.m.NWM_CostTarget = null;
+				::NWM.Mace.updateCostPreview(this);
+				this.m.NWM_PreviewCost = -1;
+			}}.onTargetDeselected;
+
+			// 3. Selection with only enough AP for the discounted cost
+			q.isAffordable = @(__original) { function isAffordable()
+			{
+				if (__original())
+					return true;
+				if (this.m.NWM_CostTarget != null)
+					return false;	// a specific target was already considered by __original
+
+				local actor = this.getContainer().getActor();
+				local cost = ::Math.max(0, this.getActionPointCost() - ::NWM.Mace.ConcussiveControlledAPDiscount);
+				return cost + actor.getCurrentProperties().AdditionalActionPointCost <= actor.getActionPoints()
+					&& this.getFatigueCost() + actor.getFatigue() <= actor.getFatigueMax()
+					&& ::NWM.Mace.hasDiscountTargetInReach(this);
+			}}.isAffordable;
+
+			// When only the discounted cost is affordable, only controlled enemies are valid targets
+			q.onVerifyTarget = @(__original) { function onVerifyTarget( _originTile, _targetTile )
+			{
+				if (!__original(_originTile, _targetTile))
+					return false;
+
+				local actor = this.getContainer().getActor();
+				if (::NWM.Mace.getFullCost(this) + actor.getCurrentProperties().AdditionalActionPointCost <= actor.getActionPoints())
+					return true;
+
+				return _targetTile.IsOccupiedByActor && ::NWM.Mace.isDiscountTarget(this, _targetTile.getEntity());
+			}}.onVerifyTarget;
+
+			q.onTurnEnd = @(__original) { function onTurnEnd()
+			{
+				__original();
+				this.m.NWM_CostTarget = null;
+				this.m.NWM_PreviewCost = -1;
+			}}.onTurnEnd;
+		});
 	}
 
 	// ---- Hooks the three stun skills so the perks above can react to a stun (::NWM.Mace.onStun).
