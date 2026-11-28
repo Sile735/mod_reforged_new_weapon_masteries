@@ -1,0 +1,4 @@
+<brush name="gfx/nwm_icons.png" version="17">
+  <sprite id="nwm_mace_mastery_mini" offsetY="35" ic="FF0A1448" img="skills\mini\nwm_mace_mastery_mini.png" />
+  <sprite id="nwm_mace_mastery" ic="FF3F4E6E" img="skills\nwm_mace_mastery.png" />
+</brush>

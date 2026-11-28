@@ -136,6 +136,12 @@
 			{
 				mastery.m.NWM_IsGuardActive = true;
 				_user.getSkills().update();
+
+				// Flash the Mace Mastery icon over the character (brushes/nwm_icons.brush) and log it
+				if (_user.isPlacedOnMap())
+					mastery.spawnIcon("nwm_mace_mastery", _user.getTile());
+				if (!_user.isHiddenToPlayer())
+					::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " presses the advantage: " + ::MSU.Text.colorPositive("+" + this.MasteryGuardMeleeDefense) + " Melee Defense");
 			}
 		}
 	}
