@@ -145,6 +145,10 @@ Safe to add to or remove from an existing savegame.
 
 ## Changelog
 
+**0.2.4**
+- Ironbreaker tooltip shortened: the attacks of opportunity / Rebuke rule now lives in the **Full Armor Break**
+  hover text
+
 **0.2.3**
 - Full Armor Break threshold lowered from 200 to **150** maximum durability, so the hammer perks also work in
   mid-game fights (noble footmen, standard bearers, Reforged squires / heralds / marauders, elite Ancient Dead)

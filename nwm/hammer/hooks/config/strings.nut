@@ -64,7 +64,6 @@ local getDescriptions = function()
 						Type = ::UPD.EffectType.Passive,
 						Description = [
 							"After a " + fullBreak + ", your next [$ $|Skill+hammer] (not the Polehammer\'s), [$ $|Skill+crush_armor], [$ $|Skill+demolish_armor_skill], [$ $|Skill+shatter_skill], [$ $|Skill+rf_pummel_skill] or [$ $|Skill+split_shield] costs " + ::MSU.Text.colorPositive(H.IronbreakerAPDiscount) + " [Action Points|Concept.ActionPoints] less, deals " + ::MSU.Text.colorNegative(::Math.round(H.IronbreakerDamageMult * 100) + "%") + " damage and builds " + pct(H.IronbreakerFatigueMult) + " [Fatigue|Concept.Fatigue]. Once per [turn|Concept.Turn].",
-							"Also triggers on attacks of opportunity and [$ $|Perk+perk_rf_rebuke] counterattacks during the enemies\' turns: the discount then waits for your next [turn|Concept.Turn]. An unused discount is lost at the end of your [turn|Concept.Turn].",
 							"Two-handed: [$ $|Skill+shatter_skill] gains " + ::MSU.Text.colorPositive("+" + H.ShatterHitChanceBonus + "%") + " chance to hit."
 						]
 					},
@@ -86,7 +85,7 @@ local getDescriptions = function()
 	concepts.NWM_FullArmorBreak <- ::MSU.Class.BasicTooltip("Full Armor Break", ::Reforged.Mod.Tooltips.parseString(
 		"A Full Armor Break happens when a hammer hit reduces a head or body armor piece to " + ::MSU.Text.colorNegative("0") + " durability, and that piece has at least " + ::MSU.Text.colorPositive(H.ArmorBreakMinDurability) + " maximum durability.\n\n"
 		+ "Lighter pieces (below " + ::MSU.Text.colorPositive(H.ArmorBreakMinDurability) + " maximum durability) and pieces that were already at " + ::MSU.Text.colorNegative("0") + " do not count. The maximum durability is the piece\'s full value, not what is left of it.\n\n"
-		+ "Every hammer hit counts, also attacks of opportunity and [$ $|Perk+perk_rf_rebuke] counterattacks. A ringing sound plays when it happens. Used by [$ $|Perk+perk_rf_rattle] and [$ $|Perk+perk_rf_deep_impact]."
+		+ "Every hammer hit counts, also attacks of opportunity and [$ $|Perk+perk_rf_rebuke] counterattacks. When this happens during an enemy\'s [turn|Concept.Turn], the [$ $|Perk+perk_rf_deep_impact] discount waits for your next [turn|Concept.Turn]; an unused discount is lost at the end of your [turn|Concept.Turn].\n\nA ringing sound plays when it happens. Used by [$ $|Perk+perk_rf_rattle] and [$ $|Perk+perk_rf_deep_impact]."
 	));
 
 	foreach (entry in getDescriptions())
