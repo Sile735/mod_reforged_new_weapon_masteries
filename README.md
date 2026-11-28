@@ -106,8 +106,8 @@ A character is **Controlled** while affected by any of these effects:
 
 **Dazed, Stunned, Staggered, Rattled, Netted, Webbed, Rooted, Sleeping, Disarmed** or **Distracted**.
 
-This is Reforged's Bear Down list plus Disarmed and Distracted. It is used by the reworked Mace perks and by
-Executioner. Reforged's Bear Down itself keeps its own list.
+This is Reforged's Bear Down list plus Disarmed and Distracted. The same list is used everywhere: the Mace perks,
+**Bear Down** and Executioner.
 
 ## Executioner
 
@@ -144,6 +144,10 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.2.6**
+- **Bear Down** now works against every **Controlled** target, so Disarmed and Distracted count too (one list everywhere)
+- Controlled and Full Armor Break hover texts rewritten for players: shorter, with flavor
 
 **0.2.5**
 - Crushed (Bone Breaker): **−5 Melee Skill** per stack instead of −5 Melee Defense (still −5 Initiative)

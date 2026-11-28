@@ -1,5 +1,6 @@
-// "Controlled": a character affected by any of these effects. Used by the reworked Mace perks and by Executioner.
-// Reforged's Bear Down list plus Disarmed and Distracted (Bear Down itself is left unchanged).
+// "Controlled": a character affected by any of these effects. The single list behind every Controlled check:
+// the Mace perks, Bear Down (its own list is replaced by this one) and Executioner.
+// Reforged's original Bear Down list plus Disarmed and Distracted.
 ::NWM.ControlEffects <- [
 	"effects.stunned",
 	"effects.dazed",

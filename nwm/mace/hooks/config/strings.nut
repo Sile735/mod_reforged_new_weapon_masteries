@@ -65,6 +65,21 @@ local getDescriptions = function()
 			})
 		},
 		{
+			// Granted by Mace Mastery; uses the Controlled list (nwm/mace/hooks/skills/perks/perk_rf_bear_down.nut)
+			ID = "perk.rf_bear_down",
+			Key = "RF_BearDown",
+			Description = ::UPD.getDescription({
+				Fluff = "\'Give their \'ead a nice knock, then move in for the kill!\'",
+				Requirement = "Mace",
+				Effects = [{
+					Type = ::UPD.EffectType.Passive,
+					Description = [
+						"Against " + controlled + " targets, gain " + ::MSU.Text.colorPositive("+15%") + " chance to hit the head and " + ::MSU.Text.colorPositive("33%") + " reduced [threshold|Concept.InjuryThreshold] to inflict [injuries|Concept.InjuryTemporary]."
+					]
+				}]
+			})
+		},
+		{
 			// Not a mace perk: Executioner now uses the same Controlled list (nwm/hooks/skills/perks/perk_coup_de_grace.nut)
 			ID = "perk.coup_de_grace",
 			Key = "CoupDeGrace",
@@ -85,7 +100,7 @@ local getDescriptions = function()
 	// The "Controlled" keyword: hovering it lists the effects, each of which can be hovered again
 	local concepts = ::MSU.System.Tooltips.Mods[::Reforged.ID].Concept;
 	concepts.NWM_Controlled <- ::MSU.Class.BasicTooltip("Controlled", ::Reforged.Mod.Tooltips.parseString(
-		"A character is Controlled while affected by any of these effects: [Dazed|Skill+dazed_effect], [Stunned|Skill+stunned_effect], [Staggered|Skill+staggered_effect], [Rattled|Skill+rf_rattled_effect], [Netted|Skill+net_effect], [Webbed|Skill+web_effect], [Rooted|Skill+rooted_effect], [Sleeping|Skill+sleeping_effect], [Disarmed|Skill+disarmed_effect] or [Distracted|Skill+distracted_effect].\n\nUsed by the reworked Mace perks and [$ $|Perk+perk_coup_de_grace]. [$ $|Perk+perk_rf_bear_down] uses the same list except Disarmed and Distracted."
+		"Reeling, pinned or senseless, a Controlled foe can barely fight back.\n\nA character is Controlled while [Dazed|Skill+dazed_effect], [Stunned|Skill+stunned_effect], [Staggered|Skill+staggered_effect], [Rattled|Skill+rf_rattled_effect], [Netted|Skill+net_effect], [Webbed|Skill+web_effect], [Rooted|Skill+rooted_effect], [Sleeping|Skill+sleeping_effect], [Disarmed|Skill+disarmed_effect] or [Distracted|Skill+distracted_effect]."
 	));
 
 	foreach (entry in getDescriptions())

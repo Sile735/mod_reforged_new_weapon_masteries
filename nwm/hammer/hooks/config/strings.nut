@@ -83,9 +83,9 @@ local getDescriptions = function()
 	// The "Full Armor Break" keyword. Registered before the descriptions are parsed, which link to it.
 	local concepts = ::MSU.System.Tooltips.Mods[::Reforged.ID].Concept;
 	concepts.NWM_FullArmorBreak <- ::MSU.Class.BasicTooltip("Full Armor Break", ::Reforged.Mod.Tooltips.parseString(
-		"A Full Armor Break happens when a hammer hit reduces a head or body armor piece to " + ::MSU.Text.colorNegative("0") + " durability, and that piece has at least " + ::MSU.Text.colorPositive(H.ArmorBreakMinDurability) + " maximum durability.\n\n"
-		+ "Lighter pieces (below " + ::MSU.Text.colorPositive(H.ArmorBreakMinDurability) + " maximum durability) and pieces that were already at " + ::MSU.Text.colorNegative("0") + " do not count. The maximum durability is the piece\'s full value, not what is left of it.\n\n"
-		+ "Every hammer hit counts, also attacks of opportunity and [$ $|Perk+perk_rf_rebuke] counterattacks. When this happens during an enemy\'s [turn|Concept.Turn], the [$ $|Perk+perk_rf_deep_impact] discount waits for your next [turn|Concept.Turn]; an unused discount is lost at the end of your [turn|Concept.Turn].\n\nA ringing sound plays when it happens. Used by [$ $|Perk+perk_rf_rattle] and [$ $|Perk+perk_rf_deep_impact]."
+		"Steel buckles, rivets burst, and the blow rings out like a bell.\n\n"
+		+ "A hammer hit that brings a head or body armor piece down to " + ::MSU.Text.colorNegative("0") + " durability, if that piece has at least " + ::MSU.Text.colorPositive(H.ArmorBreakMinDurability) + " maximum durability (its full value, not what is left of it). Lighter armor, or armor already at " + ::MSU.Text.colorNegative("0") + ", does not count.\n\n"
+		+ "Attacks of opportunity and [$ $|Perk+perk_rf_rebuke] counterattacks count too. A break during an enemy\'s [turn|Concept.Turn] saves [$ $|Perk+perk_rf_deep_impact]\'s discount for your next [turn|Concept.Turn]; unused, it fades at the end of that [turn|Concept.Turn]."
 	));
 
 	foreach (entry in getDescriptions())
