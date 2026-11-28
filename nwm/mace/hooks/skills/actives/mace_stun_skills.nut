@@ -1,5 +1,6 @@
 // Knock Out (1H maces, lute, goblin staff), Knock Over (Polemace and others), Strike Down (2H maces):
-// stun chance comes from ::NWM.Mace.getStunChance (85% with Mace Mastery instead of guaranteed).
+// same stun rules as vanilla (100% with Mace Mastery, otherwise 75%), hooked so that the reworked perks
+// can react to a stun (::NWM.Mace.onStun: 2H shockwave, 1H Melee Defense after stunning).
 ::NWM.Mace.hookStunSkill("scripts/skills/actives/knock_out", 1);
 ::NWM.Mace.hookStunSkill("scripts/skills/actives/knock_over_skill", 1);
 ::NWM.Mace.hookStunSkill("scripts/skills/actives/strike_down_skill", 2);

@@ -1,8 +1,7 @@
-// T4 Mace Mastery (on top of vanilla + Reforged: 25% less Fatigue, Bear Down, no Polemace adjacency penalty)
-//  Core:       Knock Out / Knock Over / Strike Down stun at 85% instead of always (see mace_helpers.nut).
+// T4 Mace Mastery (on top of vanilla + Reforged: 25% less Fatigue, Bear Down, 100% stun with Knock Out /
+// Knock Over / Strike Down, no Polemace adjacency penalty)
 //  One-handed: after stunning with a mace, +10 Melee Defense until your next turn (set in ::NWM.Mace.onStun).
 //  Two-handed: two-handed mace attacks ignore an additional 15% of armor against controlled targets.
-//  Reach:      Knock Over has +10% stun chance when used from 2 tiles away (see getStunChance).
 ::NWM.HooksMod.hook("scripts/skills/perks/perk_mastery_mace", function(q) {
 	q.m.NWM_IsGuardActive <- false;
 

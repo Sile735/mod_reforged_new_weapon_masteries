@@ -1,12 +1,11 @@
 // T7 Bone Breaker (rework of Reforged's perk)
-//  Core:       every mace hit Crushes the target (-5 Melee Defense, -5 Initiative per stack, whole battle),
+//  Core:       every mace hit adds a stack of Crushed (-5 Melee Defense, -5 Initiative, whole battle),
 //              also against stun-immune enemies.
-//  One-handed: up to 5 stacks (2H: 3), and each stack also lowers Fatigue recovery by 3.
-//  Two-handed: hits on controlled targets always inflict an injury (Reforged's mechanic, now 2H only);
-//              +20% damage against stun-immune targets.
-//  Reach:      hits from 2 tiles away apply 1 extra stack.
+//  One-handed: up to 5 Crushed stacks, and every hit also adds a stack of Winded (-3 Fatigue Recovery, up to 5).
+//  Two-handed: up to 3 Crushed stacks. Hits on controlled targets always inflict an injury (Reforged's
+//              mechanic, now 2H only); +20% damage against stun-immune targets.
 ::NWM.HooksMod.hook("scripts/skills/perks/perk_rf_bone_breaker", function(q) {
-	// Crushed on every hit
+	// Crushed / Winded on every hit
 	q.onTargetHit = @(__original) { function onTargetHit( _skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor )
 	{
 		__original(_skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor);
@@ -15,11 +14,15 @@
 		if (!_targetEntity.isAlive() || !::NWM.Mace.isMaceAttack(_skill))
 			return;
 
-		local actor = this.getContainer().getActor();
-		local twoHanded = ::NWM.Mace.isTwoHanded(_skill);
-		local stacks = 1 + (::NWM.Mace.isFromReach(actor, _targetEntity) ? ::NWM.Mace.CrushedReachExtraStacks : 0);
-		local maxStacks = twoHanded ? ::NWM.Mace.CrushedMaxStacks2H : ::NWM.Mace.CrushedMaxStacks1H;
-		::NWM.Mace.applyCrushed(_targetEntity, stacks, maxStacks, !twoHanded);
+		if (::NWM.Mace.isTwoHanded(_skill))
+		{
+			::NWM.Mace.addStacks(_targetEntity, "scripts/skills/effects/nwm_crushed_effect", "effects.nwm_crushed", 1, ::NWM.Mace.CrushedMaxStacks2H);
+		}
+		else
+		{
+			::NWM.Mace.addStacks(_targetEntity, "scripts/skills/effects/nwm_crushed_effect", "effects.nwm_crushed", 1, ::NWM.Mace.CrushedMaxStacks1H);
+			::NWM.Mace.addStacks(_targetEntity, "scripts/skills/effects/nwm_winded_effect", "effects.nwm_winded", 1, ::NWM.Mace.WindedMaxStacks);
+		}
 	}}.onTargetHit;
 
 	// Two-handed: +20% damage against stun-immune targets

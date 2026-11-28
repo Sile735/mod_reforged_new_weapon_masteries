@@ -1,15 +1,13 @@
-// Crushed (applied by the reworked Bone Breaker perk, see nwm/mace/hooks/skills/perks/perk_rf_bone_breaker.nut)
+// Crushed (applied by every mace hit with the reworked Bone Breaker perk,
+// see nwm/mace/hooks/skills/perks/perk_rf_bone_breaker.nut)
 // Per stack: -5 Melee Defense and -5 Initiative for the rest of the battle.
-// "Weakening" (applied by one-handed maces): each stack also lowers Fatigue recovery by 3.
 // The maximum number of stacks is the highest maximum of all maces that hit the target (2H: 3, 1H: 5).
 this.nwm_crushed_effect <- ::inherit("scripts/skills/skill", {
 	m = {
 		Stacks = 0,
 		MaxStacks = 3,
-		IsWeakening = false,
 		MeleeDefensePerStack = 5,
-		InitiativePerStack = 5,
-		FatigueRecoveryPerStack = 3
+		InitiativePerStack = 5
 	},
 
 	function create()
@@ -25,11 +23,10 @@ this.nwm_crushed_effect <- ::inherit("scripts/skills/skill", {
 		this.m.IsSerialized = false;
 	}
 
-	function addStacks( _stacks, _maxStacks, _isWeakening )
+	function addStacks( _stacks, _maxStacks )
 	{
 		this.m.MaxStacks = ::Math.max(this.m.MaxStacks, _maxStacks);
 		this.m.Stacks = ::Math.min(this.m.MaxStacks, this.m.Stacks + _stacks);
-		this.m.IsWeakening = this.m.IsWeakening || _isWeakening;
 	}
 
 	function getName()
@@ -54,15 +51,6 @@ this.nwm_crushed_effect <- ::inherit("scripts/skills/skill", {
 				text = ::MSU.Text.colorNegative("-" + this.m.InitiativePerStack * this.m.Stacks) + " Initiative"
 			}
 		]);
-		if (this.m.IsWeakening)
-		{
-			ret.push({
-				id = 12,
-				type = "text",
-				icon = "ui/icons/fatigue.png",
-				text = ::MSU.Text.colorNegative("-" + this.m.FatigueRecoveryPerStack * this.m.Stacks) + " Fatigue recovery per turn"
-			});
-		}
 		return ret;
 	}
 
@@ -70,7 +58,5 @@ this.nwm_crushed_effect <- ::inherit("scripts/skills/skill", {
 	{
 		_properties.MeleeDefense -= this.m.MeleeDefensePerStack * this.m.Stacks;
 		_properties.Initiative -= this.m.InitiativePerStack * this.m.Stacks;
-		if (this.m.IsWeakening)
-			_properties.FatigueRecoveryRate -= this.m.FatigueRecoveryPerStack * this.m.Stacks;
 	}
 });
