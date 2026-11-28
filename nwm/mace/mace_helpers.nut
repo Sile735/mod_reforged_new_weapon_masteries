@@ -100,8 +100,14 @@
 			effect = ::new(_script);
 			_target.getSkills().add(effect);
 		}
+		local before = effect.m.Stacks;
 		effect.addStacks(_stacks, _maxStacks);
 		_target.getSkills().update();
+
+		// Flash the effect's icon over the target when a stack was actually added
+		// (sprite = IconMini without "_mini", e.g. nwm_crushed; brushes/nwm_icons.brush)
+		if (effect.m.Stacks > before && _target.isPlacedOnMap())
+			effect.spawnIcon(effect.m.IconMini.slice(0, -5), _target.getTile());
 	}
 
 	// Called by the stun skills whenever they stun a target with a mace

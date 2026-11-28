@@ -13,7 +13,8 @@ this.nwm_winded_effect <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "effects.nwm_winded";
 		this.m.Name = "Winded";
 		this.m.Description = "Blow after blow to the body has knocked the air out of this character. Catching their breath gets harder with every hit.";
-		this.m.Icon = "ui/perks/perk_rf_bone_breaker.png";
+		this.m.Icon = "skills/nwm_winded.png";		// gfx/skills
+		this.m.IconMini = "nwm_winded_mini";		// shown above the HP bar (brushes/nwm_icons.brush)
 		this.m.Type = ::Const.SkillType.StatusEffect;
 		this.m.IsActive = false;
 		this.m.IsStacking = false;

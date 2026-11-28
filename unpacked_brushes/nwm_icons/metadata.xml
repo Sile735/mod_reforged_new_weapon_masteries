@@ -1,4 +1,8 @@
 <brush name="gfx/nwm_icons.png" version="17">
   <sprite id="nwm_mace_mastery_mini" offsetY="35" ic="FF0A1448" img="skills\mini\nwm_mace_mastery_mini.png" />
   <sprite id="nwm_mace_mastery" ic="FF3F4E6E" img="skills\nwm_mace_mastery.png" />
+  <sprite id="nwm_crushed_mini" offsetY="35" ic="FF0A1448" img="skills\mini\nwm_crushed_mini.png" />
+  <sprite id="nwm_crushed" ic="FF3F4E6E" img="skills\nwm_crushed.png" />
+  <sprite id="nwm_winded_mini" offsetY="35" ic="FF0A1448" img="skills\mini\nwm_winded_mini.png" />
+  <sprite id="nwm_winded" ic="FF3F4E6E" img="skills\nwm_winded.png" />
 </brush>

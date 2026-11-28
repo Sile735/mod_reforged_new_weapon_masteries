@@ -15,7 +15,8 @@ this.nwm_crushed_effect <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "effects.nwm_crushed";
 		this.m.Name = "Crushed";
 		this.m.Description = "Bones have been cracked and joints battered. This character moves and defends noticeably worse for the rest of the battle.";
-		this.m.Icon = "ui/perks/perk_rf_bone_breaker.png";
+		this.m.Icon = "skills/nwm_crushed.png";		// gfx/skills
+		this.m.IconMini = "nwm_crushed_mini";		// shown above the HP bar (brushes/nwm_icons.brush)
 		this.m.Type = ::Const.SkillType.StatusEffect;
 		this.m.IsActive = false;
 		this.m.IsStacking = false;
