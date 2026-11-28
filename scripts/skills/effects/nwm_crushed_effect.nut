@@ -34,21 +34,31 @@ this.nwm_crushed_effect <- ::inherit("scripts/skills/skill", {
 		return this.m.Name + " (" + this.m.Stacks + "/" + this.m.MaxStacks + ")";
 	}
 
+	// Shows the per-stack values; on a character (Stacks > 0) also the current total in brackets.
+	// The perk descriptions only link to this effect, so the numbers live here.
 	function getTooltip()
 	{
 		local ret = this.skill.getTooltip();
+		local stacks = this.m.Stacks;
+		local total = @(_perStack) stacks > 0 ? " (currently " + ::MSU.Text.colorNegative("-" + _perStack * stacks) + ")" : "";
 		ret.extend([
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = ::MSU.Text.colorNegative("-" + this.m.MeleeDefensePerStack * this.m.Stacks) + " Melee Defense"
+				text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("-" + this.m.MeleeDefensePerStack) + " [Melee Defense|Concept.MeleeDefense] per stack" + total(this.m.MeleeDefensePerStack))
 			},
 			{
 				id = 11,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = ::MSU.Text.colorNegative("-" + this.m.InitiativePerStack * this.m.Stacks) + " Initiative"
+				text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("-" + this.m.InitiativePerStack) + " [Initiative|Concept.Initiative] per stack" + total(this.m.InitiativePerStack))
+			},
+			{
+				id = 12,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Lasts until the end of the battle. Up to " + ::NWM.Mace.CrushedMaxStacks1H + " stacks from one-handed maces, " + ::NWM.Mace.CrushedMaxStacks2H + " from two-handed maces"
 			}
 		]);
 		return ret;

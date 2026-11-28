@@ -32,15 +32,26 @@ this.nwm_winded_effect <- ::inherit("scripts/skills/skill", {
 		return this.m.Name + " (" + this.m.Stacks + "/" + this.m.MaxStacks + ")";
 	}
 
+	// Shows the per-stack value; on a character (Stacks > 0) also the current total in brackets.
+	// The perk description only links to this effect, so the numbers live here.
 	function getTooltip()
 	{
 		local ret = this.skill.getTooltip();
-		ret.push({
-			id = 10,
-			type = "text",
-			icon = "ui/icons/fatigue.png",
-			text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("-" + this.m.FatigueRecoveryPerStack * this.m.Stacks) + " [Fatigue Recovery|Concept.FatigueRecovery] per turn")
-		});
+		local total = this.m.Stacks > 0 ? " (currently " + ::MSU.Text.colorNegative("-" + this.m.FatigueRecoveryPerStack * this.m.Stacks) + ")" : "";
+		ret.extend([
+			{
+				id = 10,
+				type = "text",
+				icon = "ui/icons/fatigue.png",
+				text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("-" + this.m.FatigueRecoveryPerStack) + " [Fatigue Recovery|Concept.FatigueRecovery] per stack" + total)
+			},
+			{
+				id = 11,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Lasts until the end of the battle. Up to " + this.m.MaxStacks + " stacks"
+			}
+		]);
 		return ret;
 	}
 
