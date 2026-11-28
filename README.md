@@ -62,8 +62,9 @@ Two-handed hammers were already the strongest hammers. The rework makes **one-ha
 worth playing without making two-handed hammers stronger. It does this without separate one-handed / two-handed
 riders: the rules themselves favor weapons that attack often and use Destroy Armor or Demolish Armor.
 
-A **full armor break** = a hammer hit takes a head or body armor piece with at least **200 maximum durability** down to 0.
-It plays its own sound (an impact with a ringing bell).
+A **Full Armor Break** = a hammer hit takes a head or body armor piece with at least **200 maximum durability** down to 0.
+Lighter pieces, and pieces that were already at 0, don't count. It plays its own sound (an impact with a ringing bell).
+In game, "Full Armor Break" can be hovered in the Rattle and Ironbreaker tooltips.
 
 | Tier | Perk | Effect |
 |---|---|---|
@@ -141,6 +142,10 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.2.1**
+- New hoverable **Full Armor Break** keyword in the Rattle and Ironbreaker tooltips, explaining exactly what counts
+  (200+ maximum durability, reduced to 0); the threshold is highlighted in the perk texts
 
 **0.2.0** – Hammer rework
 - Rattle: Rattled stacks up to 2 times; new Steadfast self-buff (−5% damage taken per stack, up to 4), 2 stacks on a
