@@ -1,7 +1,10 @@
-// Shared helpers first, then all hook files
+// Shared systems and helpers first, then all hook files
 ::include("nwm/controlled.nut");
+::include("nwm/cost_target.nut");		// target-dependent skill costs, used by the Mace and Dagger perks
 ::include("nwm/mace/mace_helpers.nut");
 ::include("nwm/hammer/hammer_helpers.nut");
+::include("nwm/dagger/dagger_helpers.nut");
 ::includeFiles(::IO.enumerateFiles("nwm/hooks"));		// perks not tied to one weapon (Executioner)
 ::includeFiles(::IO.enumerateFiles("nwm/mace/hooks"));
 ::includeFiles(::IO.enumerateFiles("nwm/hammer/hooks"));
+::includeFiles(::IO.enumerateFiles("nwm/dagger/hooks"));

@@ -136,12 +136,8 @@
 	}
 
 	// ---- AP discount (T2 Concussive Strikes, one-handed): Bash and Knock Out cost 1 AP less against a controlled target.
-	// The game fixes a skill's AP cost before a target is chosen, so the discount works through a "cost target"
-	// stored on the skill (m.NWM_CostTarget) that getActionPointCost() looks at:
-	//   1. Charge:    while use() runs, the cost target is the attacked entity -> the AP actually paid is discounted.
-	//   2. Preview:   while hovering, the cost target is the hovered entity -> the AP bar preview shows the discount.
-	//   3. Selection: with only enough AP for the discounted cost, the skill still counts as affordable if a
-	//                 controlled enemy is in reach, and then only controlled enemies are valid targets.
+	// The cost depends on the target, so it runs through the shared target-dependent cost system (nwm/cost_target.nut);
+	// the modifier is registered in hooks/skills/actives/mace_stun_skills.nut.
 
 	// Whether the discount applies to _skill used by its owner against _target
 	function isDiscountTarget( _skill, _target )
@@ -153,131 +149,6 @@
 
 		local actor = _skill.getContainer().getActor();
 		return actor.getSkills().hasSkill("perk.rf_concussive_strikes") && !_target.isAlliedWith(actor) && ::NWM.isControlled(_target);
-	}
-
-	// AP cost of _skill without any cost target (the normal, undiscounted cost)
-	function getFullCost( _skill )
-	{
-		local saved = _skill.m.NWM_CostTarget;
-		_skill.m.NWM_CostTarget = null;
-		local cost = _skill.getActionPointCost();
-		_skill.m.NWM_CostTarget = saved;
-		return cost;
-	}
-
-	// Whether a controlled enemy is in reach of _skill (used for part 3)
-	function hasDiscountTargetInReach( _skill )
-	{
-		local actor = _skill.getContainer().getActor();
-		if (!actor.isPlacedOnMap())
-			return false;
-
-		local tile = actor.getTile();
-		for (local i = 0; i < 6; i++)
-		{
-			if (!tile.hasNextTile(i))
-				continue;
-			local next = tile.getNextTile(i);
-			if (next.IsOccupiedByActor && this.isDiscountTarget(_skill, next.getEntity()) && _skill.onVerifyTarget(tile, next))
-				return true;
-		}
-		return false;
-	}
-
-	// Pushes the AP/Fatigue preview of _skill to the turn sequence bar (only for the active, player-controlled entity)
-	function updateCostPreview( _skill )
-	{
-		local actor = _skill.getContainer().getActor();
-		if (!actor.isPlayerControlled() || !::Tactical.TurnSequenceBar.isActiveEntity(actor))
-			return;
-
-		local cost = _skill.getActionPointCost();
-		if (cost == _skill.m.NWM_PreviewCost)
-			return;	// the game calls the hover callback every frame; only update when the cost changes
-
-		_skill.m.NWM_PreviewCost = cost;
-		::Tactical.TurnSequenceBar.setActiveEntityCostsPreview({
-			ActionPoints = cost,
-			Fatigue = _skill.getFatigueCost(),
-			SkillID = _skill.getID()
-		});
-	}
-
-	function hookDiscountSkill( _script )
-	{
-		::NWM.HooksMod.hook(_script, function(q) {
-			q.m.NWM_CostTarget <- null;		// entity the current cost is calculated for (see above)
-			q.m.NWM_PreviewCost <- -1;		// last AP cost pushed to the preview bar
-
-			q.getActionPointCost = @(__original) { function getActionPointCost()
-			{
-				local cost = __original();
-				if (cost > 0 && this.m.NWM_CostTarget != null && ::NWM.Mace.isDiscountTarget(this, this.m.NWM_CostTarget))
-					cost = ::Math.max(0, cost - ::NWM.Mace.ConcussiveControlledAPDiscount);
-				return cost;
-			}}.getActionPointCost;
-
-			// 1. Charge
-			q.use = @(__original) { function use( _targetTile, _forFree = false )
-			{
-				this.m.NWM_CostTarget = _targetTile != null && _targetTile.IsOccupiedByActor ? _targetTile.getEntity() : null;
-				local ret = __original(_targetTile, _forFree);
-				this.m.NWM_CostTarget = null;
-				this.m.NWM_PreviewCost = -1;
-				return ret;
-			}}.use;
-
-			// 2. Preview while hovering
-			q.onTargetSelected = @(__original) { function onTargetSelected( _targetTile )
-			{
-				__original(_targetTile);
-				this.m.NWM_CostTarget = _targetTile.IsOccupiedByActor ? _targetTile.getEntity() : null;
-				::NWM.Mace.updateCostPreview(this);
-			}}.onTargetSelected;
-
-			q.onTargetDeselected = @(__original) { function onTargetDeselected()
-			{
-				__original();
-				this.m.NWM_CostTarget = null;
-				::NWM.Mace.updateCostPreview(this);
-				this.m.NWM_PreviewCost = -1;
-			}}.onTargetDeselected;
-
-			// 3. Selection with only enough AP for the discounted cost
-			q.isAffordable = @(__original) { function isAffordable()
-			{
-				if (__original())
-					return true;
-				if (this.m.NWM_CostTarget != null)
-					return false;	// a specific target was already considered by __original
-
-				local actor = this.getContainer().getActor();
-				local cost = ::Math.max(0, this.getActionPointCost() - ::NWM.Mace.ConcussiveControlledAPDiscount);
-				return cost + actor.getCurrentProperties().AdditionalActionPointCost <= actor.getActionPoints()
-					&& this.getFatigueCost() + actor.getFatigue() <= actor.getFatigueMax()
-					&& ::NWM.Mace.hasDiscountTargetInReach(this);
-			}}.isAffordable;
-
-			// When only the discounted cost is affordable, only controlled enemies are valid targets
-			q.onVerifyTarget = @(__original) { function onVerifyTarget( _originTile, _targetTile )
-			{
-				if (!__original(_originTile, _targetTile))
-					return false;
-
-				local actor = this.getContainer().getActor();
-				if (::NWM.Mace.getFullCost(this) + actor.getCurrentProperties().AdditionalActionPointCost <= actor.getActionPoints())
-					return true;
-
-				return _targetTile.IsOccupiedByActor && ::NWM.Mace.isDiscountTarget(this, _targetTile.getEntity());
-			}}.onVerifyTarget;
-
-			q.onTurnEnd = @(__original) { function onTurnEnd()
-			{
-				__original();
-				this.m.NWM_CostTarget = null;
-				this.m.NWM_PreviewCost = -1;
-			}}.onTurnEnd;
-		});
 	}
 
 	// ---- Hooks the three stun skills so the perks above can react to a stun (::NWM.Mace.onStun).

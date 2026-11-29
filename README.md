@@ -10,10 +10,10 @@ Every reworked perk has a **core** effect for everyone, plus a **one-handed** ri
 and a **two-handed** rider (impact: big hits, crowd control).
 
 Currently reworked: **Mace** (Concussive Strikes, Mace Mastery, Bone Breaker), **Hammer** (Rattle, Hammer Mastery,
-Ironbreaker) and **Executioner**.
+Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus Deathblow) and **Executioner**.
 
-> All perk descriptions are rewritten in game. Hover **Controlled**, **Crushed**, **Winded**, **Steadfast** or any
-> effect name in a perk tooltip to see exactly what it does.
+> All perk descriptions are rewritten in game. Hover **Controlled**, **Northern Daggers**, **Crushed**, **Winded**,
+> **Steadfast** or any effect name in a perk tooltip to see exactly what it does.
 
 ---
 
@@ -100,6 +100,59 @@ Smite is never discounted, so two-handed hammers gain control, not damage.
 
 ---
 
+## Dagger
+
+Daggers have no two-handed version, so instead of one-handed / two-handed riders the rework supports four playstyles:
+the early-game **Puncturer**, the **Duelist** with a shield, the **Assassin** who darts in and out, and the
+**finisher** who sets up a Controlled target (for example with a mace) and swaps to a Qatal.
+
+**Northern Daggers** = Knife, Dagger, Rondel Dagger, Named Dagger and Obsidian Dagger. Qatal Daggers and the
+Sword/Dagger hybrids (Notched Blade, Reforged's Ancient Sword) don't count. Hoverable in game.
+
+| Tier | Perk | Effect |
+|---|---|---|
+| 1 | **Between the Ribs** | Unchanged: **+10% damage** and **+10% armor penetration** per ally next to a surrounded target. **New:** **Puncture** costs **4 less Fatigue** per ally next to the target, never below **5**. |
+| 4 | **Dagger Mastery** | Unchanged: 25% less Fatigue; Stab, Puncture and Deathblow cost 1 AP less. **Changed:** dagger attacks **always ignore all Reach Advantage**, attacks of opportunity included (Reforged: only against targets acting after you this round). |
+| 7 | **Swift Stabs** | After you hit an enemy with **any weapon**, your dagger attacks against it cost **1 AP less** (min 2) for the rest of the turn. **A miss doesn't end it.** Swapping to a dagger after the hit keeps it. Lost when the target dies, when you attack another target, put away your dagger, use any other skill, wait or end your turn. **Northern Daggers gain Swift Stab.** |
+
+"Ally next to the target" counts like surrounding: allies standing next to the target other than you, not counting
+stunned allies or allies holding a ranged weapon.
+
+### Swift Stab (new skill)
+
+| | |
+|---|---|
+| **Cost** | 4 AP, 20 Fatigue. Dagger Mastery lowers the Fatigue (15) but not the AP; Swift Stabs' discount lowers the AP (3) |
+| **Target** | An enemy exactly 2 tiles away. Only usable while **no enemy is next to you**, and not while Rooted |
+| **Effect** | Dash next to the target, ignoring Zone of Control, and strike with Stab's damage |
+| **Hit** | Dash back to your starting tile, ignoring Zone of Control |
+| **Miss** | You stay next to the target |
+| **Counter** | Spearwall and similar effects can push you back before you strike, as with Lunge |
+
+### Deathblow (Qatal Daggers)
+
+**+33% damage** and **+20% armor ignore** against every **Controlled** target. Vanilla only counted Dazed, Stunned,
+Sleeping, Netted, Webbed and Rooted; Staggered, Rattled, Disarmed and Distracted now count too.
+
+### Ghostlike (Knave)
+
+The dash of **Swift Stab** and of the fencing swords' **Lunge** counts as movement for Ghostlike: dash next to a
+surrounded enemy and the strike already gets Ghostlike's +25% damage and +20% armor ignore. Weapons above Reach 4
+(the Estoc) still don't get Ghostlike's damage bonus, as in Reforged.
+
+### How each dagger plays (9 AP, Dagger Mastery + Swift Stabs)
+
+| Playstyle | Turn |
+|---|---|
+| Assassin (Northern Dagger) | Swift Stab hits (back) → Swift Stab hits (back): 4 + 3 AP, ends the turn out of melee |
+| Assassin, after a miss | Swift Stab misses (stuck) → Stab hits → Stab: 4 + 3 + 2 AP |
+| Duelist | Stab hits → Stab → Stab → Stab: 3 + 2 + 2 + 2 AP |
+| Mace → Qatal | Bash hits (Dazes) → free swap → Deathblow → Deathblow: 4 + 2 + 2 AP |
+| Qatal on a Controlled target | Deathblow hits → Deathblow → Deathblow → Deathblow: 3 + 2 + 2 + 2 AP |
+| Puncturer, 2 allies next to the target | Puncture × 3 with a Rondel: 7 Fatigue each instead of 15 (without Mastery: 2 × 12 instead of 20) |
+
+---
+
 ## Controlled
 
 A character is **Controlled** while affected by any of these effects:
@@ -107,7 +160,7 @@ A character is **Controlled** while affected by any of these effects:
 **Dazed, Stunned, Staggered, Rattled, Netted, Webbed, Rooted, Sleeping, Disarmed** or **Distracted**.
 
 This is Reforged's Bear Down list plus Disarmed and Distracted. The same list is used everywhere: the Mace perks,
-**Bear Down** and Executioner.
+**Bear Down**, Executioner and **Deathblow**.
 
 ## Executioner
 
@@ -128,9 +181,17 @@ Disarmed and Distracted targets now count as well.
   with a tooltip line. It flashes when the armor breaks, and the combat log says so. The discounted AP cost shows on the
   skill bar.
 - **Steadfast:** shown in the effect row and above the HP bar, flashes when a stack is added.
+- **Swift Stabs:** while the discount is on, the perk shows in the effect row, naming the enemy it applies to.
+  Hovering that enemy with a dagger attack shows the discounted AP cost; the skill bar keeps the normal cost.
+- **Between the Ribs:** hovering a target with Puncture shows the reduced Fatigue cost.
 - **Armor break sound:** every full break of a 150+ armor piece by a character with Rattle or Ironbreaker.
 - **Tooltips:** all perk descriptions are rewritten; Controlled, Crushed, Winded, Steadfast and every listed effect can
   be hovered.
+
+## Credits
+
+- The dash-in, strike, dash-back idea behind **Swift Stab** comes from the "Hit and Run" perk of Darxo's
+  [Hardened](https://github.com/Darxo/Hardened). The code here is written from vanilla's Lunge.
 
 ## Requirements
 
@@ -144,6 +205,19 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.3.0** – Dagger rework
+- Between the Ribs: Puncture costs 4 less Fatigue per ally next to the target (never below 5)
+- Dagger Mastery: dagger attacks always ignore all Reach Advantage, attacks of opportunity included
+- Swift Stabs: after a hit with any weapon, dagger attacks against that enemy cost 1 AP less (min 2) for the rest of
+  the turn; a miss no longer ends it, and swapping to a dagger after the hit keeps it
+- New **Swift Stab** skill for Northern Daggers (Knife, Dagger, Rondel, Named and Obsidian Dagger): dash at an enemy
+  2 tiles away, strike, and dash back on a hit. Own icon
+- Deathblow: its bonus works against every Controlled target
+- Ghostlike: the dash of Swift Stab and Lunge counts as movement
+- New hoverable **Northern Daggers** keyword
+- Under the hood: the target-dependent cost system behind Concussive Strikes' AP discount is now shared
+  (nwm/cost_target.nut); the mace discount works as before
 
 **0.2.6**
 - **Bear Down** now works against every **Controlled** target, so Disarmed and Distracted count too (one list everywhere)
