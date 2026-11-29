@@ -10,7 +10,8 @@ Every reworked perk has a **core** effect for everyone, plus a **one-handed** ri
 and a **two-handed** rider (impact: big hits, crowd control).
 
 Currently reworked: **Mace** (Concussive Strikes, Mace Mastery, Bone Breaker), **Hammer** (Rattle, Hammer Mastery,
-Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus Deathblow) and **Executioner**.
+Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus Deathblow), **Axe** (Dismantle) and
+**Executioner**.
 
 > All perk descriptions are rewritten in game. Hover **Controlled**, **Northern Daggers**, **Crushed**, **Winded**,
 > **Steadfast** or any effect name in a perk tooltip to see exactly what it does.
@@ -153,6 +154,27 @@ surrounded enemy and the strike already gets Ghostlike's +25% damage and +20% ar
 
 ---
 
+## Axe
+
+The Axe group stays as Reforged made it, with one addition to **Dismantle** (T2):
+
+**Smash Shield** (Reforged's name for Split Shield) used **with an axe** deals **25% more damage to shields** and
+inflicts **25% more Fatigue** on the target. Rounded down; the skill's tooltip shows the boosted numbers.
+
+| Axe | Shield damage and Fatigue | Hits to break a Heater (150) | Kite (200) |
+|---|---|---|---|
+| Hatchet | 8 → 10 | 19 → 15 | 25 → 20 |
+| Handaxe, Crude Axe | 12 → 15 | 13 → 10 | 17 → 14 |
+| Fighting Axe, Head Splitter | 16 → 20 | 10 → 8 | 13 → 10 |
+| Bardiche, Longaxe | 24 → 30 | 7 → 5 | 9 → 7 |
+| Woodcutter's Axe | 30 → 37 | 5 → 5 | 7 → 6 |
+| Greataxe, Heavy Rusty Axe | 36 → 45 | 5 → 4 | 6 → 5 |
+| Man Splitter | 42 → 52 | 4 → 3 | 5 → 4 |
+
+The Axehammer (Hammer/Axe) counts as an axe.
+
+---
+
 ## Controlled
 
 A character is **Controlled** while affected by any of these effects:
@@ -205,6 +227,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.3.1** – Axe
+- Dismantle: Smash Shield with an axe deals 25% more damage to shields and 25% more Fatigue
 
 **0.3.0** – Dagger rework
 - Between the Ribs: Puncture costs 4 less Fatigue per ally next to the target (never below 5)
