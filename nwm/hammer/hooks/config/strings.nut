@@ -48,7 +48,8 @@ local getDescriptions = function()
 						"Skills build up " + ::MSU.Text.colorPositive("25%") + " less [Fatigue|Concept.Fatigue].",
 						"[$ $|Skill+crush_armor] and [$ $|Skill+demolish_armor_skill] inflict " + ::MSU.Text.colorPositive("33%") + " more damage against armor and apply the [$ $|Skill+rf_dented_armor_effect] effect.",
 						"[$ $|Skill+demolish_armor_skill] costs " + ::MSU.Text.colorPositive(H.MasteryDemolishAPDiscount) + " [Action Point|Concept.ActionPoints] less.",
-						"The [$ $|Item+polehammer] no longer has a penalty for attacking targets directly adjacent."
+						"The [$ $|Item+polehammer] no longer has a penalty for attacking targets directly adjacent.",
+						"Two-handed: foes you [stagger|Skill+staggered_effect] reel for " + ::MSU.Text.colorPositive(H.MasteryStaggerExtraTurns) + " extra [turn|Concept.Turn]."
 					]
 				}]
 			})

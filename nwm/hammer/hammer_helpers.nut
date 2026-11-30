@@ -13,6 +13,8 @@
 //  T4 Hammer Mastery - Reforged's mastery (25% less Fatigue, +33% armor damage and Dented Armor for Destroy /
 //                     Demolish Armor, no Polehammer adjacency penalty) plus Demolish Armor -1 AP.
 //                     Moved away: Pummel and Shatter's +5% chance to hit (both now in Ironbreaker).
+//                     Two-handed rider: Staggered inflicted by two-handed hammers lasts 1 extra turn (Smite, Shatter,
+//                     Pummel: 2 -> 3 turns).
 //  T6 Ironbreaker   - replaces Deep Impact. A full armor break makes the next eligible hammer skill cost
 //                     3 AP less, at 50% damage and 50% Fatigue. Once per turn. Breaks from attacks of opportunity
 //                     and Rebuke count too; their discount waits for your next turn.
@@ -30,6 +32,7 @@
 	SteadfastMaxStacks = 4,
 	SteadfastStacksOnBreak = 2,			// Destroy / Demolish Armor breaking an armor piece: stacks instead of 1
 	MasteryDemolishAPDiscount = 1,		// Hammer Mastery: Demolish Armor 6 -> 5 AP (stacks with Polearm Mastery)
+	MasteryStaggerExtraTurns = 1,		// Hammer Mastery, two-handed: Staggered lasts 2 -> 3 turns
 	IronbreakerAPDiscount = 3,
 	IronbreakerDamageMult = 0.5,
 	IronbreakerFatigueMult = 0.5,
@@ -38,6 +41,9 @@
 	ArmorBreakSound = "sounds/nwm_armor_break.wav",	// sounds/ (impact + temple bell + dock bell, ~2.5s, soft-limited)
 	ArmorBreakSoundVolume = 1.6,		// x Const.Sound.Volume.Skill (vanilla goes up to x2.25 for big impacts)
 	ArmorBreakSoundDelay = 250,			// ms after the hit, so it rings out after the regular hit sound instead of over it
+
+	// ---- State
+	StaggerWindowUserID = null,			// ID of the character using a two-handed hammer attack with Hammer Mastery right now
 
 	// Skills that make an armor break worth 2 Steadfast stacks (Rattle)
 	ArmorSkills = [
@@ -65,6 +71,16 @@
 			return false;
 
 		return this.isHammer(_skill.getItem());
+	}
+
+	// Any attack made with a two-handed hammer (Two-Handed Hammer, Mallet, Skull Hammer, Polehammer)
+	function isTwoHandedHammerAttack( _skill )
+	{
+		if (_skill == null || !_skill.isAttack())
+			return false;
+
+		local item = _skill.getItem();
+		return this.isHammer(item) && item.isItemType(::Const.Items.ItemType.TwoHanded);
 	}
 
 	function isHammer( _item )

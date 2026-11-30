@@ -60,8 +60,8 @@ Both show a small icon above the character's HP bar, and the icon flashes each t
 ## Hammer
 
 Two-handed hammers were already the strongest hammers. The rework makes **one-handed hammers** and the **Polehammer**
-worth playing without making two-handed hammers stronger. It does this without separate one-handed / two-handed
-riders: the rules themselves favor weapons that attack often and use Destroy Armor or Demolish Armor.
+worth playing. Mostly without separate one-handed / two-handed riders: the rules themselves favor weapons that attack
+often and use Destroy Armor or Demolish Armor. Two-handed hammers get one rider, on Hammer Mastery: longer Stagger.
 
 A **Full Armor Break** = a hammer hit takes a head or body armor piece with at least **150 maximum durability** down to 0.
 That covers noble footmen and up, orc warriors, Fallen Knights and Heroes, the heavier Ancient Dead, brigand
@@ -72,7 +72,7 @@ In game, "Full Armor Break" can be hovered in the Rattle and Ironbreaker tooltip
 | Tier | Perk | Effect |
 |---|---|---|
 | 3 | **Rattle** | Hammer hits apply **Rattled** (−3 Reach), **up to 2 stacks**, until the end of the target's next turn. Each hammer attack that hits, including attacks of opportunity and **Rebuke** counterattacks, grants **Steadfast** (−5% damage taken per stack, up to **4** stacks, until your next turn). A full armor break with **Destroy Armor** or **Demolish Armor** grants **2** stacks instead of 1. |
-| 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Demolish Armor costs 1 AP less**; no Polehammer adjacency penalty |
+| 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Demolish Armor costs 1 AP less**; no Polehammer adjacency penalty. **Two-handed:** Staggered inflicted by two-handed hammers (Smite, Shatter, Pummel) lasts **1 extra turn** (3 instead of 2) |
 | 6 | **Ironbreaker** (replaces Deep Impact) | After a full armor break, your next **Batter** (not the Polehammer's), **Destroy Armor**, **Demolish Armor**, **Shatter**, **Pummel** or **Split Shield** costs **3 AP less**, deals **50%** damage and builds **50%** Fatigue. Once per turn. Also triggers on attacks of opportunity and **Rebuke** counterattacks; the discount then waits for your next turn. Two-handed hammers gain **Pummel**, and **Shatter** gets **+5%** chance to hit. |
 
 ### What changed compared to Reforged
@@ -80,7 +80,7 @@ In game, "Full Armor Break" can be hovered in the Rattle and Ironbreaker tooltip
 | Perk | Reforged | This mod |
 |---|---|---|
 | **Rattle** | Hits apply Rattled (−3 Reach) until the end of the target's turn | Rattled stacks twice; new Steadfast self-buff |
-| **Hammer Mastery** | Also Shatter +5% and Pummel for two-handed hammers | Shatter +5% and Pummel moved to Ironbreaker; Demolish Armor −1 AP |
+| **Hammer Mastery** | Also Shatter +5% and Pummel for two-handed hammers | Shatter +5% and Pummel moved to Ironbreaker; Demolish Armor −1 AP; Stagger from two-handed hammers lasts 1 extra turn |
 | **Deep Impact → Ironbreaker** | An extra Deep Impact attack that weakens the target | Armor breaks make the next hammer skill cheaper; Pummel and Shatter +5% for two-handed hammers |
 
 ### New status effect
@@ -227,6 +227,10 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.3.2** – Hammer
+- Hammer Mastery: Staggered inflicted by two-handed hammers (Smite, Shatter, Pummel) lasts 1 extra
+  turn (3 instead of 2)
 
 **0.3.1** – Axe
 - Dismantle: Smash Shield with an axe deals 25% more damage to shields and 25% more Fatigue
