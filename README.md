@@ -11,7 +11,7 @@ and a **two-handed** rider (impact: big hits, crowd control).
 
 Currently reworked: **Mace** (Concussive Strikes, Mace Mastery, Bone Breaker), **Hammer** (Rattle, Hammer Mastery,
 Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus Deathblow), **Axe** (Dismantle) and
-**Executioner**. The **Estoc** (two-handed dagger) counts as a Northern Dagger, and two fencing swords are renamed.
+**Executioner**. The **Estoc** (two-handed dagger) counts as a Northern Dagger, two fencing swords are renamed, and the Rapier gains Reach.
 
 > All perk descriptions are rewritten in game. Hover **Controlled**, **Northern Daggers**, **Crushed**, **Winded**,
 > **Steadfast** or any effect name in a perk tooltip to see exactly what it does.
@@ -176,9 +176,9 @@ The Axehammer (Hammer/Axe) counts as an axe.
 
 ---
 
-## Weapon names
+## Fencing swords
 
-Only the names you read in game change:
+Two fencing swords get new names:
 
 | Weapon | Was | Now |
 |---|---|---|
@@ -186,6 +186,8 @@ Only the names you read in game change:
 | One-handed fencing sword | Fencing Sword | **Rapier** |
 
 "Estoc" now only names the base game's two-handed dagger.
+
+The **Rapier** (and the Named Rapier) has **Reach 5**, up from 4, the same as the Épée.
 
 ---
 
@@ -241,6 +243,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.3.5** – Rapier
+- The Rapier now has Reach 5, up from 4
 
 **0.3.4** – Estoc fix
 - The Estoc now gets Swift Stab only with the Swift Stabs perk, like every other Northern Dagger

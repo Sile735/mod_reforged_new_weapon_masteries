@@ -3,6 +3,11 @@
 //    game's two-handed dagger.
 //  - The base game's one-handed "Fencing Sword" becomes the "Rapier".
 // Named versions roll their own names, so only their descriptions mention the weapon.
+//
+// The Rapier also gets Reach 5 (Reforged: 4), the same as the Épée. The Named Rapier copies Reach from the base
+// Fencing Sword (Modular Vanilla's BaseItemScript; Reforged adds Reach to the copied fields), so it gets it too.
+::NWM.RapierReach <- 5;
+
 ::NWM.HooksMod.hook("scripts/items/weapons/rf_estoc", function(q) {
 	q.create = @(__original) { function create()
 	{
@@ -24,6 +29,7 @@
 	{
 		__original();
 		this.m.Name = "Rapier";
+		this.m.Reach = ::NWM.RapierReach;
 	}}.create;
 });
 
