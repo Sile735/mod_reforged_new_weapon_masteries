@@ -11,7 +11,7 @@ and a **two-handed** rider (impact: big hits, crowd control).
 
 Currently reworked: **Mace** (Concussive Strikes, Mace Mastery, Bone Breaker), **Hammer** (Rattle, Hammer Mastery,
 Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus Deathblow), **Axe** (Dismantle) and
-**Executioner**. The **Estoc** (two-handed dagger) gains Swift Stab, and two fencing swords are renamed.
+**Executioner**. The **Estoc** (two-handed dagger) counts as a Northern Dagger, and two fencing swords are renamed.
 
 > All perk descriptions are rewritten in game. Hover **Controlled**, **Northern Daggers**, **Crushed**, **Winded**,
 > **Steadfast** or any effect name in a perk tooltip to see exactly what it does.
@@ -107,11 +107,9 @@ The only two-handed dagger is the Estoc, so instead of one-handed / two-handed r
 the early-game **Puncturer**, the **Duelist** with a shield, the **Assassin** who darts in and out, and the
 **finisher** who sets up a Controlled target (for example with a mace) and swaps to a Qatal.
 
-**Northern Daggers** = Knife, Dagger, Rondel Dagger, Named Dagger and Obsidian Dagger. Qatal Daggers and the
-Sword/Dagger hybrids (Notched Blade, Reforged's Ancient Sword) don't count. Hoverable in game.
-
-The **Estoc** (the base game's two-handed dagger, and its named version) **always has Swift Stab**, no perk needed.
-It's a dagger attack like any other, so Dagger Mastery, Swift Stabs and Ghostlike all work with it.
+**Northern Daggers** = Knife, Dagger, Rondel Dagger, Named Dagger, Obsidian Dagger and the **Estoc** (the base game's
+two-handed dagger, and its named version). Qatal Daggers and the Sword/Dagger hybrids (Notched Blade, Reforged's
+Ancient Sword) don't count. Hoverable in game.
 
 | Tier | Perk | Effect |
 |---|---|---|
@@ -243,6 +241,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.3.4** – Estoc fix
+- The Estoc now gets Swift Stab only with the Swift Stabs perk, like every other Northern Dagger
 
 **0.3.3** – Estoc and weapon names
 - The Estoc (two-handed dagger) always has Swift Stab; all dagger perks work with it

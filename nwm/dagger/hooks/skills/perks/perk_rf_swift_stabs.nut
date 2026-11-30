@@ -177,8 +177,7 @@
 	q.onEquip = @(__original) { function onEquip( _item )
 	{
 		__original(_item);
-		// The Estoc brings its own Swift Stab
-		if (!::NWM.Dagger.isNorthernDagger(_item) || ::NWM.Dagger.hasNativeSwiftStab(_item))
+		if (!::NWM.Dagger.isNorthernDagger(_item))
 			return;
 
 		// onAdded and the game's own equip event can both get here for the same weapon (addSwiftStab dedupes)
@@ -199,7 +198,7 @@
 	{
 		__original();
 		local weapon = this.getContainer().getActor().getMainhandItem();
-		if (weapon == null || ::NWM.Dagger.hasNativeSwiftStab(weapon))		// the Estoc keeps its own
+		if (weapon == null)
 			return;
 
 		foreach (s in weapon.getSkills())

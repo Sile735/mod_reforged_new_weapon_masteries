@@ -12,8 +12,8 @@
 //  T7 Swift Stabs      - rework: after a hit with ANY weapon against an enemy that survives, dagger attacks
 //                        against that enemy cost 1 AP less (min 2) for the rest of the turn. A miss does not end it.
 //                        Northern Daggers gain the Swift Stab skill (scripts/skills/actives/nwm_swift_stab_skill.nut).
-//  Estoc (two-handed dagger, base game) - always has Swift Stab, no perk needed (hooks/items/weapons/estoc.nut).
-//                        All dagger perks apply to it like to any other dagger attack.
+//                        The Estoc (the base game's two-handed dagger) is a Northern Dagger, so it gets Swift Stab
+//                        through this perk like the others.
 //  Deathblow (Qatal)   - its bonus works against every Controlled target (nwm/controlled.nut).
 //
 // "Ally next to the target" = the target's surround count (actor.getSurroundedCount()): enemies of the target
@@ -36,13 +36,6 @@
 		"weapon.named_qatal_dagger"
 	],
 
-	// Weapons that come with Swift Stab themselves (the base game's two-handed dagger). Named Estocs run the base
-	// Estoc's onEquip (Modular Vanilla's BaseItemScript), so they need no entry of their own; listed for the checks.
-	NativeSwiftStabIDs = [
-		"weapon.estoc",
-		"weapon.named_estoc"
-	],
-
 	// ---- Checks
 
 	// A dagger, including Sword/Dagger hybrids (Notched Blade, Reforged's Ancient Sword)
@@ -51,20 +44,15 @@
 		return !::MSU.isNull(_item) && _item.isItemType(::Const.Items.ItemType.Weapon) && _item.isWeaponType(::Const.Items.WeaponType.Dagger);
 	}
 
-	// Knife, Dagger, Rondel Dagger, Named Dagger, Obsidian Dagger: pure daggers (no hybrids) that are not Qatals
+	// Knife, Dagger, Rondel Dagger, Named Dagger, Obsidian Dagger and the Estoc (base game two-handed dagger, and its
+	// named version): pure daggers (no hybrids) that are not Qatals
 	function isNorthernDagger( _item )
 	{
 		return this.isDagger(_item) && _item.isWeaponType(::Const.Items.WeaponType.Dagger, true, true) && this.SouthernDaggerIDs.find(_item.getID()) == null;
 	}
 
-	// Whether _item has Swift Stab on its own (Estoc), i.e. Swift Stabs must neither add nor remove it
-	function hasNativeSwiftStab( _item )
-	{
-		return !::MSU.isNull(_item) && this.NativeSwiftStabIDs.find(_item.getID()) != null;
-	}
-
 	// Gives _item the Swift Stab skill, with the weapon's own armor penetration. Does nothing if it already has it
-	// (the perk and the weapon can both get here for the same weapon).
+	// (the perk's onAdded and the game's own equip event can both get here for the same weapon).
 	function addSwiftStab( _item )
 	{
 		foreach (s in _item.getSkills())

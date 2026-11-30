@@ -64,7 +64,7 @@ local getDescriptions = function()
 ::NWM.FirstWorldInit.push(function() {
 	local concepts = ::MSU.System.Tooltips.Mods[::Reforged.ID].Concept;
 	concepts.NWM_NorthernDaggers <- ::MSU.Class.BasicTooltip("Northern Daggers", ::Reforged.Mod.Tooltips.parseString(
-		"Plain steel of the northern smiths, made for quick hands.\n\nThe Knife, Dagger, Rondel Dagger, and their named and legendary kin. Qatal Daggers and blades that are part sword do not count."
+		"Plain steel of the northern smiths, made for quick hands.\n\nThe Knife, Dagger, Rondel Dagger, Estoc, and their named and legendary kin. Qatal Daggers and blades that are part sword do not count."
 	));
 
 	foreach (entry in getDescriptions())
