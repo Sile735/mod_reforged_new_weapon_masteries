@@ -1,0 +1,77 @@
+// Mauler injury (only inflicted by Mauler, see nwm/cleaver/cleaver_helpers.nut): -5 to every attribute.
+// Built like vanilla's stat injuries (injured_shoulder_injury): no effect while fresh on characters that ignore fresh
+// injuries, or on characters unaffected by injuries.
+this.nwm_severe_lacerations_injury <- ::inherit("scripts/skills/injury/injury", {
+	m = {},
+	function create()
+	{
+		this.injury.create();
+		this.m.ID = "injury.nwm_severe_lacerations";
+		this.m.Name = "Severe Lacerations";
+		this.m.Description = "Flesh hangs in ragged strips from a dozen deep gashes. Every movement pulls them open again.";
+		this.m.Type = this.m.Type | ::Const.SkillType.TemporaryInjury;
+		this.m.DropIcon = "injury_icon_09";
+		this.m.Icon = "ui/injury/injury_icon_09.png";
+		this.m.IconMini = "injury_icon_09_mini";
+		this.m.HealingTimeMin = 4;
+		this.m.HealingTimeMax = 6;
+		this.m.IsShownOnBody = true;
+	}
+
+	function getTooltip()
+	{
+		local ret = [
+			{
+				id = 1,
+				type = "title",
+				text = this.getName()
+			},
+			{
+				id = 2,
+				type = "description",
+				text = this.getDescription()
+			}
+		];
+
+		local malus = ::MSU.Text.colorNegative("-" + ::NWM.Cleaver.SevereLacerationsMalus);
+		foreach (i, entry in [
+			["ui/icons/health.png", "Hitpoints"],
+			["ui/icons/fatigue.png", "Maximum Fatigue"],
+			["ui/icons/bravery.png", "Resolve"],
+			["ui/icons/initiative.png", "Initiative"],
+			["ui/icons/melee_skill.png", "Melee Skill"],
+			["ui/icons/ranged_skill.png", "Ranged Skill"],
+			["ui/icons/melee_defense.png", "Melee Defense"],
+			["ui/icons/ranged_defense.png", "Ranged Defense"]
+		])
+		{
+			ret.push({
+				id = 7 + i,
+				type = "text",
+				icon = entry[0],
+				text = malus + " " + entry[1]
+			});
+		}
+
+		this.addTooltipHint(ret);
+		return ret;
+	}
+
+	function onUpdate( _properties )
+	{
+		this.injury.onUpdate(_properties);
+
+		if (!_properties.IsAffectedByInjuries || this.m.IsFresh && !_properties.IsAffectedByFreshInjuries)
+			return;
+
+		local malus = ::NWM.Cleaver.SevereLacerationsMalus;
+		_properties.Hitpoints -= malus;
+		_properties.Stamina -= malus;
+		_properties.Bravery -= malus;
+		_properties.Initiative -= malus;
+		_properties.MeleeSkill -= malus;
+		_properties.RangedSkill -= malus;
+		_properties.MeleeDefense -= malus;
+		_properties.RangedDefense -= malus;
+	}
+});

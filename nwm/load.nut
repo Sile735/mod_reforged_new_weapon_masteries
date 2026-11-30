@@ -5,8 +5,10 @@
 ::include("nwm/hammer/hammer_helpers.nut");
 ::include("nwm/dagger/dagger_helpers.nut");
 ::include("nwm/axe/axe_helpers.nut");
+::include("nwm/cleaver/cleaver_helpers.nut");
 ::includeFiles(::IO.enumerateFiles("nwm/hooks"));		// perks not tied to one weapon (Executioner)
 ::includeFiles(::IO.enumerateFiles("nwm/mace/hooks"));
 ::includeFiles(::IO.enumerateFiles("nwm/hammer/hooks"));
 ::includeFiles(::IO.enumerateFiles("nwm/dagger/hooks"));
 ::includeFiles(::IO.enumerateFiles("nwm/axe/hooks"));
+::includeFiles(::IO.enumerateFiles("nwm/cleaver/hooks"));

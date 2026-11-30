@@ -10,8 +10,8 @@ Every reworked perk has a **core** effect for everyone, plus a **one-handed** ri
 and a **two-handed** rider (impact: big hits, crowd control).
 
 Currently reworked: **Mace** (Concussive Strikes, Mace Mastery, Bone Breaker), **Hammer** (Rattle, Hammer Mastery,
-Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus Deathblow), **Axe** (Dismantle) and
-**Executioner**. The **Estoc** (two-handed dagger) counts as a Northern Dagger, two fencing swords are renamed, and the Rapier gains Reach.
+Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus Deathblow), **Axe** (Dismantle), **Cleaver**
+(Cleaver Mastery, Mauler, with new Mauler injuries) and **Executioner**. The **Estoc** (two-handed dagger) counts as a Northern Dagger, two fencing swords are renamed, and the Rapier gains Reach.
 
 > All perk descriptions are rewritten in game. Hover **Controlled**, **Northern Daggers**, **Crushed**, **Winded**,
 > **Steadfast** or any effect name in a perk tooltip to see exactly what it does.
@@ -174,6 +174,32 @@ The Axehammer (Hammer/Axe) counts as an axe.
 
 ---
 
+## Cleaver
+
+The cleaver mangles: Bleeding piles up hit after hit, and **Mauler** turns a deep enough pile into gruesome injuries
+that nothing else in the game inflicts.
+
+| Tier | Perk | Effect |
+|---|---|---|
+| 2 | **Sanguinary** | Unchanged: the first 2 fatalities during your turn restore **3 AP** each |
+| 4 | **Cleaver Mastery** | Unchanged except: cleaver hits **no longer apply an extra Bleeding stack**. Still 25% less Fatigue, Bloodlust, half Disarm penalty, Gouge injury threshold, no Voulge adjacency penalty |
+| 6 | **Mauler** | Cleaver hits apply **2 extra Bleeding stacks** (Reforged: 1). When your cleaver hit leaves the target at **8**, **16** or **24+** Bleeding stacks, it suffers a random **Mauler injury** it does not have yet. Replaces Reforged's 33% injury chance at 3+ stacks |
+
+Bleeding stacks only land on hits that deal at least 6 damage to Hitpoints.
+
+### Mauler injuries
+
+Only Mauler inflicts these. They are normal temporary injuries: characters immune to injuries ignore them, and your
+own brothers need days to heal them.
+
+| Injury | Effect | Heals in |
+|---|---|---|
+| **Severed Collarbone** | **−2% Melee Skill** and **−2% Melee Defense** per Bleeding stack on the character (−16% when inflicted at 8 stacks, −20% at 10). No effect without Bleeding | 5–7 days |
+| **Open Neck Wound** | In battle: loses **1 Hitpoint** at the end of every turn and takes **20% more damage** from hits to the head | 3–5 days |
+| **Severe Lacerations** | **−5** Hitpoints, Maximum Fatigue, Resolve, Initiative, Melee Skill, Ranged Skill, Melee Defense and Ranged Defense | 4–6 days |
+
+---
+
 ## Fencing swords
 
 Two fencing swords get new names:
@@ -241,6 +267,11 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.3.8** – Cleaver
+- Cleaver Mastery no longer applies an extra Bleeding stack
+- Mauler: cleaver hits apply 2 extra Bleeding stacks; at 8 / 16 / 24 Bleeding stacks the target suffers a random
+  Mauler injury (Severed Collarbone, Open Neck Wound, Severe Lacerations). Replaces the 33% injury chance
 
 **0.3.7** – Ironbreaker
 - Break damage raised to 25% of the armor damage dealt, up from 20%
