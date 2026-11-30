@@ -5,7 +5,7 @@
 // separate one-handed / two-handed riders, the rules favor the weaker hammers on their own:
 //   - Steadfast counts attacks, and one-handed hammers attack most often;
 //   - only Destroy Armor / Demolish Armor (1H hammers, Polehammer, Halberd) give the bonus stacks on a break;
-//   - Ironbreaker's discount never applies to Smite (no double Smite) or the Polehammer's Batter.
+//   - Ironbreaker's discount applies to every hammer's main attack too (Batter, Smite, the Polehammer's Batter).
 //
 //  T3 Rattle        - hammer hits apply Rattled (-3 Reach, up to 2 stacks, until the end of the target's next turn).
 //                     Each hammer attack that hits grants Steadfast (-5% damage taken per stack, up to 4 stacks,
@@ -18,7 +18,7 @@
 //  T6 Ironbreaker   - replaces Deep Impact. A full armor break makes the next eligible hammer skill cost
 //                     3 AP less, at 50% damage and 50% Fatigue. Once per turn. Breaks from attacks of opportunity
 //                     and Rebuke count too; their discount waits for your next turn.
-//                     Every full armor break also drives the blow through: the wearer takes 20% of the armor damage
+//                     Every full armor break also drives the blow through: the wearer takes 25% of the armor damage
 //                     of that hit as damage ignoring armor, on the same body part (x the head multiplier on a head
 //                     break). Additional Fur Padding on the broken body armor stops it.
 //                     Two-handed hammers gain Pummel, and Shatter gets +5% chance to hit.
@@ -39,8 +39,8 @@
 	IronbreakerAPDiscount = 3,
 	IronbreakerDamageMult = 0.5,
 	IronbreakerFatigueMult = 0.5,
-	IronbreakerBreakDamagePct = 0.2,	// a full armor break deals this share of the hit's armor damage to Hitpoints
-										// (tested in the fight simulator against 15% and 25%)
+	IronbreakerBreakDamagePct = 0.25,	// a full armor break deals this share of the hit's armor damage to Hitpoints
+										// (tested in the fight simulator against 15% and 20%)
 	ShatterHitChanceBonus = 5,			// Ironbreaker, two-handed: Shatter -10% -> -5% chance to hit
 
 	ArmorBreakSound = "sounds/nwm_armor_break.wav",	// sounds/ (impact + temple bell + dock bell, ~2.5s, soft-limited)
@@ -61,10 +61,11 @@
 		"armor_upgrade.additional_padding"	// Additional Fur Padding
 	],
 
-	// Skills that Ironbreaker's discount applies to (only when used with a hammer, see isIronbreakerSkill).
-	// Not listed on purpose: Smite (actives.smite) and the Polehammer's Batter (actives.batter).
+	// Skills that Ironbreaker's discount applies to (only when used with a hammer, see isIronbreakerSkill)
 	IronbreakerSkills = [
 		"actives.hammer",			// Batter of one-handed hammers
+		"actives.smite",			// Smite (Two-Handed Hammer, Mallet, Skull Hammer)
+		"actives.batter",			// Batter of the Polehammer
 		"actives.crush_armor",		// Destroy Armor
 		"actives.demolish_armor",	// Demolish Armor
 		"actives.shatter",			// Shatter

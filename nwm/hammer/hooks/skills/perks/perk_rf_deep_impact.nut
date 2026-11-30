@@ -1,8 +1,8 @@
 // T6 Ironbreaker - replaces Reforged's Deep Impact (same perk ID "perk.rf_deep_impact" and icon, so existing
 // characters keep the perk; renamed in nwm/hammer/hooks/config/strings.nut).
 //
-// When your hammer hit fully breaks a heavy armor piece (::NWM.Hammer.isArmorBreak), your next Batter (not the
-// Polehammer's), Destroy Armor, Demolish Armor, Shatter, Pummel or Split Shield costs 3 AP less, deals 50% damage
+// When your hammer hit fully breaks a heavy armor piece (::NWM.Hammer.isArmorBreak), your next Batter, Smite,
+// Destroy Armor, Demolish Armor, Shatter, Pummel or Split Shield costs 3 AP less, deals 50% damage
 // and builds 50% Fatigue (::NWM.Hammer.IronbreakerSkills). Once per turn.
 // Two-handed hammers gain Pummel, and Shatter gets +5% chance to hit (hooks/skills/actives/hammer_skills.nut).
 //
@@ -53,7 +53,7 @@
 				id = 20,
 				type = "text",
 				icon = "ui/icons/action_points.png",
-				text = ::Reforged.Mod.Tooltips.parseString("The next [$ $|Skill+hammer], [$ $|Skill+crush_armor], [$ $|Skill+demolish_armor_skill], [$ $|Skill+shatter_skill], [$ $|Skill+rf_pummel_skill] or [$ $|Skill+split_shield] costs " + ::MSU.Text.colorPositive(::NWM.Hammer.IronbreakerAPDiscount) + " [Action Points|Concept.ActionPoints] less, deals " + ::MSU.Text.colorNegative(::Math.round(::NWM.Hammer.IronbreakerDamageMult * 100) + "%") + " damage and builds " + ::MSU.Text.colorPositive(::Math.round(::NWM.Hammer.IronbreakerFatigueMult * 100) + "%") + " [Fatigue|Concept.Fatigue]. Lost at the end of your [turn|Concept.Turn]")
+				text = ::Reforged.Mod.Tooltips.parseString("The next [$ $|Skill+hammer], [$ $|Skill+smite_skill], [$ $|Skill+crush_armor], [$ $|Skill+demolish_armor_skill], [$ $|Skill+shatter_skill], [$ $|Skill+rf_pummel_skill] or [$ $|Skill+split_shield] costs " + ::MSU.Text.colorPositive(::NWM.Hammer.IronbreakerAPDiscount) + " [Action Points|Concept.ActionPoints] less, deals " + ::MSU.Text.colorNegative(::Math.round(::NWM.Hammer.IronbreakerDamageMult * 100) + "%") + " damage and builds " + ::MSU.Text.colorPositive(::Math.round(::NWM.Hammer.IronbreakerFatigueMult * 100) + "%") + " [Fatigue|Concept.Fatigue]. Lost at the end of your [turn|Concept.Turn]")
 			});
 		}
 		return ret;

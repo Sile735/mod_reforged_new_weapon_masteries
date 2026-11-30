@@ -73,7 +73,7 @@ In game, "Full Armor Break" can be hovered in the Rattle and Ironbreaker tooltip
 |---|---|---|
 | 3 | **Rattle** | Hammer hits apply **Rattled** (−3 Reach), **up to 2 stacks**, until the end of the target's next turn. Each hammer attack that hits, including attacks of opportunity and **Rebuke** counterattacks, grants **Steadfast** (−5% damage taken per stack, up to **4** stacks, until your next turn). A full armor break with **Destroy Armor** or **Demolish Armor** grants **2** stacks instead of 1. |
 | 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Demolish Armor costs 1 AP less**; no Polehammer adjacency penalty. **Two-handed:** Staggered inflicted by two-handed hammers lasts **1 extra turn** |
-| 6 | **Ironbreaker** (replaces Deep Impact) | After a full armor break, your next **Batter** (not the Polehammer's), **Destroy Armor**, **Demolish Armor**, **Shatter**, **Pummel** or **Split Shield** costs **3 AP less**, deals **50%** damage and builds **50%** Fatigue. Once per turn. Also triggers on attacks of opportunity and **Rebuke** counterattacks; the discount then waits for your next turn. **Every full armor break drives the blow through:** the wearer takes **20%** of the armor damage dealt as extra damage, ignoring armor (×1.5 on a head break). **Additional Fur Padding** on body armor absorbs it. Two-handed hammers gain **Pummel**, and **Shatter** gets **+5%** chance to hit. |
+| 6 | **Ironbreaker** (replaces Deep Impact) | After a full armor break, your next **Batter** (Polehammer's too), **Smite**, **Destroy Armor**, **Demolish Armor**, **Shatter**, **Pummel** or **Split Shield** costs **3 AP less**, deals **50%** damage and builds **50%** Fatigue. Once per turn. Also triggers on attacks of opportunity and **Rebuke** counterattacks; the discount then waits for your next turn. **Every full armor break drives the blow through:** the wearer takes **25%** of the armor damage dealt as extra damage, ignoring armor (×1.5 on a head break). **Additional Fur Padding** on body armor absorbs it. Two-handed hammers gain **Pummel**, and **Shatter** gets **+5%** chance to hit. |
 
 ### What changed compared to Reforged
 
@@ -94,10 +94,8 @@ In game, "Full Armor Break" can be hovered in the Rattle and Ironbreaker tooltip
 | Weapon | Typical breaking turn | Steadfast |
 |---|---|---|
 | One-handed (Warhammer, Military Pick, Pickaxe) | Batter → Destroy Armor breaks → Batter for **1 AP** (half damage) = **3 hits** | 4 stacks (−20%) |
-| Polehammer | Demolish Armor (5 AP) breaks → Demolish Armor for **2 AP** | 3 stacks |
-| Two-handed (Two-Handed Hammer, Mallet, Skull Hammer) | Smite breaks → Shatter or Pummel for **3 AP** (half damage, full knockback / stagger) | 1 stack |
-
-Smite is never discounted, so two-handed hammers gain control, not damage.
+| Polehammer | Demolish Armor (5 AP) breaks → Demolish Armor for **2 AP**, or Batter for **3 AP** (half damage) | 3 stacks |
+| Two-handed (Two-Handed Hammer, Mallet, Skull Hammer) | Smite breaks → Smite, Shatter or Pummel for **3 AP** (half damage, full knockback / stagger) | 1 stack |
 
 ---
 
@@ -243,6 +241,10 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.3.7** – Ironbreaker
+- Break damage raised to 25% of the armor damage dealt, up from 20%
+- The discounted follow-up now also covers Smite and the Polehammer's Batter
 
 **0.3.6** – Ironbreaker
 - Every full armor break drives the blow through: the wearer takes 20% of the armor damage dealt as extra damage,
