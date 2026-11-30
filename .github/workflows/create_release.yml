@@ -28,3 +28,6 @@ jobs:
           artifacts: "mod_reforged_new_weapon_masteries-${{ github.event.release.tag_name }}.zip"
           token: ${{ secrets.GITHUB_TOKEN }}
           allowUpdates: true
+          # Only attach the zip: without these, updating the release replaces its notes and title with empty ones
+          omitBodyDuringUpdate: true
+          omitNameDuringUpdate: true
