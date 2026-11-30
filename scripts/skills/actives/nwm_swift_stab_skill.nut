@@ -1,4 +1,5 @@
-// Swift Stab - granted to Northern Daggers by the Swift Stabs perk (nwm/dagger/hooks/skills/perks/perk_rf_swift_stabs.nut).
+// Swift Stab - granted to Northern Daggers by the Swift Stabs perk (nwm/dagger/hooks/skills/perks/perk_rf_swift_stabs.nut)
+// and always present on the Estoc (nwm/dagger/hooks/items/weapons/estoc.nut).
 //
 // Dash next to an enemy 2 tiles away, ignoring Zone of Control, and stab it. On a hit, dash back to the starting
 // tile, again ignoring Zone of Control; on a miss you stay where you are. Only usable while no enemy is next to you,

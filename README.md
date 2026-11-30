@@ -11,7 +11,7 @@ and a **two-handed** rider (impact: big hits, crowd control).
 
 Currently reworked: **Mace** (Concussive Strikes, Mace Mastery, Bone Breaker), **Hammer** (Rattle, Hammer Mastery,
 Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus Deathblow), **Axe** (Dismantle) and
-**Executioner**.
+**Executioner**. The **Estoc** (two-handed dagger) gains Swift Stab, and two fencing swords are renamed.
 
 > All perk descriptions are rewritten in game. Hover **Controlled**, **Northern Daggers**, **Crushed**, **Winded**,
 > **Steadfast** or any effect name in a perk tooltip to see exactly what it does.
@@ -103,12 +103,15 @@ Smite is never discounted, so two-handed hammers gain control, not damage.
 
 ## Dagger
 
-Daggers have no two-handed version, so instead of one-handed / two-handed riders the rework supports four playstyles:
+The only two-handed dagger is the Estoc, so instead of one-handed / two-handed riders the rework supports four playstyles:
 the early-game **Puncturer**, the **Duelist** with a shield, the **Assassin** who darts in and out, and the
 **finisher** who sets up a Controlled target (for example with a mace) and swaps to a Qatal.
 
 **Northern Daggers** = Knife, Dagger, Rondel Dagger, Named Dagger and Obsidian Dagger. Qatal Daggers and the
 Sword/Dagger hybrids (Notched Blade, Reforged's Ancient Sword) don't count. Hoverable in game.
+
+The **Estoc** (the base game's two-handed dagger, and its named version) **always has Swift Stab**, no perk needed.
+It's a dagger attack like any other, so Dagger Mastery, Swift Stabs and Ghostlike all work with it.
 
 | Tier | Perk | Effect |
 |---|---|---|
@@ -139,7 +142,7 @@ Sleeping, Netted, Webbed and Rooted; Staggered, Rattled, Disarmed and Distracted
 
 The dash of **Swift Stab** and of the fencing swords' **Lunge** counts as movement for Ghostlike: dash next to a
 surrounded enemy and the strike already gets Ghostlike's +25% damage and +20% armor ignore. Weapons above Reach 4
-(the Estoc) still don't get Ghostlike's damage bonus, as in Reforged.
+(the Épée, the Estoc) still don't get Ghostlike's damage bonus, as in Reforged.
 
 ### How each dagger plays (9 AP, Dagger Mastery + Swift Stabs)
 
@@ -172,6 +175,19 @@ inflicts **25% more Fatigue** on the target. Rounded down; the skill's tooltip s
 | Man Splitter | 42 → 52 | 4 → 3 | 5 → 4 |
 
 The Axehammer (Hammer/Axe) counts as an axe.
+
+---
+
+## Weapon names
+
+Only the names you read in game change:
+
+| Weapon | Was | Now |
+|---|---|---|
+| Reforged's two-handed fencing sword | Estoc | **Épée** |
+| One-handed fencing sword | Fencing Sword | **Rapier** |
+
+"Estoc" now only names the base game's two-handed dagger.
 
 ---
 
@@ -227,6 +243,11 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.3.3** – Estoc and weapon names
+- The Estoc (two-handed dagger) always has Swift Stab; all dagger perks work with it
+- Renamed: Reforged's Estoc is now the Épée, the Fencing Sword is now the Rapier
+- Cleaner Hammer Mastery tooltip line
 
 **0.3.2** – Hammer
 - Hammer Mastery: Staggered inflicted by two-handed hammers lasts 1 extra turn

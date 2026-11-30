@@ -177,19 +177,12 @@
 	q.onEquip = @(__original) { function onEquip( _item )
 	{
 		__original(_item);
-		if (!::NWM.Dagger.isNorthernDagger(_item))
+		// The Estoc brings its own Swift Stab
+		if (!::NWM.Dagger.isNorthernDagger(_item) || ::NWM.Dagger.hasNativeSwiftStab(_item))
 			return;
 
-		// onAdded and the game's own equip event can both get here for the same weapon
-		foreach (s in _item.getSkills())
-		{
-			if (s.getID() == "actives.nwm_swift_stab")
-				return;
-		}
-
-		_item.addSkill(::Reforged.new("scripts/skills/actives/nwm_swift_stab_skill", function(o) {
-			o.m.DirectDamageMult = _item.m.DirectDamageMult;
-		}));
+		// onAdded and the game's own equip event can both get here for the same weapon (addSwiftStab dedupes)
+		::NWM.Dagger.addSwiftStab(_item);
 	}}.onEquip;
 
 	// Learned while already holding a Northern Dagger
@@ -206,7 +199,7 @@
 	{
 		__original();
 		local weapon = this.getContainer().getActor().getMainhandItem();
-		if (weapon == null)
+		if (weapon == null || ::NWM.Dagger.hasNativeSwiftStab(weapon))		// the Estoc keeps its own
 			return;
 
 		foreach (s in weapon.getSkills())
