@@ -189,14 +189,15 @@ Bleeding stacks only land on hits that deal at least 6 damage to Hitpoints.
 
 ### Mauler injuries
 
-Only Mauler inflicts these. They are normal temporary injuries: characters immune to injuries ignore them, and your
+Only Mauler inflicts these. All three scale with the character's **Bleeding stacks** and do nothing without Bleeding.
+They are normal temporary injuries: characters immune to injuries ignore them, and your
 own brothers need days to heal them.
 
 | Injury | Effect | Heals in |
 |---|---|---|
 | **Severed Collarbone** | **−2% Melee Skill** and **−2% Melee Defense** per Bleeding stack on the character (−16% when inflicted at 8 stacks, −20% at 10). No effect without Bleeding | 5–7 days |
-| **Open Neck Wound** | In battle: loses **1 Hitpoint** at the end of every turn and takes **20% more damage** from hits to the head | 3–5 days |
-| **Severe Lacerations** | **−5** Hitpoints, Maximum Fatigue, Resolve, Initiative, Melee Skill, Ranged Skill, Melee Defense and Ranged Defense | 4–6 days |
+| **Open Neck Wound** | In battle: loses **1 Hitpoint per 10 Bleeding stacks** at the end of every turn (rounded) and takes **+2% damage per Bleeding stack** from hits to the head (+20% at 10) | 3–5 days |
+| **Severe Lacerations** | **−1 per 2 Bleeding stacks** (−5 at 10) to Hitpoints, Maximum Fatigue, Resolve, Initiative, Melee Skill, Ranged Skill, Melee Defense and Ranged Defense | 4–6 days |
 
 ---
 
@@ -267,6 +268,10 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.3.9** – Mauler injuries scale with Bleeding
+- Open Neck Wound and Severe Lacerations now scale with the character's Bleeding stacks, like Severed Collarbone.
+  Their old values are now the values at 10 stacks: 1 damage per turn and +20% head damage; −5 to every attribute
 
 **0.3.8** – Cleaver
 - Cleaver Mastery no longer applies an extra Bleeding stack

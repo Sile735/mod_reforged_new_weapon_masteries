@@ -21,9 +21,11 @@
 	MaulerInjuryStackStep = 8,		// 1st Mauler injury at 8 Bleeding stacks, 2nd at 16, 3rd at 24
 
 	SeveredCollarbonePerStack = 0.02,	// Severed Collarbone: -2% Melee Skill and Melee Defense per Bleeding stack (-20% at 10)
-	OpenNeckWoundDamage = 1,		// Open Neck Wound: damage at the end of each turn
-	OpenNeckWoundHeadMult = 1.2,	// Open Neck Wound: damage received from hits to the head x this
-	SevereLacerationsMalus = 5,		// Severe Lacerations: minus this to every attribute
+	// All Mauler injuries scale with the character's Bleeding stacks (the values here are per stack; x10 = the value
+	// at 10 stacks) and do nothing without Bleeding
+	OpenNeckWoundDamagePerStack = 0.1,	// Open Neck Wound: damage at the end of each turn (rounded; 1 at 10 stacks)
+	OpenNeckWoundHeadPerStack = 0.02,	// Open Neck Wound: more damage taken from hits to the head (+20% at 10)
+	SevereLacerationsPerStack = 0.5,	// Severe Lacerations: minus this to every attribute (rounded down; -5 at 10)
 
 	// The Mauler injuries, picked at random among those the target does not have yet
 	MaulerInjuries = [
