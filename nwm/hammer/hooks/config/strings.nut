@@ -65,6 +65,7 @@ local getDescriptions = function()
 						Type = ::UPD.EffectType.Passive,
 						Description = [
 							"After a " + fullBreak + ", your next [$ $|Skill+hammer] (not the Polehammer\'s), [$ $|Skill+crush_armor], [$ $|Skill+demolish_armor_skill], [$ $|Skill+shatter_skill], [$ $|Skill+rf_pummel_skill] or [$ $|Skill+split_shield] costs " + ::MSU.Text.colorPositive(H.IronbreakerAPDiscount) + " [Action Points|Concept.ActionPoints] less, deals " + ::MSU.Text.colorNegative(::Math.round(H.IronbreakerDamageMult * 100) + "%") + " damage and builds " + pct(H.IronbreakerFatigueMult) + " [Fatigue|Concept.Fatigue]. Once per [turn|Concept.Turn].",
+							"Every [Full Armor Break|Concept.NWM_FullArmorBreak] drives the blow through: the wearer takes " + pct(H.IronbreakerBreakDamagePct) + " of the armor damage dealt as extra damage, ignoring armor. [$ $|Item+additional_padding_upgrade] on body armor absorbs it.",
 							"Two-handed: [$ $|Skill+shatter_skill] gains " + ::MSU.Text.colorPositive("+" + H.ShatterHitChanceBonus + "%") + " chance to hit."
 						]
 					},

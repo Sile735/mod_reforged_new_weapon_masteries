@@ -73,7 +73,7 @@ In game, "Full Armor Break" can be hovered in the Rattle and Ironbreaker tooltip
 |---|---|---|
 | 3 | **Rattle** | Hammer hits apply **Rattled** (−3 Reach), **up to 2 stacks**, until the end of the target's next turn. Each hammer attack that hits, including attacks of opportunity and **Rebuke** counterattacks, grants **Steadfast** (−5% damage taken per stack, up to **4** stacks, until your next turn). A full armor break with **Destroy Armor** or **Demolish Armor** grants **2** stacks instead of 1. |
 | 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Demolish Armor costs 1 AP less**; no Polehammer adjacency penalty. **Two-handed:** Staggered inflicted by two-handed hammers lasts **1 extra turn** |
-| 6 | **Ironbreaker** (replaces Deep Impact) | After a full armor break, your next **Batter** (not the Polehammer's), **Destroy Armor**, **Demolish Armor**, **Shatter**, **Pummel** or **Split Shield** costs **3 AP less**, deals **50%** damage and builds **50%** Fatigue. Once per turn. Also triggers on attacks of opportunity and **Rebuke** counterattacks; the discount then waits for your next turn. Two-handed hammers gain **Pummel**, and **Shatter** gets **+5%** chance to hit. |
+| 6 | **Ironbreaker** (replaces Deep Impact) | After a full armor break, your next **Batter** (not the Polehammer's), **Destroy Armor**, **Demolish Armor**, **Shatter**, **Pummel** or **Split Shield** costs **3 AP less**, deals **50%** damage and builds **50%** Fatigue. Once per turn. Also triggers on attacks of opportunity and **Rebuke** counterattacks; the discount then waits for your next turn. **Every full armor break drives the blow through:** the wearer takes **20%** of the armor damage dealt as extra damage, ignoring armor (×1.5 on a head break). **Additional Fur Padding** on body armor absorbs it. Two-handed hammers gain **Pummel**, and **Shatter** gets **+5%** chance to hit. |
 
 ### What changed compared to Reforged
 
@@ -81,7 +81,7 @@ In game, "Full Armor Break" can be hovered in the Rattle and Ironbreaker tooltip
 |---|---|---|
 | **Rattle** | Hits apply Rattled (−3 Reach) until the end of the target's turn | Rattled stacks twice; new Steadfast self-buff |
 | **Hammer Mastery** | Also Shatter +5% and Pummel for two-handed hammers | Shatter +5% and Pummel moved to Ironbreaker; Demolish Armor −1 AP; Stagger from two-handed hammers lasts 1 extra turn |
-| **Deep Impact → Ironbreaker** | An extra Deep Impact attack that weakens the target | Armor breaks make the next hammer skill cheaper; Pummel and Shatter +5% for two-handed hammers |
+| **Deep Impact → Ironbreaker** | An extra Deep Impact attack that weakens the target | Armor breaks make the next hammer skill cheaper and drive extra damage through; Pummel and Shatter +5% for two-handed hammers |
 
 ### New status effect
 
@@ -243,6 +243,11 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.3.6** – Ironbreaker
+- Every full armor break drives the blow through: the wearer takes 20% of the armor damage dealt as extra damage,
+  ignoring armor (×1.5 on a head break)
+- Additional Fur Padding on body armor absorbs it
 
 **0.3.5** – Rapier
 - The Rapier now has Reach 5, up from 4

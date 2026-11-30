@@ -6,6 +6,14 @@
 // and builds 50% Fatigue (::NWM.Hammer.IronbreakerSkills). Once per turn.
 // Two-handed hammers gain Pummel, and Shatter gets +5% chance to hit (hooks/skills/actives/hammer_skills.nut).
 //
+// Break damage: every full armor break (not only once per turn) drives the blow through. The wearer takes
+// IronbreakerBreakDamagePct of the armor damage that hit dealt, as damage ignoring armor on the same body part,
+// times the attacker's head multiplier on a head break. A discounted follow-up deals half the armor damage, so
+// its break damage is halved with it. Additional Fur Padding on the broken body armor stops it
+// (::NWM.Hammer.hasBreakPadding). It lands together with the break sound (ArmorBreakSoundDelay), after the hit is
+// fully resolved: if it killed the target at once, other on-hit effects of the same hit (Rattle's break stacks)
+// would find the target dead and its armor dropped.
+//
 // Breaks count at any time, also from attacks of opportunity and Rebuke counterattacks during the enemies' turns
 // (free uses of the attack skill, which MSU also reports through onAnySkillExecuted). A discount gained that way
 // waits for your next turn. Free attacks never use the discount up and are never halved.
@@ -96,10 +104,32 @@
 			return;
 
 		::NWM.Hammer.playArmorBreakSound(_targetEntity);
+		this.NWM_scheduleBreakDamage(_targetEntity, _bodyPart, _damageInflictedArmor);
 
 		if (!this.m.NWM_IsUsedThisTurn && !this.m.NWM_IsDiscountReady)
 			this.m.NWM_IsBreakPending = true;
 	}}.onTargetHit;
+
+	// The blow driving through the broken armor (see the header). Values are taken now, at the moment of the hit.
+	q.NWM_scheduleBreakDamage <- function( _target, _bodyPart, _armorDamage )
+	{
+		if (!_target.isAlive() || ::NWM.Hammer.hasBreakPadding(_target, _bodyPart))
+			return;
+
+		local damage = ::Math.round(_armorDamage * ::NWM.Hammer.IronbreakerBreakDamagePct);
+		if (damage <= 0)
+			return;
+
+		local actor = this.getContainer().getActor();
+		::Time.scheduleEvent(::TimeUnit.Virtual, ::NWM.Hammer.ArmorBreakSoundDelay, ::NWM.Hammer.dealBreakDamage.bindenv(::NWM.Hammer), {
+			Attacker = actor,
+			Target = _target,
+			Perk = this,
+			BodyPart = _bodyPart,
+			BodyDamageMult = actor.getCurrentProperties().DamageAgainstMult[_bodyPart],
+			Damage = damage
+		});
+	}
 
 	// After a skill use: first use up a ready discount (if this skill was discounted), then turn a break of this
 	// attack into a ready discount. In this order the breaking attack never uses up its own discount.

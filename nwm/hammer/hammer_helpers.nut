@@ -18,6 +18,9 @@
 //  T6 Ironbreaker   - replaces Deep Impact. A full armor break makes the next eligible hammer skill cost
 //                     3 AP less, at 50% damage and 50% Fatigue. Once per turn. Breaks from attacks of opportunity
 //                     and Rebuke count too; their discount waits for your next turn.
+//                     Every full armor break also drives the blow through: the wearer takes 20% of the armor damage
+//                     of that hit as damage ignoring armor, on the same body part (x the head multiplier on a head
+//                     break). Additional Fur Padding on the broken body armor stops it.
 //                     Two-handed hammers gain Pummel, and Shatter gets +5% chance to hit.
 //
 // "Full armor break" = a hammer hit takes a head or body armor piece with at least ArmorBreakMinDurability maximum
@@ -36,6 +39,8 @@
 	IronbreakerAPDiscount = 3,
 	IronbreakerDamageMult = 0.5,
 	IronbreakerFatigueMult = 0.5,
+	IronbreakerBreakDamagePct = 0.2,	// a full armor break deals this share of the hit's armor damage to Hitpoints
+										// (tested in the fight simulator against 15% and 25%)
 	ShatterHitChanceBonus = 5,			// Ironbreaker, two-handed: Shatter -10% -> -5% chance to hit
 
 	ArmorBreakSound = "sounds/nwm_armor_break.wav",	// sounds/ (impact + temple bell + dock bell, ~2.5s, soft-limited)
@@ -49,6 +54,11 @@
 	ArmorSkills = [
 		"actives.crush_armor",		// Destroy Armor (one-handed hammers)
 		"actives.demolish_armor"	// Demolish Armor (Polehammer, Halberd)
+	],
+
+	// Body armor attachments that stop Ironbreaker's break damage (the padding soaks up the blow)
+	PaddingUpgradeIDs = [
+		"armor_upgrade.additional_padding"	// Additional Fur Padding
 	],
 
 	// Skills that Ironbreaker's discount applies to (only when used with a hammer, see isIronbreakerSkill).
@@ -98,6 +108,45 @@
 
 		local armor = _bodyPart == ::Const.BodyPart.Head ? _target.getHeadItem() : _target.getBodyItem();
 		return armor != null && armor.getArmor() <= 0 && armor.getArmorMax() >= this.ArmorBreakMinDurability;
+	}
+
+	// Whether the armor piece on _bodyPart carries padding that stops Ironbreaker's break damage. Only body armor
+	// takes attachments.
+	function hasBreakPadding( _target, _bodyPart )
+	{
+		if (_bodyPart != ::Const.BodyPart.Body)
+			return false;
+
+		local armor = _target.getBodyItem();
+		if (armor == null || armor.getUpgrade() == null)
+			return false;
+
+		return this.PaddingUpgradeIDs.find(armor.getUpgrade().getID()) != null;
+	}
+
+	// Ironbreaker's break damage, landing together with the break sound (scheduled by the perk, see
+	// perk_rf_deep_impact.nut). Built like vanilla bleeding: damage that ignores armor, no fatality, no injury
+	// roll. _data: Attacker, Target, Perk (passed as the damaging skill), BodyPart, BodyDamageMult, Damage.
+	function dealBreakDamage( _data )
+	{
+		local target = _data.Target;
+		if (!target.isAlive() || !target.isPlacedOnMap())
+			return;
+
+		local hitInfo = clone ::Const.Tactical.HitInfo;
+		hitInfo.DamageRegular = _data.Damage;
+		hitInfo.DamageDirect = 1.0;
+		hitInfo.BodyPart = _data.BodyPart;
+		hitInfo.BodyDamageMult = _data.BodyDamageMult;
+		hitInfo.FatalityChanceMult = 0.0;
+
+		// Names first: the target may die from this
+		local isVisible = !target.isHiddenToPlayer();
+		local targetName = ::Const.UI.getColorizedEntityName(target);
+		target.onDamageReceived(_data.Attacker, _data.Perk, hitInfo);
+
+		if (isVisible && hitInfo.DamageInflictedHitpoints > 0)
+			::Tactical.EventLog.log("The blow drives through the shattered armor: " + targetName + " takes " + ::MSU.Text.colorNegative(hitInfo.DamageInflictedHitpoints) + " damage");
 	}
 
 	// Whether Ironbreaker's discount can apply to _skill (eligible skill, used with a hammer)
