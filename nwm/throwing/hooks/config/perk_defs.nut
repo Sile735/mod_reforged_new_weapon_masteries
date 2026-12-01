@@ -39,7 +39,8 @@ local T = ::NWM.Throwing;
 				Type = ::UPD.EffectType.Active,
 				Description = [
 					"Unlocks the [$ $|Skill+nwm_heavy_throw_skill] skill for javelins and throwing axes: a throw costing " + ::MSU.Text.colorNegative(T.HeavyThrowAP) + " [Action Points|Concept.ActionPoints] and " + ::MSU.Text.colorNegative(T.HeavyThrowFatigue) + " [Fatigue|Concept.Fatigue] that ignores " + ::MSU.Text.colorPositive("+" + ::Math.round(T.HeavyThrowDirectDamageAdd * 100) + "%") + " more armor and may knock the target back " + ::MSU.Text.colorPositive(1) + " tile.",
-					"Knockback chance: " + ::MSU.Text.colorPositive(T.HeavyThrowKnockbackMeleeMult + "x") + " your [Melee Skill|Concept.MeleeSkill] minus the target\'s [Ranged Defense|Concept.RangeDefense]."
+					"Knockback chance: " + ::MSU.Text.colorPositive(T.HeavyThrowKnockbackMeleeMult + "x") + " your [Melee Skill|Concept.MeleeSkill] minus the target\'s [Ranged Defense|Concept.RangeDefense]. After a knockback, a chance of " + ::MSU.Text.colorPositive(T.HeavyThrowSecondKnockbackMeleeMult + "x") + " your [Melee Skill|Concept.MeleeSkill] minus their [Ranged Defense|Concept.RangeDefense] to knock it back " + ::MSU.Text.colorPositive(1) + " more tile.",
+					"If there is no room to knock the target back, it is [dazed|Skill+dazed_effect] instead, and an enemy blocking the way is [staggered|Skill+staggered_effect]."
 				]
 			}
 		]

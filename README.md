@@ -225,7 +225,10 @@ Brothers recruited before the update keep their old perk tree layout; new ones g
 
 **Heavy Throw** (new skill): the weapon's own throw (same accuracy, range and ammo) for **6 AP** and **25 Fatigue**,
 with **+20% armor penetration** on top of the weapon's own, and on a hit a chance to **knock the target back 1 tile**:
-**2× your Melee Skill minus the target's Ranged Defense** (almost always). Not for throwing spears, which always
+**2× your Melee Skill minus the target's Ranged Defense** (almost always), then a second roll at **1× your Melee
+Skill minus their Ranged Defense** to knock it back one more tile. If a knockback finds no room (every tile behind
+the target taken or too high), the target is **Dazed** instead, and one enemy blocking the way is **Staggered**: the one
+straight behind the target, else a random one on the two diagonal tiles. Not for throwing spears, which always
 hit a shield and leave your hand. No enemy gets Heavy Hand.
 
 ---
@@ -317,6 +320,12 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.3** – Heavy Throw follow-up
+- Heavy Throw: after a knockback, a second roll (1× Melee Skill minus Ranged Defense) to knock the target back one more tile
+- Heavy Throw: if a knockback finds no room, the target is Dazed instead, and one enemy blocking the way is Staggered
+- Fixed: Heavy Throw's tooltip did not show
+- Heavy Throw's icon has the same button frame as the other skills
 
 **0.4.2** – Heavy Hand moves to tier 3
 - Heavy Hand is now tier 3 of the Throwing group (was tier 1), where Hybridization used to be

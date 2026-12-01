@@ -7,7 +7,8 @@
 //                        Player-only: no enemy gets the Throwing group.
 //  Heavy Throw (new)   - the weapon's own throw (same accuracy, range, ammo, armor penetration) for 6 AP and 25
 //                        Fatigue, with +20% armor penetration on top, and on a hit a chance to knock the target
-//                        back 1 tile: 2x the thrower's Melee Skill minus the target's Ranged Defense (almost always).
+//                        back 1 tile: 2x the thrower's Melee Skill minus the target's Ranged Defense (almost always),
+//                        then a second roll for 1 more tile at 1x Melee Skill minus Ranged Defense.
 //  Hybridization moved to the Ranged Combat group (nwm/ranged); Heavy Hand takes its tier.
 // =====================================================================================================
 
@@ -18,6 +19,10 @@
 	HeavyThrowFatigue = 25,
 	HeavyThrowDirectDamageAdd = 0.2,	// +20% armor penetration on top of the weapon's own
 	HeavyThrowKnockbackMeleeMult = 2,	// knockback chance = this x Melee Skill - target's Ranged Defense
+	HeavyThrowSecondKnockbackMeleeMult = 1,	// after a knockback, chance of 1 more tile = this x Melee Skill - Ranged Defense
+	// HIDDEN on purpose (not in any tooltip or the README): a target knocked back the full 2 tiles takes this share of
+	// the throw's damage (Hitpoints + armor) again when it lands, ignoring armor
+	HeavyThrowSlamDamagePct = 0.2,
 
 	// Heavy Throw is added to every throwing weapon (the weapon's own skills may not exist yet when it is equipped)
 	// and copies the weapon's javelin or axe throw. Without one (throwing spears, slings, spiked balls) it stays hidden.
@@ -58,10 +63,10 @@
 		return ::Math.floor(_actor.getCurrentProperties().getMeleeSkill() / this.HeavyHandMeleeSkillPerPct);
 	}
 
-	// Heavy Throw's knockback chance against _target (0-100)
-	function getKnockbackChance( _actor, _target )
+	// Heavy Throw's knockback chance against _target (0-100): _meleeMult x Melee Skill - the target's Ranged Defense
+	function getKnockbackChance( _actor, _target, _meleeMult )
 	{
-		local chance = this.HeavyThrowKnockbackMeleeMult * _actor.getCurrentProperties().getMeleeSkill() - _target.getCurrentProperties().getRangedDefense();
+		local chance = _meleeMult * _actor.getCurrentProperties().getMeleeSkill() - _target.getCurrentProperties().getRangedDefense();
 		return ::Math.max(0, ::Math.min(100, chance));
 	}
 };

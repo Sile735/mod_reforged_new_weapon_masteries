@@ -6,7 +6,11 @@
 // ("base" is a reserved word in Squirrel, hence m.Base / baseSkill.)
 this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 	m = {
-		Base = null	// weak reference to the weapon's own throw skill
+		Base = null,	// weak reference to the weapon's own throw skill
+		// Read by MSU's ranged tooltip and hit factors (every vanilla ranged skill has them); copied from the base.
+		// The hit chance itself comes from the base's onAnySkillUsed.
+		AdditionalAccuracy = 0,
+		AdditionalHitChance = 0
 	},
 	function create()
 	{
@@ -78,14 +82,28 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 			text = ::Reforged.Mod.Tooltips.parseString("On a hit, may knock the target back " + ::MSU.Text.colorPositive(1) + " tile. Chance: " + ::MSU.Text.colorPositive(::NWM.Throwing.HeavyThrowKnockbackMeleeMult + "x") + " your [Melee Skill|Concept.MeleeSkill] minus the target\'s [Ranged Defense|Concept.RangeDefense]")
 		});
 
+		ret.push({
+			id = 22,
+			type = "text",
+			icon = "ui/icons/special.png",
+			text = ::Reforged.Mod.Tooltips.parseString("If it does, may knock it back " + ::MSU.Text.colorPositive(1) + " more tile. Chance: " + ::MSU.Text.colorPositive(::NWM.Throwing.HeavyThrowSecondKnockbackMeleeMult + "x") + " your [Melee Skill|Concept.MeleeSkill] minus the target\'s [Ranged Defense|Concept.RangeDefense]")
+		});
+
+		ret.push({
+			id = 25,
+			type = "text",
+			icon = "ui/icons/special.png",
+			text = ::Reforged.Mod.Tooltips.parseString("If there is no room to knock the target back, it is [dazed|Skill+dazed_effect] instead, and an enemy blocking the way is [staggered|Skill+staggered_effect]")
+		});
+
 		local ammo = this.getAmmo();
 		ret.push(ammo > 0 ? {
-			id = 22,
+			id = 23,
 			type = "text",
 			icon = "ui/icons/ammo.png",
 			text = "Has " + ::MSU.Text.colorPositive(ammo) + " throws left"
 		} : {
-			id = 22,
+			id = 23,
 			type = "text",
 			icon = "ui/tooltips/warning.png",
 			text = ::MSU.Text.colorNegative("Nothing left to throw")
@@ -94,7 +112,7 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 		if (::Tactical.isActive() && this.getContainer().getActor().isEngagedInMelee())
 		{
 			ret.push({
-				id = 23,
+				id = 24,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
 				text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Cannot be used because this character is [engaged|Concept.ZoneOfControl] in melee"))
@@ -146,6 +164,9 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 		this.m.SoundOnUse = baseSkill.m.SoundOnUse;
 		this.m.SoundOnHit = baseSkill.m.SoundOnHit;
 		this.m.Overlay = baseSkill.m.Overlay;
+		this.m.MaxRangeBonus = baseSkill.m.MaxRangeBonus;
+		this.m.AdditionalAccuracy = "AdditionalAccuracy" in baseSkill.m ? baseSkill.m.AdditionalAccuracy : 0;
+		this.m.AdditionalHitChance = "AdditionalHitChance" in baseSkill.m ? baseSkill.m.AdditionalHitChance : 0;
 	}
 
 	function onUse( _user, _targetTile )
@@ -174,6 +195,9 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 	}
 
 	// ---- Knockback on hit (vanilla Knock Back: same tile search, immunities and fall damage)
+	// A knockback that is rolled but finds every tile behind the target blocked (on the 1st or the 2nd push) Dazes the
+	// target instead, and Staggers one enemy of the thrower standing on those tiles: the one straight behind the target,
+	// else a random one of the two diagonal tiles.
 
 	function onTargetHit( _skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor )
 	{
@@ -185,16 +209,43 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 		if (props.IsImmuneToKnockBackAndGrab || props.IsRooted)
 			return;
 
-		if (::Math.rand(1, 100) > ::NWM.Throwing.getKnockbackChance(user, _targetEntity))
+		if (::Math.rand(1, 100) > ::NWM.Throwing.getKnockbackChance(user, _targetEntity, ::NWM.Throwing.HeavyThrowKnockbackMeleeMult))
 			return;
 
 		local targetTile = _targetEntity.getTile();
 		local knockToTile = this.findTileToKnockBackTo(user.getTile(), targetTile);
 		if (knockToTile == null)
+		{
+			this.onKnockbackBlocked(user, _targetEntity, targetTile);
 			return;
+		}
+
+		// Damage on landing: fall damage per step, as vanilla Knock Back counts it (plus the hidden slam below)
+		local damage = ::Math.max(0, ::Math.abs(knockToTile.Level - targetTile.Level) - 1) * ::Const.Combat.FallingDamage;
+
+		// Second knockback: a smaller chance to be driven back one more tile. Both steps are worked out first and the
+		// target is moved once, so the two pushes do not fight over the same animation.
+		local tiles = 1;
+		if (::Math.rand(1, 100) <= ::NWM.Throwing.getKnockbackChance(user, _targetEntity, ::NWM.Throwing.HeavyThrowSecondKnockbackMeleeMult))
+		{
+			local secondTile = this.findTileToKnockBackTo(user.getTile(), knockToTile);
+			if (secondTile != null)
+			{
+				damage += ::Math.max(0, ::Math.abs(secondTile.Level - knockToTile.Level) - 1) * ::Const.Combat.FallingDamage;
+				knockToTile = secondTile;
+				tiles = 2;
+				// Hidden slam (see HeavyThrowSlamDamagePct): a share of the hit again on landing, ignoring armor
+				damage += ::Math.round(::NWM.Throwing.HeavyThrowSlamDamagePct * (_damageInflictedHitpoints + _damageInflictedArmor));
+			}
+			else
+			{
+				// Driven into whatever stands behind its new tile
+				this.onKnockbackBlocked(user, _targetEntity, knockToTile);
+			}
+		}
 
 		if (!user.isHiddenToPlayer() && (targetTile.IsVisibleForPlayer || knockToTile.IsVisibleForPlayer))
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(user) + "\'s heavy throw knocks " + ::Const.UI.getColorizedEntityName(_targetEntity) + " back");
+			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(user) + "'s heavy throw knocks " + ::Const.UI.getColorizedEntityName(_targetEntity) + " back" + (tiles == 2 ? " two tiles" : ""));
 
 		local skills = _targetEntity.getSkills();
 		skills.removeByID("effects.shieldwall");
@@ -202,7 +253,6 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 		skills.removeByID("effects.riposte");
 
 		_targetEntity.setCurrentMovementType(::Const.Tactical.MovementType.Involuntary);
-		local damage = ::Math.max(0, ::Math.abs(knockToTile.Level - targetTile.Level) - 1) * ::Const.Combat.FallingDamage;
 		if (damage == 0)
 		{
 			::Tactical.getNavigator().teleport(_targetEntity, knockToTile, null, null, true);
@@ -230,18 +280,66 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 			_entity.onDamageReceived(_tag.Attacker, _tag.Skill, _tag.HitInfo);
 	}
 
-	// Straight away from the thrower, else one of the two neighbouring directions (vanilla Knock Back)
-	function findTileToKnockBackTo( _userTile, _targetTile )
+	// The tiles a knockback from _fromTile can go to, in order: straight away from the thrower, then the two
+	// neighbouring directions (vanilla Knock Back). Tiles off the map are left out.
+	function getKnockbackTiles( _userTile, _fromTile )
 	{
-		local dir = _userTile.getDirectionTo(_targetTile);
+		local dir = _userTile.getDirectionTo(_fromTile);
+		local ret = [];
 		foreach (d in [dir, dir - 1 >= 0 ? dir - 1 : 5, dir + 1 <= 5 ? dir + 1 : 0])
 		{
-			if (!_targetTile.hasNextTile(d))
-				continue;
-			local tile = _targetTile.getNextTile(d);
-			if (tile.IsEmpty && tile.Level - _targetTile.Level <= 1)
+			if (_fromTile.hasNextTile(d))
+				ret.push(_fromTile.getNextTile(d));
+		}
+		return ret;
+	}
+
+	function findTileToKnockBackTo( _userTile, _fromTile )
+	{
+		foreach (tile in this.getKnockbackTiles(_userTile, _fromTile))
+		{
+			if (tile.IsEmpty && tile.Level - _fromTile.Level <= 1)
 				return tile;
 		}
 		return null;
+	}
+
+	// The knockback was rolled but every tile behind _fromTile is blocked: the target is Dazed, and one enemy of the
+	// thrower on those tiles is Staggered (the straight one first, else a random diagonal one)
+	function onKnockbackBlocked( _user, _target, _fromTile )
+	{
+		local visible = !_user.isHiddenToPlayer() && _fromTile.IsVisibleForPlayer;
+
+		if (!_target.getCurrentProperties().IsImmuneToDaze)
+		{
+			_target.getSkills().add(::new("scripts/skills/effects/dazed_effect"));
+			if (visible && _target.getSkills().hasSkill("effects.dazed"))
+				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_target) + " is slammed against what stands behind and is dazed");
+		}
+
+		local tiles = this.getKnockbackTiles(_user.getTile(), _fromTile);
+		local blockers = [];
+		foreach (i, tile in tiles)
+		{
+			if (!tile.IsOccupiedByActor)
+				continue;
+			local other = tile.getEntity();
+			if (other == null || other.getID() == _target.getID() || !other.isAlive() || other.isDying() || other.isAlliedWith(_user))
+				continue;
+			// The tile straight behind the target is always the one hit
+			if (i == 0)
+			{
+				blockers = [other];
+				break;
+			}
+			blockers.push(other);
+		}
+		if (blockers.len() == 0)
+			return;
+
+		local hit = ::MSU.Array.rand(blockers);
+		hit.getSkills().add(::new("scripts/skills/effects/staggered_effect"));
+		if (visible && hit.getSkills().hasSkill("effects.staggered"))
+			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_target) + " crashes into " + ::Const.UI.getColorizedEntityName(hit) + ", who is staggered");
 	}
 });
