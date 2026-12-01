@@ -72,7 +72,7 @@ In game, "Full Armor Break" can be hovered in the Rattle and Ironbreaker tooltip
 | Tier | Perk | Effect |
 |---|---|---|
 | 3 | **Rattle** | Hammer hits apply **Rattled** (−3 Reach), **up to 2 stacks**, until the end of the target's next turn. Each hammer attack that hits, including attacks of opportunity and **Rebuke** counterattacks, grants **Steadfast** (−5% damage taken per stack, up to **4** stacks, until your next turn). A full armor break with **Destroy Armor** or **Demolish Armor** grants **2** stacks instead of 1. |
-| 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Demolish Armor costs 1 AP less**; no Polehammer adjacency penalty. **Two-handed:** Staggered inflicted by two-handed hammers lasts **1 extra turn** |
+| 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Demolish Armor costs 1 AP less**; no Polehammer adjacency penalty, and its 6 AP skills cost 5 ([Reach masteries](#reach-masteries)). **Two-handed:** Staggered inflicted by two-handed hammers lasts **1 extra turn** |
 | 6 | **Ironbreaker** (replaces Deep Impact) | After a full armor break, your next **Batter** (Polehammer's too), **Smite**, **Destroy Armor**, **Demolish Armor**, **Shatter**, **Pummel** or **Split Shield** costs **3 AP less**, deals **50%** damage and builds **50%** Fatigue. Once per turn. Also triggers on attacks of opportunity and **Rebuke** counterattacks; the discount then waits for your next turn. **Every full armor break drives the blow through:** the wearer takes **25%** of the armor damage dealt as extra damage, ignoring armor (×1.5 on a head break). **Additional Fur Padding** on body armor absorbs it. Two-handed hammers gain **Pummel**, and **Shatter** gets **+5%** chance to hit. |
 
 ### What changed compared to Reforged
@@ -94,7 +94,7 @@ In game, "Full Armor Break" can be hovered in the Rattle and Ironbreaker tooltip
 | Weapon | Typical breaking turn | Steadfast |
 |---|---|---|
 | One-handed (Warhammer, Military Pick, Pickaxe) | Batter → Destroy Armor breaks → Batter for **1 AP** (half damage) = **3 hits** | 4 stacks (−20%) |
-| Polehammer | Demolish Armor (5 AP) breaks → Demolish Armor for **2 AP**, or Batter for **3 AP** (half damage) | 3 stacks |
+| Polehammer | Demolish Armor (5 AP) breaks → Demolish Armor for **2 AP**, or Batter for **2 AP** (half damage) | 3 stacks |
 | Two-handed (Two-Handed Hammer, Mallet, Skull Hammer) | Smite breaks → Smite, Shatter or Pummel for **3 AP** (half damage, full knockback / stagger) | 1 stack |
 
 ---
@@ -216,6 +216,26 @@ The **Rapier** (and the Named Rapier) has **Reach 5**, up from 4, the same as th
 
 ---
 
+## Reach masteries
+
+Reforged's Polearm Mastery lowers every 2-tile skill costing **6 AP** to **5 AP** on *any* two-handed melee weapon.
+Now each mastery does this for its own reach weapons only, next to its "no adjacency penalty" line:
+
+| Mastery | Weapons |
+|---|---|
+| **Polearm Mastery** | Polearms only (Pike, Billhook, Warscythe, Swordlance, Halberd ...) |
+| **Axe Mastery** | Longaxe, Poleaxe, Halberd |
+| **Cleaver Mastery** | Voulge |
+| **Hammer Mastery** | Polehammer, Halberd (Demolish Armor costs **5**: Hammer Mastery's own −1 does not stack with this one) |
+| **Mace Mastery** | Polemace |
+| **Spear Mastery** | Spetum, Warfork, Swordstaff |
+
+**No double dipping:** a weapon of several classes (the Halberd is a Polearm, Axe and Hammer) gets the discount
+only once, however many of its masteries the character has.
+Poleflails are unaffected: their 2-tile skills already cost 5 AP.
+
+---
+
 ## Controlled
 
 A character is **Controlled** while affected by any of these effects:
@@ -268,6 +288,12 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.0** – Reach masteries
+- Polearm Mastery's 2-tile discount (6 AP skills cost 5) now only works with polearms
+- Axe, Cleaver, Hammer, Mace and Spear Mastery give the same discount to their own reach weapons (Longaxe, Poleaxe,
+  Halberd, Voulge, Polehammer, Polemace, Spetum, Warfork, Swordstaff). A weapon of several classes gets it only once
+- Hammer Mastery's Demolish Armor −1 AP does not stack with it: Demolish Armor costs 5 on the Polehammer and Halberd
 
 **0.3.10** – Mauler thresholds
 - Mauler injuries now come at 6 / 9 / 12 Bleeding stacks, down from 8 / 16 / 24

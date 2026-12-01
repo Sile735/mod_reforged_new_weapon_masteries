@@ -6,6 +6,7 @@
 ::include("nwm/dagger/dagger_helpers.nut");
 ::include("nwm/axe/axe_helpers.nut");
 ::include("nwm/cleaver/cleaver_helpers.nut");
+::include("nwm/reach_mastery.nut");		// per-class 2-tile AP discount of the reach masteries
 ::includeFiles(::IO.enumerateFiles("nwm/hooks"));		// perks not tied to one weapon (Executioner)
 ::includeFiles(::IO.enumerateFiles("nwm/mace/hooks"));
 ::includeFiles(::IO.enumerateFiles("nwm/hammer/hooks"));

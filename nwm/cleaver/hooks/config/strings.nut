@@ -39,7 +39,7 @@ local getDescriptions = function()
 						"Gain the [$ $|Perk+perk_rf_bloodlust] perk.",
 						"[$ $|Skill+disarm_skill] only has half the penalty to hit.",
 						"[$ $|Skill+rf_gouge_skill] has a " + ::MSU.Text.colorNegative("50%") + " lower [threshold|Concept.InjuryThreshold] to inflict [injuries|Concept.InjuryTemporary].",
-						"The [$ $|Item+rf_voulge] no longer has a penalty for attacking targets directly adjacent."
+						"The [$ $|Item+rf_voulge] no longer has a penalty for attacking targets directly adjacent" + ::NWM.ReachMastery.getTooltipTail("its")
 					]
 				}]
 			})
