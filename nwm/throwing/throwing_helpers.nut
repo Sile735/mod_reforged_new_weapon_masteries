@@ -1,14 +1,14 @@
 // =====================================================================================================
-// Throwing - Heavy Hand (new T1 perk of the Throwing group) and its Heavy Throw skill
+// Throwing - Heavy Hand (new T3 perk of the Throwing group) and its Heavy Throw skill
 // =====================================================================================================
-//  T1 Heavy Hand (new) - throwing attacks deal +1% damage per 5 points of Melee Skill.
+//  T3 Heavy Hand (new) - throwing attacks deal +1% damage per 5 points of Melee Skill.
 //                        Gives Heavy Throw to javelins and throwing axes. Not to throwing spears (no ammo, the spear
 //                        is thrown away and always hits a shield), slings or spiked balls.
 //                        Player-only: no enemy gets the Throwing group.
 //  Heavy Throw (new)   - the weapon's own throw (same accuracy, range, ammo, armor penetration) for 6 AP and 25
 //                        Fatigue, with +20% armor penetration on top, and on a hit a chance to knock the target
 //                        back 1 tile: 2x the thrower's Melee Skill minus the target's Ranged Defense (almost always).
-//  Hybridization moved to the Ranged Combat group (nwm/ranged), freeing T1/T3.
+//  Hybridization moved to the Ranged Combat group (nwm/ranged); Heavy Hand takes its tier.
 // =====================================================================================================
 
 ::NWM.Throwing <- {

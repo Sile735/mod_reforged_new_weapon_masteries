@@ -1,4 +1,4 @@
-// Heavy Hand: perk definition, name, description, and its place at tier 1 of the Throwing group.
+// Heavy Hand: perk definition, name, description, and its place at tier 3 of the Throwing group.
 local T = ::NWM.Throwing;
 
 ::Const.Strings.PerkName.NWM_HeavyHand <- "Heavy Hand";
@@ -15,12 +15,12 @@ local T = ::NWM.Throwing;
 	}
 ]);
 
-// Tier 1 of the Throwing group. Done on the finished group (like Hybridization's move, nwm/ranged/hooks/perk_groups.nut),
+// Tier 3 of the Throwing group (where Hybridization was). Done on the finished group (like Hybridization's move, nwm/ranged/hooks/perk_groups.nut),
 // so mods that rewrite the group (Bombs Reforged) cannot drop it.
 ::NWM.AfterHooks.push(function() {
 	local tree = ::DynamicPerks.PerkGroups.findById("pg.rf_throwing").getTree();
-	if (tree[0].find("perk.nwm_heavy_hand") == null)
-		tree[0].push("perk.nwm_heavy_hand");
+	if (tree[2].find("perk.nwm_heavy_hand") == null)
+		tree[2].push("perk.nwm_heavy_hand");
 	::DynamicPerks.Perks.__addPerkGroupToPerkDef("pg.rf_throwing", ::Const.Perks.findById("perk.nwm_heavy_hand"));
 });
 

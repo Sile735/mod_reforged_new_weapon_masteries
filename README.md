@@ -219,7 +219,7 @@ Brothers recruited before the update keep their old perk tree layout; new ones g
 
 | Tier | Perk | Effect |
 |---|---|---|
-| 1 | **Heavy Hand** (new) | Throwing attacks deal **+1% damage per 5 Melee Skill**. Unlocks **Heavy Throw** for javelins and throwing axes |
+| 3 | **Heavy Hand** (new) | Throwing attacks deal **+1% damage per 5 Melee Skill**. Unlocks **Heavy Throw** for javelins and throwing axes |
 | 4 | Throwing Mastery | Unchanged (Reforged) |
 | 5 | Opportunist | Unchanged (Reforged) |
 
@@ -317,6 +317,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.2** – Heavy Hand moves to tier 3
+- Heavy Hand is now tier 3 of the Throwing group (was tier 1), where Hybridization used to be
 
 **0.4.1** – Hybridization and Heavy Hand
 - Hybridization moves from Throwing (tier 3) to Ranged Combat (tier 1) and works with every ranged weapon: bows,

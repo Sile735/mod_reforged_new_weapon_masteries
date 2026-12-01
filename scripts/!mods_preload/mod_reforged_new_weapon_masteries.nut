@@ -7,13 +7,13 @@
 // Axe (Dismantle boosts Smash Shield) and
 // Cleaver (Cleaver Mastery loses its extra Bleeding stack; Mauler: more Bleeding and its own injuries),
 // Ranged (Hybridization moves to the Ranged Combat group and works with every ranged weapon),
-// Throwing (new T1 perk Heavy Hand with the Heavy Throw skill).
+// Throwing (new T3 perk Heavy Hand with the Heavy Throw skill).
 // Also: Executioner counts every "Controlled" target (nwm/controlled.nut), not only stunned/netted/... ones.
 
 ::NWM <- {
 	ID = "mod_reforged_new_weapon_masteries",
 	Name = "Reforged New Weapon Masteries",
-	Version = "0.4.1",	// keep in sync with the GitHub release tag
+	Version = "0.4.2",	// keep in sync with the GitHub release tag
 	GitHubURL = "https://github.com/Sile735/mod_reforged_new_weapon_masteries",
 	// Functions pushed here run once when the first world is initialized, after Reforged (perk descriptions)
 	FirstWorldInit = [],

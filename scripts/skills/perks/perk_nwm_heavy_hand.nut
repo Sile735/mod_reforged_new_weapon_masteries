@@ -1,4 +1,4 @@
-// Heavy Hand - Throwing T1 (see nwm/throwing/throwing_helpers.nut).
+// Heavy Hand - Throwing T3 (see nwm/throwing/throwing_helpers.nut).
 // Throwing attacks deal +1% damage per 5 Melee Skill; javelins, throwing spears and throwing axes get Heavy Throw.
 // Adds the skill to the weapon like Reforged's Flaming Arrows does for bows.
 this.perk_nwm_heavy_hand <- ::inherit("scripts/skills/skill", {
