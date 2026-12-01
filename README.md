@@ -337,7 +337,7 @@ Safe to add to or remove from an existing savegame.
 ## Changelog
 
 **0.4.8** – Swift Stab pierces armor
-- Swift Stab: 50% of its damage ignores armor (was the weapon's 20%, 25% on the Épée)
+- Swift Stab: 50% of its damage ignores armor (was the weapon's own: 20% on one-handed Northern Daggers, 45% on the Estoc)
 
 **0.4.7** – Heavy Throw for all throwing weapons
 - Heavy Throw now works with every throwing weapon except slings: also bolas and throwing spears
