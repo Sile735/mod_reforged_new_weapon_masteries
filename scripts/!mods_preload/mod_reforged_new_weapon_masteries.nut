@@ -5,16 +5,20 @@
 // Hammer (Rattle, Hammer Mastery, Ironbreaker - replaces Deep Impact),
 // Dagger (Between the Ribs, Dagger Mastery, Swift Stabs + the new Swift Stab skill, Deathblow),
 // Axe (Dismantle boosts Smash Shield) and
-// Cleaver (Cleaver Mastery loses its extra Bleeding stack; Mauler: more Bleeding and its own injuries).
+// Cleaver (Cleaver Mastery loses its extra Bleeding stack; Mauler: more Bleeding and its own injuries),
+// Ranged (Hybridization moves to the Ranged Combat group and works with every ranged weapon),
+// Throwing (new T1 perk Heavy Hand with the Heavy Throw skill).
 // Also: Executioner counts every "Controlled" target (nwm/controlled.nut), not only stunned/netted/... ones.
 
 ::NWM <- {
 	ID = "mod_reforged_new_weapon_masteries",
 	Name = "Reforged New Weapon Masteries",
-	Version = "0.4.0",	// keep in sync with the GitHub release tag
+	Version = "0.4.1",	// keep in sync with the GitHub release tag
 	GitHubURL = "https://github.com/Sile735/mod_reforged_new_weapon_masteries",
 	// Functions pushed here run once when the first world is initialized, after Reforged (perk descriptions)
-	FirstWorldInit = []
+	FirstWorldInit = [],
+	// Functions pushed here run after all hooks are applied, after Reforged created its perk groups
+	AfterHooks = []
 };
 
 local requiredMods = [
@@ -34,6 +38,9 @@ foreach (requirement in requiredMods)
 	local idx = requirement.find(" ");
 	queueLoadOrder.push(">" + (idx == null ? requirement : requirement.slice(0, idx)));
 }
+// Optional: load after Okrane's Nutty Balance if it is installed (ignored otherwise). Both replace Deathblow's bonus;
+// NWM's version (every Controlled target) must be the one that stays.
+queueLoadOrder.push(">mod_ONB");
 
 ::NWM.HooksMod.queue(queueLoadOrder, function() {
 	::NWM.Mod <- ::MSU.Class.Mod(::NWM.ID, ::NWM.Version, ::NWM.Name);
@@ -47,6 +54,14 @@ foreach (requirement in requiredMods)
 ::NWM.HooksMod.queue(queueLoadOrder, function() {
 	::include("nwm/load.nut");
 }, ::Hooks.QueueBucket.Late);
+
+::NWM.HooksMod.queue(queueLoadOrder, function() {
+	foreach (func in ::NWM.AfterHooks)
+	{
+		func();
+	}
+	delete ::NWM.AfterHooks;
+}, ::Hooks.QueueBucket.AfterHooks);
 
 ::NWM.HooksMod.queue(queueLoadOrder, function() {
 	foreach (func in ::NWM.FirstWorldInit)

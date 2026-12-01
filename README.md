@@ -201,6 +201,35 @@ own brothers need days to heal them.
 
 ---
 
+## Ranged
+
+**Hybridization** moves from the Throwing group (tier 3) to the **Ranged Combat** group at **tier 1**, works with every
+ranged weapon.
+
+| | Reforged | Now |
+|---|---|---|
+| Melee Skill and Melee Defense | +10% of base Ranged Skill | Same |
+| Throwing attacks | +20% of current Melee Skill as chance to hit | Same |
+| Bow, crossbow and firearm attacks | – | **+10%** of current Melee Skill as chance to hit, against targets up to **4 tiles** away |
+| Free weapon swap, once per turn | To or from a throwing weapon | To or from **any ranged weapon** |
+
+Brothers recruited before the update keep their old perk tree layout; new ones get the new one.
+
+### Throwing
+
+| Tier | Perk | Effect |
+|---|---|---|
+| 1 | **Heavy Hand** (new) | Throwing attacks deal **+1% damage per 5 Melee Skill**. Unlocks **Heavy Throw** for javelins and throwing axes |
+| 4 | Throwing Mastery | Unchanged (Reforged) |
+| 5 | Opportunist | Unchanged (Reforged) |
+
+**Heavy Throw** (new skill): the weapon's own throw (same accuracy, range and ammo) for **6 AP** and **25 Fatigue**,
+with **+20% armor penetration** on top of the weapon's own, and on a hit a chance to **knock the target back 1 tile**:
+**2× your Melee Skill minus the target's Ranged Defense** (almost always). Not for throwing spears, which always
+hit a shield and leave your hand. No enemy gets Heavy Hand.
+
+---
+
 ## Fencing swords
 
 Two fencing swords get new names:
@@ -288,6 +317,14 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.1** – Hybridization and Heavy Hand
+- Hybridization moves from Throwing (tier 3) to Ranged Combat (tier 1) and works with every ranged weapon: bows,
+  crossbows and firearms get +10% of Melee Skill as chance to hit within 4 tiles; the free swap works with any ranged weapon
+- New Throwing tier 1 perk **Heavy Hand**: +1% throwing damage per 5 Melee Skill, and the new **Heavy Throw** skill
+  for javelins and throwing axes (6 AP, 25 Fatigue, +20% armor penetration, knockback on hit)
+- Compatibility: works with Bombs Reforged's Throwing group, and loads after Okrane's Nutty Balance so Deathblow keeps
+  NWM's Controlled rule
 
 **0.4.0** – Reach masteries
 - Polearm Mastery's 2-tile discount (6 AP skills cost 5) now only works with polearms
