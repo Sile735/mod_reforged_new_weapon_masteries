@@ -6,6 +6,10 @@
 ::NWM.CostTarget.hookSkill("scripts/skills/actives/puncture");
 ::NWM.CostTarget.hookSkill("scripts/skills/actives/deathblow_skill");
 ::NWM.CostTarget.hookSkill("scripts/skills/actives/nwm_swift_stab_skill");
+// The base game's Estoc (two-handed dagger): its own Stab, Perforate and Skewer are piercing dagger attacks too
+::NWM.CostTarget.hookSkill("scripts/skills/actives/estoc_stab_skill");
+::NWM.CostTarget.hookSkill("scripts/skills/actives/perforate_skill");
+::NWM.CostTarget.hookSkill("scripts/skills/actives/skewer_skill");
 
 // ---- Deathblow (Qatal Daggers): +33% damage and +20% damage ignoring armor against every Controlled target
 // (nwm/controlled.nut). Vanilla only counted Dazed, Stunned, Sleeping, Netted, Webbed and Rooted; Staggered,

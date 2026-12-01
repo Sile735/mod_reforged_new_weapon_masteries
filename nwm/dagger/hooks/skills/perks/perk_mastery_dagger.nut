@@ -1,5 +1,6 @@
 // T4 Dagger Mastery
-// Unchanged from Reforged: skills build up 25% less Fatigue; Stab, Puncture and Deathblow cost 1 AP less
+// Unchanged from Reforged: skills build up 25% less Fatigue; Stab, Puncture, Deathblow and the Estoc's Stab,
+// Perforate and Skewer cost 1 AP less
 // (vanilla IsSpecializedInDaggers, handled by the skills themselves). Swift Stab only gets the Fatigue part.
 //
 // Changed: dagger attacks ALWAYS ignore all of the target's Reach Advantage. Reforged only allowed it on your own

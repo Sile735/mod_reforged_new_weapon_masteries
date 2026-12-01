@@ -36,7 +36,7 @@ local getDescriptions = function()
 					Type = ::UPD.EffectType.Passive,
 					Description = [
 						"Skills build up " + ::MSU.Text.colorPositive("25%") + " less [Fatigue|Concept.Fatigue].",
-						"[$ $|Skill+stab], [$ $|Skill+puncture] and [$ $|Skill+deathblow_skill] cost " + num(1) + " less [Action Point|Concept.ActionPoints].",
+						"[$ $|Skill+stab], [$ $|Skill+puncture], [$ $|Skill+deathblow_skill], [$ $|Skill+perforate_skill] and [$ $|Skill+skewer_skill] cost " + num(1) + " less [Action Point|Concept.ActionPoints].",
 						"Ignore all [Reach Advantage|Concept.ReachAdvantage] when attacking."
 					]
 				}]
