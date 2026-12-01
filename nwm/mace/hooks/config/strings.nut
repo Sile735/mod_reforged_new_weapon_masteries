@@ -59,7 +59,7 @@ local getDescriptions = function()
 					Description = [
 						"Every hit applies a stack of [Crushed|Skill+nwm_crushed_effect] for the rest of the battle. Also works against targets that cannot be stunned.",
 						"One-handed: up to " + ::MSU.Text.colorPositive(M.CrushedMaxStacks1H) + " stacks of Crushed, and every hit also applies a stack of [Winded|Skill+nwm_winded_effect] (up to " + ::MSU.Text.colorPositive(M.WindedMaxStacks) + " stacks).",
-						"Two-handed: up to " + ::MSU.Text.colorPositive(M.CrushedMaxStacks2H) + " stacks of Crushed. Attacks against " + controlled + " targets ignore an additional " + pct(::Math.round(M.BoneBreakerArmorIgnore * 100)) + " of armor."
+						"Two-handed: up to " + ::MSU.Text.colorPositive(M.CrushedMaxStacks2H) + " stacks of Crushed, and a hit to the head applies all of them at once. Attacks against " + controlled + " targets ignore an additional " + pct(::Math.round(M.BoneBreakerArmorIgnore * 100)) + " of armor."
 					]
 				}]
 			})

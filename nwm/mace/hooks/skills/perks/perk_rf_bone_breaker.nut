@@ -2,7 +2,8 @@
 //  Core:       every mace hit adds a stack of Crushed (-5 Melee Skill, -5 Initiative, whole battle),
 //              also against stun-immune enemies.
 //  One-handed: up to 5 Crushed stacks, and every hit also adds a stack of Winded (-3 Fatigue Recovery, up to 5).
-//  Two-handed: up to 3 Crushed stacks, and attacks on controlled targets ignore an additional 15% of armor.
+//  Two-handed: up to 3 Crushed stacks (a hit to the head applies all 3 at once), and attacks on controlled targets
+//              ignore an additional 15% of armor.
 //  Reforged's injury mechanic (guaranteed injury vs stunned/netted/... targets) is removed.
 ::NWM.HooksMod.hook("scripts/skills/perks/perk_rf_bone_breaker", function(q) {
 	// Crushed / Winded on every hit
@@ -14,7 +15,9 @@
 
 		if (::NWM.Mace.isTwoHanded(_skill))
 		{
-			::NWM.Mace.addStacks(_targetEntity, "scripts/skills/effects/nwm_crushed_effect", "effects.nwm_crushed", 1, ::NWM.Mace.CrushedMaxStacks2H);
+			// A hit to the head fills Crushed up to the two-handed maximum at once
+			local stacks = _bodyPart == ::Const.BodyPart.Head ? ::NWM.Mace.CrushedMaxStacks2H : 1;
+			::NWM.Mace.addStacks(_targetEntity, "scripts/skills/effects/nwm_crushed_effect", "effects.nwm_crushed", stacks, ::NWM.Mace.CrushedMaxStacks2H);
 		}
 		else
 		{

@@ -24,7 +24,7 @@ Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus De
 |---|---|---|---|---|
 | 2 | **Concussive Strikes** | Head hits **Daze** for 1 turn | Bash and Knock Out cost **1 AP less** against **Controlled** targets, and hits on them refund **25%** of the skill's Fatigue cost | When **Strike Down / Knock Over** stuns, **1 random adjacent enemy is Dazed** for 1 turn |
 | 4 | **Mace Mastery** | 25% less Fatigue, Bear Down, **100% stun** with Knock Out / Knock Over / Strike Down, no Polemace adjacency penalty | After you stun, **+10 Melee Defense** until your next turn | Hits always **Daze** the target for 1 turn |
-| 7 | **Bone Breaker** | Every hit adds **Crushed** for the whole battle, also on stun-immune enemies | Up to **5** Crushed stacks, and every hit also adds **Winded** (up to 5) | Up to **3** Crushed stacks. Attacks on **Controlled** targets ignore **+15%** more armor |
+| 7 | **Bone Breaker** | Every hit adds **Crushed** for the whole battle, also on stun-immune enemies | Up to **5** Crushed stacks, and every hit also adds **Winded** (up to 5) | Up to **3** Crushed stacks; a **hit to the head applies all 3** at once. Attacks on **Controlled** targets ignore **+15%** more armor |
 
 ### What changed compared to Reforged
 
@@ -285,6 +285,10 @@ This is Reforged's Bear Down list plus Disarmed and Distracted. The same list is
 | Weapons | Melee weapons | Melee **and ranged** weapons (bows, crossbows, firearms, throwing weapons) |
 | Next attack | Melee: +50% of Melee Skill as chance to hit the head, ×1.5 head damage | Same for melee; **ranged attacks: +50% of Ranged Skill**, ×1.5 head damage |
 
+## Cheap Trick
+
+The **Cheap Trick** skill builds **5 Fatigue** (Reforged: 10). Still costs 0 AP.
+
 ---
 
 ## Executioner
@@ -330,6 +334,10 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.6** – Cheap Trick and Bone Breaker
+- Cheap Trick builds 5 Fatigue (was 10)
+- Bone Breaker, two-handed: a hit to the head applies all 3 stacks of Crushed at once
 
 **0.4.5** – Between the Eyes
 - Between the Eyes costs 1 AP (was 2) and works with ranged weapons too: ranged attacks gain 50% of Ranged Skill as

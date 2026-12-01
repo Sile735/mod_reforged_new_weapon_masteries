@@ -13,7 +13,7 @@
 //                                    2H: hits always daze the target.
 //  T7 Bone Breaker       - payoff:   every hit adds Crushed (-Melee Skill, -Initiative, whole battle).
 //                                    1H: up to 5 Crushed stacks, and every hit also adds Winded (-Fatigue Recovery).
-//                                    2H: up to 3 Crushed stacks, +15% armor ignore vs controlled targets.
+//                                    2H: up to 3 Crushed stacks (all 3 on a head hit), +15% armor ignore vs controlled.
 //
 // "Controlled" = any effect in ::NWM.ControlEffects (nwm/controlled.nut).
 // =====================================================================================================
