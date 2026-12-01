@@ -192,6 +192,10 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 			baseSkill.onAnySkillUsed(baseSkill, _targetEntity, _properties);
 
 		_properties.DamageDirectAdd += ::NWM.Throwing.HeavyThrowDirectDamageAdd;
+
+		// Hidden: Strong brothers throw harder (no tooltip, see StrongDamageMult)
+		if (::NWM.Throwing.isStrong(this.getContainer().getActor()))
+			_properties.DamageTotalMult *= ::NWM.Throwing.StrongDamageMult;
 	}
 
 	// ---- Knockback on hit (vanilla Knock Back: same tile search, immunities and fall damage)

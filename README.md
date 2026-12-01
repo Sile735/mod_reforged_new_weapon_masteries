@@ -321,6 +321,9 @@ Safe to add to or remove from an existing savegame.
 
 ## Changelog
 
+**0.4.4** – Heavy Throw tweaks
+- Under-the-hood tweaks to Heavy Throw
+
 **0.4.3** – Heavy Throw follow-up
 - Heavy Throw: after a knockback, a second roll (1× Melee Skill minus Ranged Defense) to knock the target back one more tile
 - Heavy Throw: if a knockback finds no room, the target is Dazed instead, and one enemy blocking the way is Staggered

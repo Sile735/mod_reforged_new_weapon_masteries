@@ -23,6 +23,11 @@
 	// HIDDEN on purpose (not in any tooltip or the README): a target knocked back the full 2 tiles takes this share of
 	// the throw's damage (Hitpoints + armor) again when it lands, ignoring armor
 	HeavyThrowSlamDamagePct = 0.2,
+	// HIDDEN on purpose (no tooltip): brothers with the Strong trait get this much extra chance on each knockback roll,
+	// and this much more Heavy Throw damage
+	StrongTraitID = "trait.strong",
+	StrongKnockbackBonus = 25,
+	StrongDamageMult = 1.05,
 
 	// Heavy Throw is added to every throwing weapon (the weapon's own skills may not exist yet when it is equipped)
 	// and copies the weapon's javelin or axe throw. Without one (throwing spears, slings, spiked balls) it stays hidden.
@@ -63,10 +68,17 @@
 		return ::Math.floor(_actor.getCurrentProperties().getMeleeSkill() / this.HeavyHandMeleeSkillPerPct);
 	}
 
+	function isStrong( _actor )
+	{
+		return _actor.getSkills().hasSkill(this.StrongTraitID);
+	}
+
 	// Heavy Throw's knockback chance against _target (0-100): _meleeMult x Melee Skill - the target's Ranged Defense
 	function getKnockbackChance( _actor, _target, _meleeMult )
 	{
 		local chance = _meleeMult * _actor.getCurrentProperties().getMeleeSkill() - _target.getCurrentProperties().getRangedDefense();
+		if (this.isStrong(_actor))
+			chance += this.StrongKnockbackBonus;	// hidden
 		return ::Math.max(0, ::Math.min(100, chance));
 	}
 };
