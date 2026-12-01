@@ -19,10 +19,11 @@ local getInjuryList = function()
 
 local getDescriptions = function()
 {
-	// "8, 16 or 24"
-	local steps = ::MSU.Text.colorNegative(C.MaulerInjuryStackStep);
-	for (local i = 2; i <= C.MaulerInjuries.len(); i++)
-		steps += (i == C.MaulerInjuries.len() ? " or " : ", ") + ::MSU.Text.colorNegative(C.MaulerInjuryStackStep * i);
+	// "6, 9 or 12"
+	local t = C.MaulerInjuryThresholds;
+	local steps = ::MSU.Text.colorNegative(t[0]);
+	for (local i = 1; i < t.len(); i++)
+		steps += (i == t.len() - 1 ? " or " : ", ") + ::MSU.Text.colorNegative(t[i]);
 
 	return [
 		{

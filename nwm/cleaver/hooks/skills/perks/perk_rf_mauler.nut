@@ -1,6 +1,6 @@
 // T6 Mauler (Reforged perk, reworked). Cleaver hits apply 2 extra Bleeding stacks (Reforged: 1). Reforged's 33% chance
 // to inflict an injury against targets with 3+ Bleeding stacks is gone. Instead, when a hit leaves the target at
-// 8 / 16 / 24 or more Bleeding stacks, it suffers a random Mauler injury it does not have yet
+// 6 / 9 / 12 or more Bleeding stacks, it suffers a random Mauler injury it does not have yet
 // (::NWM.Cleaver.applyMaulerInjuries).
 //
 // The injury check waits until the attack is over (onAnySkillExecuted): the attack's own Bleeding stack (vanilla

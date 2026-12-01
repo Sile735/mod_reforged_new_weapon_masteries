@@ -8,7 +8,7 @@
 //  T4 Cleaver Mastery - Reforged's mastery without its extra Bleeding stack (25% less Fatigue, Bloodlust, half
 //                     Disarm penalty, Gouge injury threshold, no Voulge adjacency penalty).
 //  T6 Mauler         - cleaver hits apply 2 extra Bleeding stacks (Reforged: 1, plus a 33% injury chance at 3+ stacks,
-//                     both replaced). When a hit leaves the target at 8 / 16 / 24 or more Bleeding stacks, it suffers
+//                     both replaced). When a hit leaves the target at 6 / 9 / 12 or more Bleeding stacks, it suffers
 //                     a random Mauler injury it does not have yet (Mauled Injuries, MaulerInjuries below).
 //
 // Mauler injuries are real temporary injuries (scripts/skills/injury/nwm_*): they follow the usual rules
@@ -18,7 +18,7 @@
 ::NWM.Cleaver <- {
 	// ---- Numbers (all tunable here)
 	MaulerBleedStacks = 2,			// extra Bleeding stacks per cleaver hit
-	MaulerInjuryStackStep = 8,		// 1st Mauler injury at 8 Bleeding stacks, 2nd at 16, 3rd at 24
+	MaulerInjuryThresholds = [6, 9, 12],	// Bleeding stacks for the 1st, 2nd and 3rd Mauler injury
 
 	SeveredCollarbonePerStack = 0.02,	// Severed Collarbone: -2% Melee Skill and Melee Defense per Bleeding stack (-20% at 10)
 	// All Mauler injuries scale with the character's Bleeding stacks (the values here are per stack; x10 = the value
@@ -57,8 +57,8 @@
 		return ret;
 	}
 
-	// Inflicts every Mauler injury _target has earned by its Bleeding stacks: one per MaulerInjuryStackStep stacks,
-	// counting the Mauler injuries it already has. Called by Mauler after a hit (perk_rf_mauler.nut).
+	// Inflicts every Mauler injury _target has earned by its Bleeding stacks: one per threshold reached
+	// (MaulerInjuryThresholds), counting the Mauler injuries it already has. Called by Mauler after a hit (perk_rf_mauler.nut).
 	function applyMaulerInjuries( _target )
 	{
 		if (!_target.isAlive() || _target.isDying() || !_target.getCurrentProperties().IsAffectedByInjuries)
@@ -68,7 +68,7 @@
 		local missing = this.getMissingMaulerInjuries(_target);
 		local owned = this.MaulerInjuries.len() - missing.len();
 
-		while (missing.len() != 0 && stacks >= this.MaulerInjuryStackStep * (owned + 1))
+		while (missing.len() != 0 && owned < this.MaulerInjuryThresholds.len() && stacks >= this.MaulerInjuryThresholds[owned])
 		{
 			local pick = missing.remove(::Math.rand(0, missing.len() - 1));
 			local injury = ::new(pick.Script);

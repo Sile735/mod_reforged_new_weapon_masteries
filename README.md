@@ -183,7 +183,7 @@ that nothing else in the game inflicts.
 |---|---|---|
 | 2 | **Sanguinary** | Unchanged: the first 2 fatalities during your turn restore **3 AP** each |
 | 4 | **Cleaver Mastery** | Unchanged except: cleaver hits **no longer apply an extra Bleeding stack**. Still 25% less Fatigue, Bloodlust, half Disarm penalty, Gouge injury threshold, no Voulge adjacency penalty |
-| 6 | **Mauler** | Cleaver hits apply **2 extra Bleeding stacks** (Reforged: 1). When your cleaver hit leaves the target at **8**, **16** or **24+** Bleeding stacks, it suffers a random **Mauler injury** it does not have yet. Replaces Reforged's 33% injury chance at 3+ stacks |
+| 6 | **Mauler** | Cleaver hits apply **2 extra Bleeding stacks** (Reforged: 1). When your cleaver hit leaves the target at **6**, **9** or **12+** Bleeding stacks, it suffers a random **Mauler injury** it does not have yet. Replaces Reforged's 33% injury chance at 3+ stacks |
 
 Bleeding stacks only land on hits that deal at least 6 damage to Hitpoints.
 
@@ -268,6 +268,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.3.10** – Mauler thresholds
+- Mauler injuries now come at 6 / 9 / 12 Bleeding stacks, down from 8 / 16 / 24
 
 **0.3.9** – Mauler injuries scale with Bleeding
 - Open Neck Wound and Severe Lacerations now scale with the character's Bleeding stacks, like Severed Collarbone.

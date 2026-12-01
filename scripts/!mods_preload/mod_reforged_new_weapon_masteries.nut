@@ -11,7 +11,7 @@
 ::NWM <- {
 	ID = "mod_reforged_new_weapon_masteries",
 	Name = "Reforged New Weapon Masteries",
-	Version = "0.3.9",	// keep in sync with the GitHub release tag
+	Version = "0.3.10",	// keep in sync with the GitHub release tag
 	GitHubURL = "https://github.com/Sile735/mod_reforged_new_weapon_masteries",
 	// Functions pushed here run once when the first world is initialized, after Reforged (perk descriptions)
 	FirstWorldInit = []
