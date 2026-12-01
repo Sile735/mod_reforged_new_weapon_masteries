@@ -277,6 +277,16 @@ A character is **Controlled** while affected by any of these effects:
 This is Reforged's Bear Down list plus Disarmed and Distracted. The same list is used everywhere: the Mace perks,
 **Bear Down**, Executioner and **Deathblow**.
 
+## Between the Eyes
+
+| | Reforged | Now |
+|---|---|---|
+| Skill cost | 2 AP | **1 AP** |
+| Weapons | Melee weapons | Melee **and ranged** weapons (bows, crossbows, firearms, throwing weapons) |
+| Next attack | Melee: +50% of Melee Skill as chance to hit the head, ×1.5 head damage | Same for melee; **ranged attacks: +50% of Ranged Skill**, ×1.5 head damage |
+
+---
+
 ## Executioner
 
 **+20% damage** against targets that are **injured or Controlled**, with any weapon.
@@ -320,6 +330,10 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.5** – Between the Eyes
+- Between the Eyes costs 1 AP (was 2) and works with ranged weapons too: ranged attacks gain 50% of Ranged Skill as
+  chance to hit the head (melee keeps 50% of Melee Skill)
 
 **0.4.4** – Heavy Throw tweaks
 - Under-the-hood tweaks to Heavy Throw
