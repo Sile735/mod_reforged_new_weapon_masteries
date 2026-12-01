@@ -2,8 +2,9 @@
 // Throwing - Heavy Hand (new T3 perk of the Throwing group) and its Heavy Throw skill
 // =====================================================================================================
 //  T3 Heavy Hand (new) - throwing attacks deal +1% damage per 5 points of Melee Skill.
-//                        Gives Heavy Throw to javelins and throwing axes. Not to throwing spears (no ammo, the spear
-//                        is thrown away and always hits a shield), slings or spiked balls.
+//                        Gives Heavy Throw to every throwing weapon except slings: javelins, throwing axes, bolas
+//                        (spiked balls) and throwing spears (no ammo: thrown away after use, and Heavy Throw aims at the
+//                        target even behind a shield, unlike the spear's own throw).
 //                        Player-only: no enemy gets the Throwing group.
 //  Heavy Throw (new)   - the weapon's own throw (same accuracy, range, ammo, armor penetration) for 6 AP and 25
 //                        Fatigue, with +20% armor penetration on top, and on a hit a chance to knock the target
@@ -30,7 +31,7 @@
 	StrongDamageMult = 1.05,
 
 	// Heavy Throw is added to every throwing weapon (the weapon's own skills may not exist yet when it is equipped)
-	// and copies the weapon's javelin or axe throw. Without one (throwing spears, slings, spiked balls) it stays hidden.
+	// and copies the weapon's own throw. Without one (slings) it stays hidden.
 	function isThrowingWeapon( _item )
 	{
 		return !::MSU.isNull(_item) && _item.isItemType(::Const.Items.ItemType.Weapon) && _item.isWeaponType(::Const.Items.WeaponType.Throwing);
@@ -47,6 +48,8 @@
 			{
 				case "actives.throw_javelin":
 				case "actives.throw_axe":
+				case "actives.throw_balls":
+				case "actives.throw_spear":
 					return skill;
 			}
 		}

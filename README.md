@@ -219,7 +219,7 @@ Brothers recruited before the update keep their old perk tree layout; new ones g
 
 | Tier | Perk | Effect |
 |---|---|---|
-| 3 | **Heavy Hand** (new) | Throwing attacks deal **+1% damage per 5 Melee Skill**. Unlocks **Heavy Throw** for javelins and throwing axes |
+| 3 | **Heavy Hand** (new) | Throwing attacks deal **+1% damage per 5 Melee Skill**. Unlocks **Heavy Throw** for every throwing weapon except slings |
 | 4 | Throwing Mastery | Unchanged (Reforged) |
 | 5 | Opportunist | Unchanged (Reforged) |
 
@@ -228,8 +228,9 @@ with **+20% armor penetration** on top of the weapon's own, and on a hit a chanc
 **2× your Melee Skill minus the target's Ranged Defense** (almost always), then a second roll at **1× your Melee
 Skill minus their Ranged Defense** to knock it back one more tile. If a knockback finds no room (every tile behind
 the target taken or too high), the target is **Dazed** instead, and one enemy blocking the way is **Staggered**: the one
-straight behind the target, else a random one on the two diagonal tiles. Not for throwing spears, which always
-hit a shield and leave your hand. No enemy gets Heavy Hand.
+straight behind the target, else a random one on the two diagonal tiles. Works with javelins, throwing axes, bolas and
+throwing spears (not slings); a throwing spear is thrown away, and Heavy Throw aims at the target even behind a shield,
+unlike the spear's own throw. No enemy gets Heavy Hand.
 
 ---
 
@@ -334,6 +335,10 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.7** – Heavy Throw for all throwing weapons
+- Heavy Throw now works with every throwing weapon except slings: also bolas and throwing spears
+  (a throwing spear is thrown away, and Heavy Throw aims at the target even behind a shield)
 
 **0.4.6** – Cheap Trick and Bone Breaker
 - Cheap Trick builds 5 Fatigue (was 10)

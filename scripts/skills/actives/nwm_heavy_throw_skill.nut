@@ -10,7 +10,10 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 		// Read by MSU's ranged tooltip and hit factors (every vanilla ranged skill has them); copied from the base.
 		// The hit chance itself comes from the base's onAnySkillUsed.
 		AdditionalAccuracy = 0,
-		AdditionalHitChance = 0
+		AdditionalHitChance = 0,
+		// Throwing spears have no ammo: the spear is thrown away once the throw has resolved (hit or miss), so that the
+		// skill is still there for the knockback
+		IsDiscardPending = false
 	},
 	function create()
 	{
@@ -97,7 +100,16 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 		});
 
 		local ammo = this.getAmmo();
-		ret.push(ammo > 0 ? {
+		if (this.isSingleThrow())
+		{
+			ret.push({
+				id = 23,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "The weapon is thrown away"
+			});
+		}
+		else ret.push(ammo > 0 ? {
 			id = 23,
 			type = "text",
 			icon = "ui/icons/ammo.png",
@@ -129,17 +141,68 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 		return !::Tactical.isActive() || this.skill.isUsable() && this.getAmmo() > 0 && !this.getContainer().getActor().isEngagedInMelee();
 	}
 
+	// A throwing weapon without ammo (the throwing spear): one throw, then it is gone
+	function isSingleThrow()
+	{
+		local item = this.getContainer().getActor().getMainhandItem();
+		return item != null && item.getAmmoMax() == 0;
+	}
+
 	function getAmmo()
 	{
 		local item = this.getContainer().getActor().getMainhandItem();
-		return item == null ? 0 : item.getAmmo();
+		if (item == null)
+			return 0;
+		return item.getAmmoMax() == 0 ? 1 : item.getAmmo();
 	}
 
 	function consumeAmmo()
 	{
 		local item = this.getContainer().getActor().getMainhandItem();
-		if (item != null)
+		if (item == null)
+			return;
+		if (item.getAmmoMax() == 0)
+			this.m.IsDiscardPending = true;
+		else
 			item.consumeAmmo();
+	}
+
+	// Throws the spear away (see IsDiscardPending). Scheduled, so it happens after the hit callbacks are done.
+	function discardIfPending()
+	{
+		if (!this.m.IsDiscardPending)
+			return;
+		this.m.IsDiscardPending = false;
+
+		local actor = this.getContainer().getActor();
+		local item = actor.getMainhandItem();
+		if (item == null || item.getAmmoMax() != 0)
+			return;
+		local instanceID = item.getInstanceID();
+		::Time.scheduleEvent(::TimeUnit.Virtual, 1, function( _actor ) {
+			if (!_actor.isAlive())
+				return;
+			local weapon = _actor.getMainhandItem();
+			if (weapon != null && weapon.getInstanceID() == instanceID)
+				_actor.getItems().unequip(weapon);
+		}, actor);
+	}
+
+	function onTargetMissed( _skill, _targetEntity )
+	{
+		if (_skill == this)
+			this.discardIfPending();
+	}
+
+	// Safety nets: never keep a thrown spear in hand
+	function onTurnEnd()
+	{
+		this.discardIfPending();
+	}
+
+	function onWaitTurn()
+	{
+		this.discardIfPending();
 	}
 
 	// Copy everything weapon-specific from the weapon's own throw
@@ -205,7 +268,10 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 
 	function onTargetHit( _skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor )
 	{
-		if (_skill != this || !_targetEntity.isAlive() || _targetEntity.isDying())
+		if (_skill != this)
+			return;
+		this.discardIfPending();	// throwing spear: gone after the throw (scheduled, so the knockback below still runs)
+		if (!_targetEntity.isAlive() || _targetEntity.isDying())
 			return;
 
 		local user = this.getContainer().getActor();
