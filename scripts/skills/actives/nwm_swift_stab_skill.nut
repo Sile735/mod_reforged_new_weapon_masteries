@@ -52,7 +52,7 @@ this.nwm_swift_stab_skill <- ::inherit("scripts/skills/skill", {
 		this.m.IsWeaponSkill = true;
 		this.m.InjuriesOnBody = ::Const.Injury.PiercingBody;	// piercing damage, like Stab
 		this.m.InjuriesOnHead = ::Const.Injury.PiercingHead;
-		this.m.DirectDamageMult = 0.2;		// overwritten with the weapon's value when granted
+		this.m.DirectDamageMult = 0.5;		// 50% of the damage ignores armor, for every Northern Dagger (Stab: 20%)
 		// Numbers live here rather than in ::NWM.Dagger: skill scripts can be instantiated (e.g. for tooltips)
 		// before the mod's helpers are loaded.
 		this.m.ActionPointCost = 4;		// Dagger Mastery does not lower it; Swift Stabs does (to 3)

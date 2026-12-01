@@ -124,7 +124,7 @@ stunned allies or allies holding a ranged weapon.
 |---|---|
 | **Cost** | 4 AP, 20 Fatigue. Dagger Mastery lowers the Fatigue (15) but not the AP; Swift Stabs' discount lowers the AP (3) |
 | **Target** | An enemy exactly 2 tiles away. Only usable while **no enemy is next to you**, and not while Rooted |
-| **Effect** | Dash next to the target, ignoring Zone of Control, and strike with Stab's damage |
+| **Effect** | Dash next to the target, ignoring Zone of Control, and strike with Stab's damage; **50% of it ignores armor** (Stab: 20%) |
 | **Hit** | Dash back to your starting tile, ignoring Zone of Control |
 | **Miss** | You stay next to the target |
 | **Counter** | Spearwall and similar effects can push you back before you strike, as with Lunge |
@@ -335,6 +335,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.8** – Swift Stab pierces armor
+- Swift Stab: 50% of its damage ignores armor (was the weapon's 20%, 25% on the Épée)
 
 **0.4.7** – Heavy Throw for all throwing weapons
 - Heavy Throw now works with every throwing weapon except slings: also bolas and throwing spears

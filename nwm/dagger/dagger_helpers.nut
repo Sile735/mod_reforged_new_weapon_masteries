@@ -61,9 +61,7 @@
 				return;
 		}
 
-		_item.addSkill(::Reforged.new("scripts/skills/actives/nwm_swift_stab_skill", function(o) {
-			o.m.DirectDamageMult = _item.m.DirectDamageMult;
-		}));
+		_item.addSkill(::new("scripts/skills/actives/nwm_swift_stab_skill"));
 	}
 
 	// A piercing melee attack made with a dagger (same rule as Reforged's dagger perks)
