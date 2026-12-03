@@ -37,7 +37,8 @@ local getDescriptions = function()
 					Description = [
 						"Skills build up " + ::MSU.Text.colorPositive("25%") + " less [Fatigue|Concept.Fatigue].",
 						"[$ $|Skill+stab], [$ $|Skill+puncture], [$ $|Skill+deathblow_skill], [$ $|Skill+perforate_skill] and [$ $|Skill+skewer_skill] cost " + num(1) + " less [Action Point|Concept.ActionPoints].",
-						"Ignore all [Reach Advantage|Concept.ReachAdvantage] when attacking."
+						"Ignore all [Reach Advantage|Concept.ReachAdvantage] when attacking.",
+						"[$ $|Skill+stab] and [$ $|Skill+nwm_swift_stab_skill] are more effective against armor the faster you are than your target: " + num("+1%") + " armor penetration and damage to armor for every " + num(D.MasteryInitiativePerPct) + " points of [Initiative|Concept.Initiative] you have over it."
 					]
 				}]
 			})

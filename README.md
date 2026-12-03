@@ -112,7 +112,7 @@ Ancient Sword) don't count. Hoverable in game.
 | Tier | Perk | Effect |
 |---|---|---|
 | 1 | **Between the Ribs** | Unchanged: **+10% damage** and **+10% armor penetration** per ally next to a surrounded target. **New:** **Puncture** costs **4 less Fatigue** per ally next to the target, never below **5**. |
-| 4 | **Dagger Mastery** | Unchanged: 25% less Fatigue; Stab, Puncture, Deathblow and the Estoc's Perforate and Skewer cost 1 AP less (now listed in the tooltip). **Changed:** dagger attacks **always ignore all Reach Advantage**, attacks of opportunity included (Reforged: only against targets acting after you this round). |
+| 4 | **Dagger Mastery** | Unchanged: 25% less Fatigue; Stab, Puncture, Deathblow and the Estoc's Perforate and Skewer cost 1 AP less (now listed in the tooltip). **Changed:** dagger attacks **always ignore all Reach Advantage**, attacks of opportunity included (Reforged: only against targets acting after you this round). **New:** **Stab** (Northern Daggers and the Estoc) and **Swift Stab** are more effective against armor the faster you are than your target: **+1% armor penetration and +1% damage to armor** for every **3 points of Initiative** you have over it (current Initiative on both sides; no cap, no penalty if you are slower). |
 | 7 | **Swift Stabs** | After you hit an enemy with **any weapon**, your dagger attacks against it cost **1 AP less** (min 2) for the rest of the turn. **A miss doesn't end it.** Swapping to a dagger after the hit keeps it. Lost when the target dies, when you attack another target, put away your dagger, use any other skill, wait or end your turn. **Northern Daggers gain Swift Stab.** |
 
 "Ally next to the target" counts like surrounding: allies standing next to the target other than you, not counting
@@ -335,6 +335,11 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.10** – Dagger Mastery: speed beats armor
+- Dagger Mastery: Stab (Northern Daggers and the Estoc) and Swift Stab get +1% armor penetration and +1% damage to
+  armor for every 3 points of Initiative you have over the target. No cap; nothing if the target is as fast or faster.
+  The bonus shows when hovering a target. Puncture and Skewer are unchanged
 
 **0.4.9** – Estoc and Swift Stabs
 - Swift Stabs' discount now also covers the Estoc's Stab, Perforate and Skewer (with Dagger Mastery: 3 / 4 / 4 AP

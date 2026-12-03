@@ -29,6 +29,14 @@
 	// Swift Stab skill: 4 AP / 20 Fatigue, set in scripts/skills/actives/nwm_swift_stab_skill.nut
 	DeathblowDamageMult = 1.33,			// Deathblow against Controlled targets (same as vanilla)
 	DeathblowDirectDamageAdd = 0.2,		// ...and this much more damage ignoring armor (same as vanilla)
+	// T4: Stab and Swift Stab (Northern Daggers) get +1% armor ignore and +1% damage to armor (percentage points,
+	// added to the weapon's own) per this many points of current Initiative over the target. No cap, no penalty.
+	MasteryInitiativePerPct = 3,
+	MasteryArmorSkillIDs = [
+		"actives.stab",				// Knife, Dagger, Rondel, Named and Obsidian Dagger
+		"actives.estoc_stab",		// the Estoc's Stab
+		"actives.nwm_swift_stab"
+	],
 
 	// Qatal Daggers are southern; every other pure dagger is a "Northern Dagger"
 	SouthernDaggerIDs = [
@@ -49,6 +57,22 @@
 	function isNorthernDagger( _item )
 	{
 		return this.isDagger(_item) && _item.isWeaponType(::Const.Items.WeaponType.Dagger, true, true) && this.SouthernDaggerIDs.find(_item.getID()) == null;
+	}
+
+	// T4 Dagger Mastery: a skill that gets the Initiative bonus against armor
+	function isMasteryArmorSkill( _skill )
+	{
+		return _skill != null && this.MasteryArmorSkillIDs.find(_skill.getID()) != null && this.isNorthernDagger(_skill.getItem());
+	}
+
+	// T4 Dagger Mastery: the bonus (0.01 = 1%) from _actor's Initiative over _target's. _initiativeAdd is added to the
+	// actor's Initiative (used to undo the attack's own Fatigue while it is being made, as vanilla Skewer does).
+	function getMasteryArmorBonus( _actor, _target, _initiativeAdd = 0 )
+	{
+		local gap = _actor.getInitiative() + _initiativeAdd - _target.getInitiative();
+		if (gap <= 0)
+			return 0.0;
+		return ::Math.floor(gap / this.MasteryInitiativePerPct.tofloat()) * 0.01;
 	}
 
 	// Gives _item the Swift Stab skill, with the weapon's own armor penetration. Does nothing if it already has it
