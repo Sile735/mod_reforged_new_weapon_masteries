@@ -134,6 +134,7 @@
 		::NWM.HooksMod.hook(_script, function(q) {
 			q.m.NWM_CostTarget <- null;		// entity the current cost is calculated for (see above)
 			q.m.NWM_PreviewKey <- -1;		// last cost pushed to the preview bar
+			q.m.NWM_IsFreeUse <- false;		// true while use() runs for free (attacks of opportunity, Rebuke, Follow Up...)
 
 			q.getActionPointCost = @(__original) { function getActionPointCost()
 			{
@@ -149,7 +150,9 @@
 			q.use = @(__original) { function use( _targetTile, _forFree = false )
 			{
 				this.m.NWM_CostTarget = ::NWM.CostTarget.getEntityOnTile(_targetTile);
+				this.m.NWM_IsFreeUse = _forFree;
 				local ret = __original(_targetTile, _forFree);
+				this.m.NWM_IsFreeUse = false;
 				this.m.NWM_CostTarget = null;
 				this.m.NWM_PreviewKey = -1;
 				return ret;
@@ -181,12 +184,14 @@
 				return ::NWM.CostTarget.hasAffordableTarget(this);
 			}}.isAffordable;
 
-			// When the normal cost is not affordable, only targets that make the skill affordable are valid
+			// When the normal cost is not affordable, only targets that make the skill affordable are valid.
+			// Free uses cost nothing, so they skip this: vanilla use() also runs onVerifyTarget for attacks of
+			// opportunity, which happen on the enemy's turn when the owner usually has few AP left.
 			q.onVerifyTarget = @(__original) { function onVerifyTarget( _originTile, _targetTile )
 			{
 				if (!__original(_originTile, _targetTile))
 					return false;
-				if (::NWM.CostTarget.canAffordAgainst(this, null))
+				if (this.m.NWM_IsFreeUse || ::NWM.CostTarget.canAffordAgainst(this, null))
 					return true;
 
 				local target = ::NWM.CostTarget.getEntityOnTile(_targetTile);

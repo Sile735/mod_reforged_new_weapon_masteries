@@ -336,6 +336,10 @@ Safe to add to or remove from an existing savegame.
 
 ## Changelog
 
+**0.4.11** – Attacks of opportunity fix
+- Fixed: daggers (Stab) and one-handed maces (Bash) often skipped their attacks of opportunity, and free attacks
+  from perks such as Rebuke and Follow Up, when the character had few Action Points or high Fatigue left. Bug since 0.3.0
+
 **0.4.10** – Dagger Mastery: speed beats armor
 - Dagger Mastery: Stab (Northern Daggers and the Estoc) and Swift Stab get +1% armor penetration and +1% damage to
   armor for every 3 points of Initiative you have over the target. No cap; nothing if the target is as fast or faster.
