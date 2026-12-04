@@ -336,6 +336,10 @@ Safe to add to or remove from an existing savegame.
 
 ## Changelog
 
+**0.4.12** – Heavy Throw accuracy fix
+- Fixed: Heavy Throw ignored its weapon's throw accuracy, both the bonus to hit and the penalty per tile of distance.
+  It was too inaccurate up close and far too accurate at long range. It now hits exactly as often as the normal throw
+
 **0.4.11** – Attacks of opportunity fix
 - Fixed: daggers (Stab) and one-handed maces (Bash) often skipped their attacks of opportunity, and free attacks
   from perks such as Rebuke and Follow Up, when the character had few Action Points or high Fatigue left. Bug since 0.3.0

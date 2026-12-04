@@ -59,7 +59,9 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 
 	function getBase()
 	{
-		return ::MSU.isNull(this.m.Base) ? null : this.m.Base;
+		// The real skill, not the weak reference: the throw's own onAnySkillUsed only applies its accuracy when
+		// `_skill == this`, which is false if it is handed the reference instead of itself
+		return ::MSU.isNull(this.m.Base) ? null : this.m.Base.get();
 	}
 
 	function isHidden()
