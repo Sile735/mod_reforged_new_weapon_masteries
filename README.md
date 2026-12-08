@@ -59,46 +59,39 @@ Both show a small icon above the character's HP bar, and the icon flashes each t
 
 ## Hammer
 
-Two-handed hammers were already the strongest hammers. The rework makes **one-handed hammers** and the **Polehammer**
-worth playing. Mostly without separate one-handed / two-handed riders: the rules themselves favor weapons that attack
-often and use Destroy Armor or Demolish Armor. Two-handed hammers get one rider, on Hammer Mastery: longer Stagger.
-
-A **Full Armor Break** = a hammer hit takes a head or body armor piece with at least **150 maximum durability** down to 0.
-That covers noble footmen and up, orc warriors, Fallen Knights and Heroes, the heavier Ancient Dead, brigand
-marauders and leaders - but not common brigands, goblins, militia or beasts (whose toughness is not an armor item).
-Lighter pieces, and pieces that were already at 0, don't count. It plays its own sound (an impact with a ringing bell).
-In game, "Full Armor Break" can be hovered in the Rattle and Ironbreaker tooltips.
+The hammer breaks heavy armor. Every hit plants your feet, the armor skills plant them twice as deep, and the armor
+you crush loads up **Full Force**, a finisher that grows with all the armor you have crushed this battle.
 
 | Tier | Perk | Effect |
 |---|---|---|
-| 3 | **Rattle** | Hammer hits apply **Rattled** (−3 Reach), **up to 2 stacks**, until the end of the target's next turn. Each hammer attack that hits, including attacks of opportunity and **Rebuke** counterattacks, grants **Steadfast** (−5% damage taken per stack, up to **4** stacks, until your next turn). A full armor break with **Destroy Armor** or **Demolish Armor** grants **2** stacks instead of 1. |
-| 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Demolish Armor costs 1 AP less**; no Polehammer adjacency penalty, and its 6 AP skills cost 5 ([Reach masteries](#reach-masteries)). **Two-handed:** Staggered inflicted by two-handed hammers lasts **1 extra turn** |
-| 6 | **Ironbreaker** (replaces Deep Impact) | After a full armor break, your next **Batter** (Polehammer's too), **Smite**, **Destroy Armor**, **Demolish Armor**, **Shatter**, **Pummel** or **Split Shield** costs **3 AP less**, deals **50%** damage and builds **50%** Fatigue. Once per turn. Also triggers on attacks of opportunity and **Rebuke** counterattacks; the discount then waits for your next turn. **Every full armor break drives the blow through:** the wearer takes **25%** of the armor damage dealt as extra damage, ignoring armor (×1.5 on a head break). **Additional Fur Padding** on body armor absorbs it. Two-handed hammers gain **Pummel**, and **Shatter** gets **+5%** chance to hit. |
+| 3 | **Rattle** | Hammer hits apply **Rattled** (−3 Reach), **up to 2 stacks**, until the end of the target's next turn. Each hammer attack that hits, including attacks of opportunity and **Rebuke** counterattacks, grants **Steadfast** (−5% damage taken per stack, up to **6** stacks, lasting **2 turns**, renewed whenever you gain stacks). **Destroy Armor** and **Demolish Armor** grant **2** stacks instead of 1. |
+| 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Demolish Armor costs 1 AP less**; **Shatter +5%** chance to hit; no Polehammer adjacency penalty, and its 6 AP skills cost 5 ([Reach masteries](#reach-masteries)). **Two-handed:** gain **Pummel**, and Staggered inflicted by two-handed hammers lasts **1 extra turn** |
+| 6 | **Ironbreaker** (replaces Deep Impact) | Counts the armor damage you deal with hammers during the battle, also with attacks of opportunity and **Rebuke** counterattacks. Every **120** of it grants a charge of **Full Force**; the rest carries over to the next hit, and one big hit can grant several. Each new charge rings out with a bell. Charges stack and last until the end of the battle. |
+
+### Full Force (new skill, Ironbreaker)
+
+| AP | Fatigue | Range | Effect |
+|---|---|---|---|
+| 3 | 25 | the hammer's (2 for the Polehammer) | Your weapon's damage **plus 25% of all the armor damage you have dealt with hammers this battle**. Needs and spends one charge. |
+
+The bonus is added to the damage roll, so it goes through the same multipliers as the weapon's damage (armor damage,
+head hits, ...). It lands with a heavy slam, a burst of dust and a camera quake that grow with the bonus.
+Full Force's own hits add to the armor damage and count towards the next charge. Its tooltip shows the charges and the
+progress to the next one. While you have charges, Ironbreaker shows in the effect row with the charges and the current bonus.
 
 ### What changed compared to Reforged
 
 | Perk | Reforged | This mod |
 |---|---|---|
 | **Rattle** | Hits apply Rattled (−3 Reach) until the end of the target's turn | Rattled stacks twice; new Steadfast self-buff |
-| **Hammer Mastery** | Also Shatter +5% and Pummel for two-handed hammers | Shatter +5% and Pummel moved to Ironbreaker; Demolish Armor −1 AP; Stagger from two-handed hammers lasts 1 extra turn |
-| **Deep Impact → Ironbreaker** | An extra Deep Impact attack that weakens the target | Armor breaks make the next hammer skill cheaper and drive extra damage through; Pummel and Shatter +5% for two-handed hammers |
+| **Hammer Mastery** | Shatter +5%, Pummel for two-handed hammers | Kept; Demolish Armor −1 AP; Stagger from two-handed hammers lasts 1 extra turn |
+| **Deep Impact → Ironbreaker** | An extra Deep Impact attack that weakens the target | Armor breaks charge Full Force, a strike that grows with the hammer armor damage dealt this battle |
 
 ### New status effect
 
 | Effect | Per stack | Duration | Notes |
 |---|---|---|---|
-| **Steadfast** | −5% damage taken | Until the character's next turn | Up to 4 stacks. Every hammer attack that hits counts, also attacks of opportunity and Rebuke counterattacks during the enemies' turns |
-
-### How each hammer plays (9 AP)
-
-| Weapon | Typical breaking turn | Steadfast |
-|---|---|---|
-| One-handed (Warhammer, Military Pick, Pickaxe) | Batter → Destroy Armor breaks → Batter for **1 AP** (half damage) = **3 hits** | 4 stacks (−20%) |
-| Polehammer | Demolish Armor (5 AP) breaks → Demolish Armor for **2 AP**, or Batter for **2 AP** (half damage) | 3 stacks |
-| Two-handed (Two-Handed Hammer, Mallet, Skull Hammer) | Smite breaks → Smite, Shatter or Pummel for **3 AP** (half damage, full knockback / stagger) | 1 stack |
-
----
-
+| **Steadfast** | −5% damage taken | 2 of the character's turns, renewed whenever stacks are gained | Up to 6 stacks (−30%). Every hammer attack that hits counts, also attacks of opportunity and Rebuke counterattacks during the enemies' turns |
 ## Dagger
 
 The only two-handed dagger is the Estoc, so instead of one-handed / two-handed riders the rework supports four playstyles:
@@ -307,14 +300,13 @@ Disarmed and Distracted targets now count as well.
   and above their head, with a tooltip line about the bonus. It flashes when the stun lands, and the combat log says so.
 - **AP preview:** hovering a Controlled enemy with Bash or Knock Out shows the discounted AP cost. With only enough AP
   for the discounted cost, you can still select the skill, and only Controlled enemies are valid targets.
-- **Ironbreaker:** while the discount is ready, the perk icon shows in the effect row and above the character's head,
-  with a tooltip line. It flashes when the armor breaks, and the combat log says so. The discounted AP cost shows on the
-  skill bar.
+- **Ironbreaker:** while you have Full Force charges, the perk icon shows in the effect row and above the character's
+  head, with the charges and the current bonus. It flashes when a charge is gained, and the combat log says so.
 - **Steadfast:** shown in the effect row and above the HP bar, flashes when a stack is added.
 - **Swift Stabs:** while the discount is on, the perk shows in the effect row, naming the enemy it applies to.
   Hovering that enemy with a dagger attack shows the discounted AP cost; the skill bar keeps the normal cost.
 - **Between the Ribs:** hovering a target with Puncture shows the reduced Fatigue cost.
-- **Armor break sound:** every full break of a 150+ armor piece by a character with Rattle or Ironbreaker.
+- **Full Force charge sound:** an impact with a ringing bell whenever Ironbreaker grants a charge.
 - **Tooltips:** all perk descriptions are rewritten; Controlled, Crushed, Winded, Steadfast and every listed effect can
   be hovered.
 
@@ -335,6 +327,15 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.13** – Hammer redo
+- Rattle: Destroy Armor and Demolish Armor grant 2 Steadfast stacks on every hit, no armor break needed
+- Steadfast: up to **6** stacks (was 4), lasts **2 turns** (was until your next turn), renewed whenever stacks are gained
+- Hammer Mastery: Pummel for two-handed hammers and Shatter +5% are back
+- Ironbreaker reworked: counts the armor damage dealt with hammers during the battle; every 120 of it grants a charge
+  of the new **Full Force** strike (3 AP, 25 Fatigue, weapon damage + 25% of that armor damage). Charges stack until
+  the end of the battle. Full Force lands with a heavy slam, dust and a camera quake. The AP discount, the break damage and Fur Padding's protection from it are gone
+- Full Armor Break is gone: no perk depends on breaking a whole armor piece any more
 
 **0.4.12** – Heavy Throw accuracy fix
 - Fixed: Heavy Throw ignored its weapon's throw accuracy, both the bonus to hit and the penalty per tile of distance.

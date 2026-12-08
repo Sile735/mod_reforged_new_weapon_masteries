@@ -1,18 +1,11 @@
-// T4 Hammer Mastery (vanilla + Reforged: 25% less Fatigue, +33% armor damage for Destroy / Demolish Armor,
-// Dented Armor on heavy armor, no Polehammer adjacency penalty - all kept)
+// T4 Hammer Mastery (vanilla + Reforged, all kept: 25% less Fatigue, +33% armor damage for Destroy / Demolish Armor,
+// Dented Armor on heavy armor, no Polehammer adjacency penalty, Pummel for two-handed hammers (Reforged's onEquip),
+// Shatter -5% instead of -10% chance to hit (vanilla's shatter_skill.getHitChanceModifier))
 //  Added:   Demolish Armor costs 1 AP less. Not on top of the reach mastery discount (nwm/reach_mastery.nut): on the
 //           Polehammer and Halberd that one already gives the -1, so Demolish Armor costs 5 there, not 4.
 //           Two-handed: Staggered inflicted by two-handed hammer attacks lasts 1 turn longer (2 -> 3). The window
 //           is opened here, the turns are added in hooks/skills/effects/staggered_effect.nut.
-//  Removed: Pummel for two-handed hammers and Shatter's +5% chance to hit. Both moved to Ironbreaker
-//           (perk_rf_deep_impact.nut, Shatter in hooks/skills/actives/hammer_skills.nut).
 ::NWM.HooksMod.hook("scripts/skills/perks/perk_mastery_hammer", function(q) {
-	// Reforged adds Pummel to two-handed hammers here; Ironbreaker does that now. Reforged's onAdded still calls
-	// onEquip for the current weapon, which is harmless with this empty version.
-	q.onEquip = @() { function onEquip( _item )
-	{
-	}}.onEquip;
-
 	// Same approach as Reforged's Polearm Mastery: lower the skill's AP after the skill container's update reset it.
 	// Skipped when the reach mastery discount already lowers Demolish Armor (no double dipping).
 	q.onAfterUpdate = @(__original) { function onAfterUpdate( _properties )

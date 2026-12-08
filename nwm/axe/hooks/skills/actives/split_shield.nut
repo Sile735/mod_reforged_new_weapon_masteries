@@ -2,10 +2,8 @@
 // 25% more Fatigue to the target.
 //
 // Both numbers come from the weapon's Shield Damage (Reforged: getShieldDamage() for the shield, RF_getFatigueDamage()
-// for the Fatigue), which ignores damage properties. So, like Ironbreaker's halving for hammers
-// (nwm/hammer/hooks/skills/actives/hammer_skills.nut), the weapon's ShieldDamage is raised for the duration of the use,
-// and also while the tooltip is built so it shows the boosted numbers. Rounded down.
-// When both apply (an Axehammer with Dismantle and a ready Ironbreaker discount), they multiply.
+// for the Fatigue), which ignores damage properties. So the weapon's ShieldDamage is raised for the duration of the
+// use, and also while the tooltip is built so it shows the boosted numbers. Rounded down.
 ::NWM.HooksMod.hook("scripts/skills/actives/split_shield", function(q) {
 	// Boosts the weapon's ShieldDamage if Dismantle applies. Returns what NWM_restoreDismantle needs, or null.
 	q.NWM_applyDismantle <- function()
