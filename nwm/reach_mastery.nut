@@ -32,7 +32,7 @@
 	}
 
 	// The weapon's skill qualifies (2 tiles, base cost of 6+) and the character has a mastery for the weapon's class.
-	// Used by Hammer Mastery so Demolish Armor does not get its own -1 AP on top (no double dipping).
+	// (Was used by Hammer Mastery's own Demolish Armor -1 AP, removed in 0.4.16; kept as a helper.)
 	function isDiscounted( _skill )
 	{
 		local container = _skill.getContainer();

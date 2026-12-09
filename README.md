@@ -65,7 +65,7 @@ you crush loads up **Full Force**, a finisher that takes everything you have lef
 | Tier | Perk | Effect |
 |---|---|---|
 | 3 | **Rattle** | Hammer hits apply **Rattled** (−3 Reach), **up to 2 stacks**, until the end of the target's next turn. Each hammer attack that hits, including attacks of opportunity and **Rebuke** counterattacks, grants **Steadfast** (−5% damage taken per stack, up to **6** stacks, lasting **2 turns**, renewed whenever you gain stacks). **Destroy Armor** and **Demolish Armor** grant **2** stacks instead of 1. |
-| 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Demolish Armor costs 1 AP less**; **Shatter +5%** chance to hit; no Polehammer adjacency penalty, and its 6 AP skills cost 5 ([Reach masteries](#reach-masteries)). **Two-handed:** gain **Pummel** |
+| 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Shatter +5%** chance to hit; no Polehammer adjacency penalty, and 2-tile hammer skills that cost 6 AP cost **5** ([Reach masteries](#reach-masteries)). **Two-handed:** gain **Pummel** |
 | 6 | **Ironbreaker** (replaces Deep Impact) | Counts the armor damage you deal with hammers during the battle, also with attacks of opportunity and **Rebuke** counterattacks. Every **120** of it grants a charge of **Full Force**; the rest carries over to the next hit, and one big hit can grant several. Each new charge rings out with a bell. Charges stack and last until the end of the battle. |
 
 ### Full Force (new skill, Ironbreaker)
@@ -88,7 +88,7 @@ effect row with the count.
 | Perk | Reforged | This mod |
 |---|---|---|
 | **Rattle** | Hits apply Rattled (−3 Reach) until the end of the target's turn | Rattled stacks twice; new Steadfast self-buff |
-| **Hammer Mastery** | Shatter +5%, Pummel for two-handed hammers | Kept; Demolish Armor −1 AP |
+| **Hammer Mastery** | Shatter +5%, Pummel for two-handed hammers | Kept; the 6 AP 2-tile hammer skills (Demolish Armor) cost 5 |
 | **Deep Impact → Ironbreaker** | An extra Deep Impact attack that weakens the target | Hammer armor damage charges Full Force, an all-AP strike that always Staggers and smashes through shields |
 
 ### New status effect
@@ -256,7 +256,7 @@ Now each mastery does this for its own reach weapons only, next to its "no adjac
 | **Polearm Mastery** | Polearms only (Pike, Billhook, Warscythe, Swordlance, Halberd ...) |
 | **Axe Mastery** | Longaxe, Poleaxe, Halberd |
 | **Cleaver Mastery** | Voulge |
-| **Hammer Mastery** | Polehammer, Halberd (Demolish Armor costs **5**: Hammer Mastery's own −1 does not stack with this one) |
+| **Hammer Mastery** | Polehammer, Halberd (Demolish Armor costs **5**) |
 | **Mace Mastery** | Polemace |
 | **Spear Mastery** | Spetum, Warfork, Swordstaff |
 
@@ -331,6 +331,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.16** – Hammer Mastery cleanup
+- Hammer Mastery: the separate Demolish Armor −1 AP is folded into the 2-tile discount (it never stacked with it). Demolish Armor still costs 5
 
 **0.4.15** – Full Force costs 4 AP
 - Full Force costs **4 AP** (was 1) + all remaining AP; the +8% per AP counts from the AP left after the 4 (9 AP: ×1.40)

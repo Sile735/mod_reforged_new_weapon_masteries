@@ -9,7 +9,8 @@
 //                     lasting 2 turns, renewed on every gain). Destroy Armor and Demolish Armor grant 2 stacks.
 //  T4 Hammer Mastery - Reforged's mastery as it is (25% less Fatigue, +33% armor damage and Dented Armor for
 //                     Destroy / Demolish Armor, no Polehammer adjacency penalty, Pummel for two-handed hammers,
-//                     Shatter -5% instead of -10% chance to hit) plus Demolish Armor -1 AP.
+//                     Shatter -5% instead of -10% chance to hit). Its 2-tile discount (nwm/reach_mastery.nut) puts
+//                     Demolish Armor at 5 AP on the Polehammer and Halberd.
 //  T6 Ironbreaker   - replaces Deep Impact. Counts the armor damage the character deals with hammers during the battle.
 //                     Every 120 of it grants a charge of Full Force (scripts/skills/actives/nwm_full_force_skill):
 //                     a 4 AP / 25 Fatigue hammer strike that spends all remaining AP, dealing
@@ -24,7 +25,6 @@
 	SteadfastMaxStacks = 6,
 	SteadfastDurationTurns = 2,			// turns of the character; renewed whenever stacks are gained
 	SteadfastStacksArmorSkills = 2,		// Destroy / Demolish Armor hitting: stacks instead of 1
-	MasteryDemolishAPDiscount = 1,		// Hammer Mastery: Demolish Armor 6 -> 5 AP (stacks with Polearm Mastery)
 	FullForceArmorDamagePerCharge = 120,	// Ironbreaker: a Full Force charge for every this much hammer armor damage
 	FullForceFlatDamage = 25,			// Full Force: added to the damage roll
 	FullForceAPCost = 4,				// Full Force: AP cost; every AP left after paying it goes into the blow
