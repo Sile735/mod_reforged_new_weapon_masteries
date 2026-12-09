@@ -2,7 +2,7 @@
 // Hammer rework - shared rules and numbers
 // =====================================================================================================
 // Design: the hammer is the weapon that breaks heavy armor. Every hit plants your feet (Steadfast), the armor
-// skills plant them twice as deep, and the armor you crush loads up a finisher that grows with all of it.
+// skills plant them twice as deep, and the armor you crush loads up a finisher that takes everything you have left.
 //
 //  T3 Rattle        - hammer hits apply Rattled (-3 Reach, up to 2 stacks, until the end of the target's next turn).
 //                     Each hammer attack that hits grants Steadfast (-5% damage taken per stack, up to 6 stacks,
@@ -14,8 +14,9 @@
 //                     Pummel: 2 -> 3 turns).
 //  T6 Ironbreaker   - replaces Deep Impact. Counts the armor damage the character deals with hammers during the battle.
 //                     Every 120 of it grants a charge of Full Force (scripts/skills/actives/nwm_full_force_skill):
-//                     a 3 AP / 25 Fatigue hammer strike dealing its regular damage plus 25% of that armor damage.
-//                     Charges stack and last until the end of the battle.
+//                     a 1 AP / 25 Fatigue hammer strike that spends all remaining AP, dealing
+//                     (weapon roll + 25) x (1 + 8% per AP spent above the first). Always Staggers on a hit; a miss
+//                     blocked by the target's shield Staggers and knocks back. Charges stack until the end of the battle.
 // =====================================================================================================
 
 ::NWM.Hammer <- {
@@ -28,16 +29,17 @@
 	MasteryDemolishAPDiscount = 1,		// Hammer Mastery: Demolish Armor 6 -> 5 AP (stacks with Polearm Mastery)
 	MasteryStaggerExtraTurns = 1,		// Hammer Mastery, two-handed: Staggered lasts 2 -> 3 turns
 	FullForceArmorDamagePerCharge = 120,	// Ironbreaker: a Full Force charge for every this much hammer armor damage
-	FullForceArmorDamagePct = 0.25,		// Full Force: extra damage = this share of the armor damage dealt this battle
+	FullForceFlatDamage = 25,			// Full Force: added to the damage roll
+	FullForceDamagePerExtraAP = 0.08,	// Full Force: more damage per AP spent above the first (DamageTotalMult)
 
 	// Sound of a new Full Force charge (playChargeSound)
 	ChargeSound = "sounds/nwm_armor_break.wav",	// sounds/ (impact + temple bell + dock bell, ~2.5s, soft-limited)
 	ChargeSoundVolume = 1.6,			// x Const.Sound.Volume.Skill (vanilla goes up to x2.25 for big impacts)
 	ChargeSoundDelay = 250,				// ms after the hit, so it rings out after the regular hit sound instead of over it
 
-	// Full Force impact (playFullForceImpact). Everything scales with the bonus damage: 0 at no bonus, full at
-	// FullForceImpactFullBonus or more.
-	FullForceImpactFullBonus = 40,
+	// Full Force impact (playFullForceImpact). Everything scales with the AP spent above the first: minimum at 0,
+	// full at FullForceImpactFullAP or more.
+	FullForceImpactFullAP = 8,
 	FullForceQuakeMin = 4.0,			// camera quake intensity, like Hardened's Full Force (fire mortar uses 6)
 	FullForceQuakeMax = 8.0,
 	FullForceDustMin = 4,				// multiplier on the dust burst's particle counts
@@ -107,15 +109,15 @@
 	}
 
 	// Full Force landing: an extra heavy impact sound, a burst of dust from the target's tile and a camera quake,
-	// all growing with the bonus damage. Idea from Hardened's Full Force (dust burst + quake scaled by the AP spent);
-	// the particle definition below is our own, built from the game's ash brushes.
+	// all growing with the AP spent above the first. Idea from Hardened's Full Force (dust burst + quake scaled by the
+	// AP spent); the particle definition below is our own, built from the game's ash brushes.
 	// Only shown when the player can see the tile. _tile is taken before the attack: the target may be dead now.
-	function playFullForceImpact( _tile, _bonus )
+	function playFullForceImpact( _tile, _extraAP )
 	{
 		if (_tile == null || !_tile.IsVisibleForPlayer)
 			return;
 
-		local t = ::Math.minf(1.0, ::Math.maxf(0.0, _bonus.tofloat() / this.FullForceImpactFullBonus));
+		local t = ::Math.minf(1.0, ::Math.maxf(0.0, _extraAP.tofloat() / this.FullForceImpactFullAP));
 
 		::Sound.play(::MSU.Array.rand(this.FullForceImpactSounds), ::Const.Sound.Volume.Skill * this.FullForceImpactVolume, _tile.Pos);
 

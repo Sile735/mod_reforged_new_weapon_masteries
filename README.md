@@ -60,7 +60,7 @@ Both show a small icon above the character's HP bar, and the icon flashes each t
 ## Hammer
 
 The hammer breaks heavy armor. Every hit plants your feet, the armor skills plant them twice as deep, and the armor
-you crush loads up **Full Force**, a finisher that grows with all the armor you have crushed this battle.
+you crush loads up **Full Force**, a finisher that takes everything you have left.
 
 | Tier | Perk | Effect |
 |---|---|---|
@@ -72,12 +72,16 @@ you crush loads up **Full Force**, a finisher that grows with all the armor you 
 
 | AP | Fatigue | Range | Effect |
 |---|---|---|---|
-| 3 | 25 | the hammer's (2 for the Polehammer) | Your weapon's damage **plus 25% of all the armor damage you have dealt with hammers this battle**. Needs and spends one charge. |
+| 1 + **all remaining** | 25 | the hammer's (2 for the Polehammer) | **(weapon damage + 25) × (1 + 8% per extra AP spent)**. Always **Staggers** on a hit. If the target's **shield** stops it, it still Staggers and **knocks them back** one tile. Needs and spends one charge. |
 
-The bonus is added to the damage roll, so it goes through the same multipliers as the weapon's damage (armor damage,
-head hits, ...). It lands with a heavy slam, a burst of dust and a camera quake that grow with the bonus.
-Full Force's own hits add to the armor damage and count towards the next charge. Its tooltip shows the charges and the
-progress to the next one. While you have charges, Ironbreaker shows in the effect row with the charges and the current bonus.
+Full Force costs 1 AP and then spends all AP you have left on your turn; each one above the first adds 8% damage
+(e.g. 9 AP: 1 + 8 extra, ×1.64). The +25 is added to the damage roll, so it goes through the same multipliers as the
+weapon's damage (armor damage, head hits, ...). "Stopped by the shield" is the same miss that plays the game's
+shield-block animation. With Hammer Mastery and a two-handed hammer its Stagger lasts 1 extra turn.
+It lands with a heavy slam, a burst of dust and a camera quake that grow with the AP spent.
+Full Force's own hits count towards the next charge. Its tooltip shows the damage for your current AP, the charges and
+the progress to the next one; hovering a target previews all AP spent. While you have charges, Ironbreaker shows in the
+effect row with the count.
 
 ### What changed compared to Reforged
 
@@ -85,7 +89,7 @@ progress to the next one. While you have charges, Ironbreaker shows in the effec
 |---|---|---|
 | **Rattle** | Hits apply Rattled (−3 Reach) until the end of the target's turn | Rattled stacks twice; new Steadfast self-buff |
 | **Hammer Mastery** | Shatter +5%, Pummel for two-handed hammers | Kept; Demolish Armor −1 AP; Stagger from two-handed hammers lasts 1 extra turn |
-| **Deep Impact → Ironbreaker** | An extra Deep Impact attack that weakens the target | Armor breaks charge Full Force, a strike that grows with the hammer armor damage dealt this battle |
+| **Deep Impact → Ironbreaker** | An extra Deep Impact attack that weakens the target | Hammer armor damage charges Full Force, an all-AP strike that always Staggers and smashes through shields |
 
 ### New status effect
 
@@ -301,7 +305,7 @@ Disarmed and Distracted targets now count as well.
 - **AP preview:** hovering a Controlled enemy with Bash or Knock Out shows the discounted AP cost. With only enough AP
   for the discounted cost, you can still select the skill, and only Controlled enemies are valid targets.
 - **Ironbreaker:** while you have Full Force charges, the perk icon shows in the effect row and above the character's
-  head, with the charges and the current bonus. It flashes when a charge is gained, and the combat log says so.
+  head, with the number of charges. It flashes when a charge is gained, and the combat log says so.
 - **Steadfast:** shown in the effect row and above the HP bar, flashes when a stack is added.
 - **Swift Stabs:** while the discount is on, the perk shows in the effect row, naming the enemy it applies to.
   Hovering that enemy with a dagger attack shows the discounted AP cost; the skill bar keeps the normal cost.
@@ -327,6 +331,13 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.14** – Full Force redesign
+- Full Force no longer grows with the armor damage dealt. It now costs **1 AP + all remaining AP** (25 Fatigue) and deals
+  **(weapon damage + 25) × (1 + 8% per extra AP)**
+- Always Staggers on a hit; a miss stopped by the target's shield Staggers and knocks them back
+- Hovering a target with Full Force previews all AP spent; the tooltip shows the damage for your current AP
+- Charges unchanged: one per 120 hammer armor damage
 
 **0.4.13** – Hammer redo
 - Rattle: Destroy Armor and Demolish Armor grant 2 Steadfast stacks on every hit, no armor break needed

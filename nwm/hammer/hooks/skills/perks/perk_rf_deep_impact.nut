@@ -3,16 +3,16 @@
 //
 // Counts the armor damage the character deals with hammer attacks during the battle. Every 120 of it
 // (::NWM.Hammer.FullForceArmorDamagePerCharge) grants a charge of Full Force
-// (scripts/skills/actives/nwm_full_force_skill.nut), the hammer strike this perk adds to every hammer. Its damage
-// gets a bonus of 25% of the counted armor damage. Charges stack and last until the end of the battle; using
-// Full Force spends one. All hammer hits count, also attacks of opportunity and Rebuke counterattacks.
+// (scripts/skills/actives/nwm_full_force_skill.nut), the hammer strike this perk adds to every hammer.
+// Charges stack and last until the end of the battle; using Full Force spends one. All hammer hits count, also
+// attacks of opportunity and Rebuke counterattacks.
 // The leftover below 120 carries over to the next hit (NWM_ChargeProgress), so a single big hit can grant
 // several charges at once.
 //
 // While the character has charges, the perk shows up in the status effect row (icon + mini icon above the
-// character) with the number of charges and the current bonus.
+// character) with the number of charges.
 ::NWM.HooksMod.hook("scripts/skills/perks/perk_rf_deep_impact", function(q) {
-	q.m.NWM_ArmorDamageDealt <- 0;	// armor damage dealt this battle
+	q.m.NWM_ArmorDamageDealt <- 0;	// armor damage dealt this battle (kept for reference; not used by any number now)
 	q.m.NWM_Charges <- 0;			// Full Force charges
 	q.m.NWM_ChargeProgress <- 0;	// armor damage counted towards the next charge (0 to FullForceArmorDamagePerCharge - 1)
 	q.m.NWM_IsRefreshNeeded <- false;	// a charge was gained during the attack in progress (see onAnySkillExecuted)
@@ -45,8 +45,8 @@
 			ret.push({
 				id = 20,
 				type = "text",
-				icon = "ui/icons/regular_damage.png",
-				text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive(this.m.NWM_Charges) + " [$ $|Skill+nwm_full_force_skill] " + (this.m.NWM_Charges == 1 ? "charge" : "charges") + ", dealing " + ::MSU.Text.colorPositive("+" + this.NWM_getFullForceBonus()) + " damage")
+				icon = "ui/icons/special.png",
+				text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive(this.m.NWM_Charges) + " [$ $|Skill+nwm_full_force_skill] " + (this.m.NWM_Charges == 1 ? "charge" : "charges"))
 			});
 		}
 		return ret;
@@ -134,11 +134,6 @@
 	}}.onAnySkillExecuted;
 
 	// ---- Used by Full Force
-
-	q.NWM_getFullForceBonus <- function()
-	{
-		return ::Math.floor(this.m.NWM_ArmorDamageDealt * ::NWM.Hammer.FullForceArmorDamagePct);
-	}
 
 	q.NWM_spendCharge <- function()
 	{
