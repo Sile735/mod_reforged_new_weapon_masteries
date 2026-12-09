@@ -45,8 +45,7 @@ local getDescriptions = function()
 							"[$ $|Skill+crush_armor] and [$ $|Skill+demolish_armor_skill] inflict " + ::MSU.Text.colorPositive("33%") + " more damage against armor and apply the [$ $|Skill+rf_dented_armor_effect] effect.",
 							"[$ $|Skill+demolish_armor_skill] costs " + ::MSU.Text.colorPositive(H.MasteryDemolishAPDiscount) + " [Action Point|Concept.ActionPoints] less. Does not stack with the Polehammer's discount.",
 							"The [$ $|Item+polehammer] no longer has a penalty for attacking targets directly adjacent" + ::NWM.ReachMastery.getTooltipTail("its"),
-							"[$ $|Skill+shatter_skill] has " + ::MSU.Text.colorPositive("+5%") + " chance to hit.",
-							"Two-handed: [$ $|Skill+staggered_effect] lasts " + ::MSU.Text.colorPositive(H.MasteryStaggerExtraTurns) + " extra [turn|Concept.Turn]."
+							"[$ $|Skill+shatter_skill] has " + ::MSU.Text.colorPositive("+5%") + " chance to hit."
 						]
 					},
 					{

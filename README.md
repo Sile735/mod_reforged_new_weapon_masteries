@@ -65,7 +65,7 @@ you crush loads up **Full Force**, a finisher that takes everything you have lef
 | Tier | Perk | Effect |
 |---|---|---|
 | 3 | **Rattle** | Hammer hits apply **Rattled** (−3 Reach), **up to 2 stacks**, until the end of the target's next turn. Each hammer attack that hits, including attacks of opportunity and **Rebuke** counterattacks, grants **Steadfast** (−5% damage taken per stack, up to **6** stacks, lasting **2 turns**, renewed whenever you gain stacks). **Destroy Armor** and **Demolish Armor** grant **2** stacks instead of 1. |
-| 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Demolish Armor costs 1 AP less**; **Shatter +5%** chance to hit; no Polehammer adjacency penalty, and its 6 AP skills cost 5 ([Reach masteries](#reach-masteries)). **Two-handed:** gain **Pummel**, and Staggered inflicted by two-handed hammers lasts **1 extra turn** |
+| 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Demolish Armor costs 1 AP less**; **Shatter +5%** chance to hit; no Polehammer adjacency penalty, and its 6 AP skills cost 5 ([Reach masteries](#reach-masteries)). **Two-handed:** gain **Pummel** |
 | 6 | **Ironbreaker** (replaces Deep Impact) | Counts the armor damage you deal with hammers during the battle, also with attacks of opportunity and **Rebuke** counterattacks. Every **120** of it grants a charge of **Full Force**; the rest carries over to the next hit, and one big hit can grant several. Each new charge rings out with a bell. Charges stack and last until the end of the battle. |
 
 ### Full Force (new skill, Ironbreaker)
@@ -77,7 +77,7 @@ you crush loads up **Full Force**, a finisher that takes everything you have lef
 Full Force costs 1 AP and then spends all AP you have left on your turn; each one above the first adds 8% damage
 (e.g. 9 AP: 1 + 8 extra, ×1.64). The +25 is added to the damage roll, so it goes through the same multipliers as the
 weapon's damage (armor damage, head hits, ...). "Stopped by the shield" is the same miss that plays the game's
-shield-block animation. With Hammer Mastery and a two-handed hammer its Stagger lasts 1 extra turn.
+shield-block animation.
 It lands with a heavy slam, a burst of dust and a camera quake that grow with the AP spent.
 Full Force's own hits count towards the next charge. Its tooltip shows the damage for your current AP, the charges and
 the progress to the next one; hovering a target previews all AP spent. While you have charges, Ironbreaker shows in the
@@ -88,7 +88,7 @@ effect row with the count.
 | Perk | Reforged | This mod |
 |---|---|---|
 | **Rattle** | Hits apply Rattled (−3 Reach) until the end of the target's turn | Rattled stacks twice; new Steadfast self-buff |
-| **Hammer Mastery** | Shatter +5%, Pummel for two-handed hammers | Kept; Demolish Armor −1 AP; Stagger from two-handed hammers lasts 1 extra turn |
+| **Hammer Mastery** | Shatter +5%, Pummel for two-handed hammers | Kept; Demolish Armor −1 AP |
 | **Deep Impact → Ironbreaker** | An extra Deep Impact attack that weakens the target | Hammer armor damage charges Full Force, an all-AP strike that always Staggers and smashes through shields |
 
 ### New status effect
@@ -338,6 +338,7 @@ Safe to add to or remove from an existing savegame.
 - Always Staggers on a hit; a miss stopped by the target's shield Staggers and knocks them back
 - Hovering a target with Full Force previews all AP spent; the tooltip shows the damage for your current AP
 - Charges unchanged: one per 120 hammer armor damage
+- Hammer Mastery: Staggered from two-handed hammers no longer lasts 1 extra turn
 
 **0.4.13** – Hammer redo
 - Rattle: Destroy Armor and Demolish Armor grant 2 Steadfast stacks on every hit, no armor break needed

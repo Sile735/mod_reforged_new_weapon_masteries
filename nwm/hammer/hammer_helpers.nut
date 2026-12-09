@@ -10,8 +10,6 @@
 //  T4 Hammer Mastery - Reforged's mastery as it is (25% less Fatigue, +33% armor damage and Dented Armor for
 //                     Destroy / Demolish Armor, no Polehammer adjacency penalty, Pummel for two-handed hammers,
 //                     Shatter -5% instead of -10% chance to hit) plus Demolish Armor -1 AP.
-//                     Two-handed rider: Staggered inflicted by two-handed hammers lasts 1 extra turn (Smite, Shatter,
-//                     Pummel: 2 -> 3 turns).
 //  T6 Ironbreaker   - replaces Deep Impact. Counts the armor damage the character deals with hammers during the battle.
 //                     Every 120 of it grants a charge of Full Force (scripts/skills/actives/nwm_full_force_skill):
 //                     a 1 AP / 25 Fatigue hammer strike that spends all remaining AP, dealing
@@ -27,7 +25,6 @@
 	SteadfastDurationTurns = 2,			// turns of the character; renewed whenever stacks are gained
 	SteadfastStacksArmorSkills = 2,		// Destroy / Demolish Armor hitting: stacks instead of 1
 	MasteryDemolishAPDiscount = 1,		// Hammer Mastery: Demolish Armor 6 -> 5 AP (stacks with Polearm Mastery)
-	MasteryStaggerExtraTurns = 1,		// Hammer Mastery, two-handed: Staggered lasts 2 -> 3 turns
 	FullForceArmorDamagePerCharge = 120,	// Ironbreaker: a Full Force charge for every this much hammer armor damage
 	FullForceFlatDamage = 25,			// Full Force: added to the damage roll
 	FullForceDamagePerExtraAP = 0.08,	// Full Force: more damage per AP spent above the first (DamageTotalMult)
@@ -51,8 +48,6 @@
 	],
 	FullForceImpactVolume = 2.0,		// x Const.Sound.Volume.Skill
 
-	// ---- State
-	StaggerWindowUserID = null,			// ID of the character using a two-handed hammer attack with Hammer Mastery right now
 
 	// Skills that grant 2 Steadfast stacks on a hit (Rattle)
 	ArmorSkills = [
@@ -71,15 +66,6 @@
 		return this.isHammer(_skill.getItem());
 	}
 
-	// Any attack made with a two-handed hammer (Two-Handed Hammer, Mallet, Skull Hammer, Polehammer)
-	function isTwoHandedHammerAttack( _skill )
-	{
-		if (_skill == null || !_skill.isAttack())
-			return false;
-
-		local item = _skill.getItem();
-		return this.isHammer(item) && item.isItemType(::Const.Items.ItemType.TwoHanded);
-	}
 
 	function isHammer( _item )
 	{
