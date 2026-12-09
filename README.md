@@ -72,10 +72,10 @@ you crush loads up **Full Force**, a finisher that takes everything you have lef
 
 | AP | Fatigue | Range | Effect |
 |---|---|---|---|
-| 1 + **all remaining** | 25 | the hammer's (2 for the Polehammer) | **(weapon damage + 25) × (1 + 8% per extra AP spent)**. Always **Staggers** on a hit. If the target's **shield** stops it, it still Staggers and **knocks them back** one tile. Needs and spends one charge. |
+| 4 + **all remaining** | 25 | the hammer's (2 for the Polehammer) | **(weapon damage + 25) × (1 + 8% per extra AP spent)**. Always **Staggers** on a hit. If the target's **shield** stops it, it still Staggers and **knocks them back** one tile. Needs and spends one charge. |
 
-Full Force costs 1 AP and then spends all AP you have left on your turn; each one above the first adds 8% damage
-(e.g. 9 AP: 1 + 8 extra, ×1.64). The +25 is added to the damage roll, so it goes through the same multipliers as the
+Full Force costs 4 AP and then spends all AP you have left on your turn; each one above the 4 adds 8% damage
+(e.g. 9 AP: 4 + 5 extra, ×1.40). The +25 is added to the damage roll, so it goes through the same multipliers as the
 weapon's damage (armor damage, head hits, ...). "Stopped by the shield" is the same miss that plays the game's
 shield-block animation.
 It lands with a heavy slam, a burst of dust and a camera quake that grow with the AP spent.
@@ -331,6 +331,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.15** – Full Force costs 4 AP
+- Full Force costs **4 AP** (was 1) + all remaining AP; the +8% per AP counts from the AP left after the 4 (9 AP: ×1.40)
 
 **0.4.14** – Full Force redesign
 - Full Force no longer grows with the armor damage dealt. It now costs **1 AP + all remaining AP** (25 Fatigue) and deals

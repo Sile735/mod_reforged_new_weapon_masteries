@@ -12,8 +12,8 @@
 //                     Shatter -5% instead of -10% chance to hit) plus Demolish Armor -1 AP.
 //  T6 Ironbreaker   - replaces Deep Impact. Counts the armor damage the character deals with hammers during the battle.
 //                     Every 120 of it grants a charge of Full Force (scripts/skills/actives/nwm_full_force_skill):
-//                     a 1 AP / 25 Fatigue hammer strike that spends all remaining AP, dealing
-//                     (weapon roll + 25) x (1 + 8% per AP spent above the first). Always Staggers on a hit; a miss
+//                     a 4 AP / 25 Fatigue hammer strike that spends all remaining AP, dealing
+//                     (weapon roll + 25) x (1 + 8% per AP spent above the 4). Always Staggers on a hit; a miss
 //                     blocked by the target's shield Staggers and knocks back. Charges stack until the end of the battle.
 // =====================================================================================================
 
@@ -27,16 +27,17 @@
 	MasteryDemolishAPDiscount = 1,		// Hammer Mastery: Demolish Armor 6 -> 5 AP (stacks with Polearm Mastery)
 	FullForceArmorDamagePerCharge = 120,	// Ironbreaker: a Full Force charge for every this much hammer armor damage
 	FullForceFlatDamage = 25,			// Full Force: added to the damage roll
-	FullForceDamagePerExtraAP = 0.08,	// Full Force: more damage per AP spent above the first (DamageTotalMult)
+	FullForceAPCost = 4,				// Full Force: AP cost; every AP left after paying it goes into the blow
+	FullForceDamagePerExtraAP = 0.08,	// Full Force: more damage per AP spent above the cost (DamageTotalMult)
 
 	// Sound of a new Full Force charge (playChargeSound)
 	ChargeSound = "sounds/nwm_armor_break.wav",	// sounds/ (impact + temple bell + dock bell, ~2.5s, soft-limited)
 	ChargeSoundVolume = 1.6,			// x Const.Sound.Volume.Skill (vanilla goes up to x2.25 for big impacts)
 	ChargeSoundDelay = 250,				// ms after the hit, so it rings out after the regular hit sound instead of over it
 
-	// Full Force impact (playFullForceImpact). Everything scales with the AP spent above the first: minimum at 0,
+	// Full Force impact (playFullForceImpact). Everything scales with the AP spent above the cost: minimum at 0,
 	// full at FullForceImpactFullAP or more.
-	FullForceImpactFullAP = 8,
+	FullForceImpactFullAP = 5,			// 9 AP - 4 AP cost
 	FullForceQuakeMin = 4.0,			// camera quake intensity, like Hardened's Full Force (fire mortar uses 6)
 	FullForceQuakeMax = 8.0,
 	FullForceDustMin = 4,				// multiplier on the dust burst's particle counts
@@ -95,7 +96,7 @@
 	}
 
 	// Full Force landing: an extra heavy impact sound, a burst of dust from the target's tile and a camera quake,
-	// all growing with the AP spent above the first. Idea from Hardened's Full Force (dust burst + quake scaled by the
+	// all growing with the AP spent above the cost. Idea from Hardened's Full Force (dust burst + quake scaled by the
 	// AP spent); the particle definition below is our own, built from the game's ash brushes.
 	// Only shown when the player can see the tile. _tile is taken before the attack: the target may be dead now.
 	function playFullForceImpact( _tile, _extraAP )

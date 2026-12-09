@@ -3,9 +3,9 @@
 // Added to every hammer while its wielder has Ironbreaker. Usable only with a charge: Ironbreaker grants one for
 // every 120 armor damage dealt with hammers, they stack and last until the end of the battle. Each use spends one.
 //
-// Cost: 1 AP and 25 Fatigue, then it spends all the AP left (on the character's own turn, idea from Hardened's
+// Cost: 4 AP (FullForceAPCost) and 25 Fatigue, then it spends all the AP left (on the character's own turn, idea from Hardened's
 // Full Force). Damage: (weapon roll + FullForceFlatDamage) x (1 + FullForceDamagePerExtraAP per AP spent above the
-// first). The flat part is added to the damage roll like the weapon's own damage; the multiplier is a
+// cost). The flat part is added to the damage roll like the weapon's own damage; the multiplier is a
 // DamageTotalMult, so both also count against armor.
 //
 // On a hit: always Staggers. On a miss that the target's shield blocked: Staggers and knocks the target back one
@@ -18,7 +18,7 @@
 // Uses Reforged's Deep Impact icons (that skill is no longer handed out: Ironbreaker replaced Deep Impact).
 this.nwm_full_force_skill <- ::inherit("scripts/skills/skill", {
 	m = {
-		ExtraAP = null		// AP spent above the first during the use in progress (null = not in use, see getExtraAP)
+		ExtraAP = null		// AP spent above the cost during the use in progress (null = not in use, see getExtraAP)
 	},
 
 	function create()
@@ -51,7 +51,7 @@ this.nwm_full_force_skill <- ::inherit("scripts/skills/skill", {
 		this.m.InjuriesOnBody = ::Const.Injury.BluntBody;	// also makes it a Blunt attack (MSU damage type)
 		this.m.InjuriesOnHead = ::Const.Injury.BluntHead;
 		this.m.DirectDamageMult = 0.5;		// replaced by the hammer's own value when Ironbreaker adds the skill
-		this.m.ActionPointCost = 1;
+		this.m.ActionPointCost = ::NWM.Hammer.FullForceAPCost;
 		this.m.FatigueCost = 25;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;				// the hammer's reach, see onItemSet
@@ -74,7 +74,7 @@ this.nwm_full_force_skill <- ::inherit("scripts/skills/skill", {
 		return perk == null ? 0 : perk.m.NWM_Charges;
 	}
 
-	// AP spent above the first: the real number during a use, otherwise a preview of using it now (only on the
+	// AP spent above the cost: the real number during a use, otherwise a preview of using it now (only on the
 	// character's own turn, with the AP left after paying the cost). Shown in the tooltip and the damage preview.
 	function getExtraAP()
 	{
@@ -189,7 +189,7 @@ this.nwm_full_force_skill <- ::inherit("scripts/skills/skill", {
 		if (perk != null)
 			perk.NWM_spendCharge();
 
-		// The 1 AP cost is already paid (skill.use). On the user's own turn everything left goes into the blow.
+		// The AP cost is already paid (skill.use). On the user's own turn everything left goes into the blow.
 		local extra = 0;
 		if (::Tactical.TurnSequenceBar.isActiveEntity(_user))
 		{

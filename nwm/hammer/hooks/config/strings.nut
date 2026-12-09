@@ -73,7 +73,7 @@ local getDescriptions = function()
 					{
 						Type = ::UPD.EffectType.Active,
 						Description = [
-							"Unlock [$ $|Skill+nwm_full_force_skill]: a strike for " + ::MSU.Text.colorNegative(1) + " [Action Point|Concept.ActionPoints] and " + ::MSU.Text.colorNegative(25) + " [Fatigue|Concept.Fatigue] that spends all your remaining [Action Points|Concept.ActionPoints]. Deals " + ::MSU.Text.colorPositive("+" + H.FullForceFlatDamage) + " damage, and " + pct(H.FullForceDamagePerExtraAP) + " more for each extra [Action Point|Concept.ActionPoints] spent. Always [staggers|Skill+staggered_effect] on a hit; if the target\'s shield stops it, it still staggers and knocks them back. Uses one charge."
+							"Unlock [$ $|Skill+nwm_full_force_skill]: a strike for " + ::MSU.Text.colorNegative(H.FullForceAPCost) + " [Action Points|Concept.ActionPoints] and " + ::MSU.Text.colorNegative(25) + " [Fatigue|Concept.Fatigue] that spends all your remaining [Action Points|Concept.ActionPoints]. Deals " + ::MSU.Text.colorPositive("+" + H.FullForceFlatDamage) + " damage, and " + pct(H.FullForceDamagePerExtraAP) + " more for each extra [Action Point|Concept.ActionPoints] spent. Always [staggers|Skill+staggered_effect] on a hit; if the target\'s shield stops it, it still staggers and knocks them back. Uses one charge."
 						]
 					}
 				]
