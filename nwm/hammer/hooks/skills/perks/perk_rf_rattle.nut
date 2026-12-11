@@ -1,12 +1,12 @@
 // T3 Rattle (Reforged: hammer hits apply Rattled - kept, Rattled now stacks, see effects/rf_rattled_effect.nut)
 // Added: each hammer attack that hits grants a stack of Steadfast (-5% damage taken, up to 6 stacks, lasting 2 of your
-// turns, renewed on every gain, see scripts/skills/effects/nwm_steadfast_effect.nut). Destroy Armor and Demolish Armor (::NWM.Hammer.ArmorSkills) grant 2 stacks instead of 1.
+// turns, each stack on its own timer, see scripts/skills/effects/nwm_steadfast_effect.nut). Destroy Armor and Demolish Armor (::NWM.Hammer.ArmorSkills) grant 2 stacks instead of 1.
 //
 // Stacks are counted per attack, not per target: Shatter hitting three enemies grants 1 stack. The hits of an
 // attack are collected in onTargetHit and turned into stacks once the attack is over (onAnySkillExecuted).
 // Every hammer attack counts, also during the enemies' turns: attacks of opportunity and Rebuke's counterattacks
 // are free uses of the attack skill (skill.useForFree -> use), so MSU calls onAnySkillExecuted for them as well.
-// Stacks gained during an enemy turn protect for the rest of it and renew the duration.
+// Stacks gained during an enemy turn protect for the rest of it and through your next turn (their own timer).
 ::NWM.HooksMod.hook("scripts/skills/perks/perk_rf_rattle", function(q) {
 	q.m.NWM_StacksThisAttack <- 0;	// Steadfast stacks the attack in progress has earned so far (0 = no hit yet)
 
@@ -42,11 +42,9 @@
 			_actor.getSkills().add(effect);
 		}
 
-		local before = effect.m.Stacks;
+		// Always a change: at the maximum the new stacks replace the oldest ones (fresh timers)
 		effect.addStacks(_stacks);
 		_actor.getSkills().update();
-		if (effect.m.Stacks == before)
-			return;	// already at the maximum
 
 		// Flash the Steadfast icon over the character (brushes/nwm_icons.brush); log the bigger, armor skill gain
 		if (_actor.isPlacedOnMap())

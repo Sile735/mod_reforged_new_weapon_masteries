@@ -3,8 +3,9 @@
 // Added to every hammer while its wielder has Ironbreaker. Usable only with a charge: Ironbreaker grants one for
 // every 120 armor damage dealt with hammers, they stack and last until the end of the battle. Each use spends one.
 //
-// Cost: 4 AP (FullForceAPCost) and 25 Fatigue, then it spends all the AP left (on the character's own turn, idea from Hardened's
-// Full Force). Damage: (weapon roll + FullForceFlatDamage) x (1 + FullForceDamagePerExtraAP per AP spent above the
+// Cost: the weapon's AP (4 one-handed, 6 two-handed, set by Ironbreaker when it adds the skill; 2-tile hammers get the
+// reach masteries' 6 -> 5 discount) and 25 Fatigue, then it spends all the AP left (on the character's own turn, idea
+// from Hardened's Full Force). Damage: (weapon roll + FullForceFlatDamage) x (1 + FullForceDamagePerExtraAP per AP spent above the
 // cost). The flat part is added to the damage roll like the weapon's own damage; the multiplier is a
 // DamageTotalMult, so both also count against armor.
 //
@@ -51,7 +52,7 @@ this.nwm_full_force_skill <- ::inherit("scripts/skills/skill", {
 		this.m.InjuriesOnBody = ::Const.Injury.BluntBody;	// also makes it a Blunt attack (MSU damage type)
 		this.m.InjuriesOnHead = ::Const.Injury.BluntHead;
 		this.m.DirectDamageMult = 0.5;		// replaced by the hammer's own value when Ironbreaker adds the skill
-		this.m.ActionPointCost = ::NWM.Hammer.FullForceAPCost;
+		this.m.ActionPointCost = ::NWM.Hammer.FullForceAPCostOneHanded;	// replaced by the hammer's own cost when Ironbreaker adds the skill
 		this.m.FatigueCost = 25;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;				// the hammer's reach, see onItemSet
@@ -211,7 +212,7 @@ this.nwm_full_force_skill <- ::inherit("scripts/skills/skill", {
 
 		if (hit)
 		{
-			::NWM.Hammer.playFullForceImpact(_targetTile, extra);
+			::NWM.Hammer.playFullForceImpact(_targetTile, extra, this.getActionPointCost());
 			this.applyStagger(_user, target, _targetTile);
 		}
 		return hit;
@@ -237,7 +238,7 @@ this.nwm_full_force_skill <- ::inherit("scripts/skills/skill", {
 		if (!user.isHiddenToPlayer() && targetTile.IsVisibleForPlayer)
 			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + "\'s shield takes the full force of the blow");
 
-		::NWM.Hammer.playFullForceImpact(targetTile, this.m.ExtraAP == null ? 0 : this.m.ExtraAP);
+		::NWM.Hammer.playFullForceImpact(targetTile, this.m.ExtraAP == null ? 0 : this.m.ExtraAP, this.getActionPointCost());
 		this.applyStagger(user, target, targetTile);
 		this.knockBack(user, target, targetTile);
 	}

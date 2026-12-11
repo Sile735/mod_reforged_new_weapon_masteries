@@ -25,7 +25,7 @@ local getDescriptions = function()
 					Type = ::UPD.EffectType.Passive,
 					Description = [
 						"Every hit applies the [$ $|Skill+rf_rattled_effect] effect until the end of the target\'s next [turn|Concept.Turn]. Stacks up to " + ::MSU.Text.colorPositive(H.RattledMaxStacks) + " times.",
-						"Each attack that hits, including attacks of opportunity and [$ $|Perk+perk_rf_rebuke] counterattacks, grants a stack of [Steadfast|Skill+nwm_steadfast_effect] (" + pct(H.SteadfastDamageTakenPerStack) + " less damage taken per stack, up to " + ::MSU.Text.colorPositive(H.SteadfastMaxStacks) + " stacks, lasting " + ::MSU.Text.colorPositive(H.SteadfastDurationTurns) + " [turns|Concept.Turn], renewed whenever you gain stacks).",
+						"Each attack that hits grants a stack of [Steadfast|Skill+nwm_steadfast_effect] (" + pct(H.SteadfastDamageTakenPerStack) + " less damage taken per stack, up to " + ::MSU.Text.colorPositive(H.SteadfastMaxStacks) + " stacks, each lasting " + ::MSU.Text.colorPositive(H.SteadfastDurationTurns) + " [turns|Concept.Turn]).",
 						"[$ $|Skill+crush_armor] and [$ $|Skill+demolish_armor_skill] grant " + ::MSU.Text.colorPositive(H.SteadfastStacksArmorSkills) + " stacks of Steadfast instead of 1."
 					]
 				}]
@@ -66,13 +66,13 @@ local getDescriptions = function()
 					{
 						Type = ::UPD.EffectType.Passive,
 						Description = [
-							"Every " + ::MSU.Text.colorPositive(H.FullForceArmorDamagePerCharge) + " armor damage you deal with hammers grants a charge of Full Force, also with attacks of opportunity and [$ $|Perk+perk_rf_rebuke] counterattacks. Charges stack and last until the end of the battle."
+							"Every " + ::MSU.Text.colorPositive(H.FullForceArmorDamagePerCharge) + " armor damage you deal with hammers grants a charge of Full Force. Charges stack and last until the end of the battle."
 						]
 					},
 					{
 						Type = ::UPD.EffectType.Active,
 						Description = [
-							"Unlock [$ $|Skill+nwm_full_force_skill]: a strike for " + ::MSU.Text.colorNegative(H.FullForceAPCost) + " [Action Points|Concept.ActionPoints] and " + ::MSU.Text.colorNegative(25) + " [Fatigue|Concept.Fatigue] that spends all your remaining [Action Points|Concept.ActionPoints]. Deals " + ::MSU.Text.colorPositive("+" + H.FullForceFlatDamage) + " damage, and " + pct(H.FullForceDamagePerExtraAP) + " more for each extra [Action Point|Concept.ActionPoints] spent. Always [staggers|Skill+staggered_effect] on a hit; if the target\'s shield stops it, it still staggers and knocks them back. Uses one charge."
+							"Unlock [$ $|Skill+nwm_full_force_skill]: a strike costing your hammer's usual [Action Points|Concept.ActionPoints] and " + ::MSU.Text.colorNegative(25) + " [Fatigue|Concept.Fatigue] that spends all your remaining [Action Points|Concept.ActionPoints]. Deals " + ::MSU.Text.colorPositive("+" + H.FullForceFlatDamage) + " damage, and " + pct(H.FullForceDamagePerExtraAP) + " more for each extra [Action Point|Concept.ActionPoints] spent. Always [staggers|Skill+staggered_effect] on a hit; if the target\'s shield stops it, it still staggers and knocks them back. Uses one charge."
 						]
 					}
 				]

@@ -64,7 +64,7 @@ you crush loads up **Full Force**, a finisher that takes everything you have lef
 
 | Tier | Perk | Effect |
 |---|---|---|
-| 3 | **Rattle** | Hammer hits apply **Rattled** (−3 Reach), **up to 2 stacks**, until the end of the target's next turn. Each hammer attack that hits, including attacks of opportunity and **Rebuke** counterattacks, grants **Steadfast** (−5% damage taken per stack, up to **6** stacks, lasting **2 turns**, renewed whenever you gain stacks). **Destroy Armor** and **Demolish Armor** grant **2** stacks instead of 1. |
+| 3 | **Rattle** | Hammer hits apply **Rattled** (−3 Reach), **up to 2 stacks**, until the end of the target's next turn. Each hammer attack that hits, including attacks of opportunity and **Rebuke** counterattacks, grants **Steadfast** (−5% damage taken per stack, up to **6** stacks, **each stack lasting 2 turns** on its own). **Destroy Armor** and **Demolish Armor** grant **2** stacks instead of 1. |
 | 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Shatter +5%** chance to hit; no Polehammer adjacency penalty, and 2-tile hammer skills that cost 6 AP cost **5** ([Reach masteries](#reach-masteries)). **Two-handed:** gain **Pummel** |
 | 6 | **Ironbreaker** (replaces Deep Impact) | Counts the armor damage you deal with hammers during the battle, also with attacks of opportunity and **Rebuke** counterattacks. Every **120** of it grants a charge of **Full Force**; the rest carries over to the next hit, and one big hit can grant several. Each new charge rings out with a bell. Charges stack and last until the end of the battle. |
 
@@ -74,7 +74,8 @@ you crush loads up **Full Force**, a finisher that takes everything you have lef
 |---|---|---|---|
 | 4 + **all remaining** | 25 | the hammer's (2 for the Polehammer) | **(weapon damage + 25) × (1 + 8% per extra AP spent)**. Always **Staggers** on a hit. If the target's **shield** stops it, it still Staggers and **knocks them back** one tile. Needs and spends one charge. |
 
-Full Force costs 4 AP and then spends all AP you have left on your turn; each one above the 4 adds 8% damage
+Full Force costs the same AP as the hammer's own attacks (4 one-handed, 6 two-handed, 5 for the Polehammer and Halberd
+with their mastery) and then spends all AP you have left on your turn; each one above the cost adds 8% damage
 (e.g. 9 AP: 4 + 5 extra, ×1.40). The +25 is added to the damage roll, so it goes through the same multipliers as the
 weapon's damage (armor damage, head hits, ...). "Stopped by the shield" is the same miss that plays the game's
 shield-block animation.
@@ -95,7 +96,7 @@ effect row with the count.
 
 | Effect | Per stack | Duration | Notes |
 |---|---|---|---|
-| **Steadfast** | −5% damage taken | 2 of the character's turns, renewed whenever stacks are gained | Up to 6 stacks (−30%). Every hammer attack that hits counts, also attacks of opportunity and Rebuke counterattacks during the enemies' turns |
+| **Steadfast** | −5% damage taken | 2 of the character's turns, per stack: each gain has its own timer, and at 6 stacks new ones replace the oldest | Up to 6 stacks (−30%). Every hammer attack that hits counts, also attacks of opportunity and Rebuke counterattacks during the enemies' turns |
 ## Dagger
 
 The only two-handed dagger is the Estoc, so instead of one-handed / two-handed riders the rework supports four playstyles:
@@ -331,6 +332,10 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.17** – Full Force cost, Steadfast timers
+- Full Force costs the hammer's own AP: 4 one-handed, 6 two-handed; 2-tile hammers get their mastery's 6 → 5 discount
+- Steadfast: each stack expires on its own after 2 turns; new stacks no longer renew the old ones (one hit per turn holds 2 stacks, not 6). At 6 stacks, new ones replace the oldest. The tooltip shows how many expire next turn
 
 **0.4.16** – Hammer Mastery cleanup
 - Hammer Mastery: the separate Demolish Armor −1 AP is folded into the 2-tile discount (it never stacked with it). Demolish Armor still costs 5

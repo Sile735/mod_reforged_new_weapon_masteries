@@ -6,15 +6,16 @@
 //
 //  T3 Rattle        - hammer hits apply Rattled (-3 Reach, up to 2 stacks, until the end of the target's next turn).
 //                     Each hammer attack that hits grants Steadfast (-5% damage taken per stack, up to 6 stacks,
-//                     lasting 2 turns, renewed on every gain). Destroy Armor and Demolish Armor grant 2 stacks.
+//                     each stack lasting 2 turns on its own). Destroy Armor and Demolish Armor grant 2 stacks.
 //  T4 Hammer Mastery - Reforged's mastery as it is (25% less Fatigue, +33% armor damage and Dented Armor for
 //                     Destroy / Demolish Armor, no Polehammer adjacency penalty, Pummel for two-handed hammers,
 //                     Shatter -5% instead of -10% chance to hit). Its 2-tile discount (nwm/reach_mastery.nut) puts
 //                     Demolish Armor at 5 AP on the Polehammer and Halberd.
 //  T6 Ironbreaker   - replaces Deep Impact. Counts the armor damage the character deals with hammers during the battle.
 //                     Every 120 of it grants a charge of Full Force (scripts/skills/actives/nwm_full_force_skill):
-//                     a 4 AP / 25 Fatigue hammer strike that spends all remaining AP, dealing
-//                     (weapon roll + 25) x (1 + 8% per AP spent above the 4). Always Staggers on a hit; a miss
+//                     a hammer strike costing the weapon's AP (4 one-handed, 6 two-handed, 5 for 2-tile hammers with
+//                     the reach discount) and 25 Fatigue that spends all remaining AP, dealing
+//                     (weapon roll + 25) x (1 + 8% per AP spent above the cost). Always Staggers on a hit; a miss
 //                     blocked by the target's shield Staggers and knocks back. Charges stack until the end of the battle.
 // =====================================================================================================
 
@@ -23,11 +24,14 @@
 	RattledMaxStacks = 2,				// Rattled: -3 Reach per stack (Reforged's ReachModifier)
 	SteadfastDamageTakenPerStack = 0.05,
 	SteadfastMaxStacks = 6,
-	SteadfastDurationTurns = 2,			// turns of the character; renewed whenever stacks are gained
+	SteadfastDurationTurns = 2,			// turns of the character, per stack (each gain has its own timer)
 	SteadfastStacksArmorSkills = 2,		// Destroy / Demolish Armor hitting: stacks instead of 1
 	FullForceArmorDamagePerCharge = 120,	// Ironbreaker: a Full Force charge for every this much hammer armor damage
 	FullForceFlatDamage = 25,			// Full Force: added to the damage roll
-	FullForceAPCost = 4,				// Full Force: AP cost; every AP left after paying it goes into the blow
+	// Full Force: AP cost, the same as the weapon's own attacks; every AP left after paying it goes into the blow.
+	// 2-tile hammers (Polehammer, Halberd) get the reach masteries' 6 -> 5 discount like their other skills.
+	FullForceAPCostOneHanded = 4,
+	FullForceAPCostTwoHanded = 6,
 	FullForceDamagePerExtraAP = 0.08,	// Full Force: more damage per AP spent above the cost (DamageTotalMult)
 
 	// Sound of a new Full Force charge (playChargeSound)
@@ -36,8 +40,8 @@
 	ChargeSoundDelay = 250,				// ms after the hit, so it rings out after the regular hit sound instead of over it
 
 	// Full Force impact (playFullForceImpact). Everything scales with the AP spent above the cost: minimum at 0,
-	// full at FullForceImpactFullAP or more.
-	FullForceImpactFullAP = 5,			// 9 AP - 4 AP cost
+	// full when the whole 9 AP turn went into it (9 minus the cost).
+	FullForceImpactTurnAP = 9,
 	FullForceQuakeMin = 4.0,			// camera quake intensity, like Hardened's Full Force (fire mortar uses 6)
 	FullForceQuakeMax = 8.0,
 	FullForceDustMin = 4,				// multiplier on the dust burst's particle counts
@@ -73,6 +77,12 @@
 		return !::MSU.isNull(_item) && _item.isItemType(::Const.Items.ItemType.Weapon) && _item.isWeaponType(::Const.Items.WeaponType.Hammer);
 	}
 
+	// Full Force's base AP cost on _item (before the reach discount)
+	function getFullForceAPCost( _item )
+	{
+		return _item.isItemType(::Const.Items.ItemType.OneHanded) ? this.FullForceAPCostOneHanded : this.FullForceAPCostTwoHanded;
+	}
+
 	// ---- Feedback
 
 	// Sound of a new Full Force charge (impact + bell, played once per hit that gains charges, by Ironbreaker).
@@ -99,12 +109,14 @@
 	// all growing with the AP spent above the cost. Idea from Hardened's Full Force (dust burst + quake scaled by the
 	// AP spent); the particle definition below is our own, built from the game's ash brushes.
 	// Only shown when the player can see the tile. _tile is taken before the attack: the target may be dead now.
-	function playFullForceImpact( _tile, _extraAP )
+	// _cost: the AP the strike cost, so a two-handed blow with everything behind it shakes as hard as a one-handed one
+	function playFullForceImpact( _tile, _extraAP, _cost )
 	{
 		if (_tile == null || !_tile.IsVisibleForPlayer)
 			return;
 
-		local t = ::Math.minf(1.0, ::Math.maxf(0.0, _extraAP.tofloat() / this.FullForceImpactFullAP));
+		local fullAP = ::Math.max(1, this.FullForceImpactTurnAP - _cost);
+		local t = ::Math.minf(1.0, ::Math.maxf(0.0, _extraAP.tofloat() / fullAP));
 
 		::Sound.play(::MSU.Array.rand(this.FullForceImpactSounds), ::Const.Sound.Volume.Skill * this.FullForceImpactVolume, _tile.Pos);
 
