@@ -66,7 +66,7 @@ you crush loads up **Follow Through**, quick extra blows.
 |---|---|---|
 | 3 | **Rattle** | Hammer hits apply **Rattled** (−3 Reach), **up to 2 stacks**, until the end of the target's next turn. Each hammer attack that hits, including attacks of opportunity and **Rebuke** counterattacks, grants **Steadfast** (−5% damage taken per stack, up to **6** stacks, **each stack lasting 2 turns** on its own). **Destroy Armor** and **Demolish Armor** grant **2** stacks instead of 1. |
 | 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Shatter +5%** chance to hit; no Polehammer adjacency penalty, and 2-tile hammer skills that cost 6 AP cost **5** ([Reach masteries](#reach-masteries)). **Two-handed:** gain **Pummel** |
-| 6 | **Ironbreaker** (replaces Deep Impact) | Counts the armor damage you deal with hammers during the battle, also with attacks of opportunity and **Rebuke** counterattacks. Every **120** of it grants a charge of **Follow Through**; the rest carries over to the next hit, and one big hit can grant several. Each new charge rings out with a bell. Charges stack and last until the end of the battle. |
+| 6 | **Ironbreaker** (replaces Deep Impact) | Counts the armor damage you deal with hammers during the battle, also with attacks of opportunity and **Rebuke** counterattacks (not with Follow Through itself). Every **120** of it grants a charge of **Follow Through**; the rest carries over to the next hit, and one big hit can grant several. Each new charge rings out with a bell. Charges stack and last until the end of the battle. |
 
 ### Follow Through (new skill, Ironbreaker)
 
@@ -74,8 +74,8 @@ you crush loads up **Follow Through**, quick extra blows.
 |---|---|---|---|
 | **1** one-handed, **3** two-handed | 5 | the hammer's (2 for the Polehammer and Halberd) | A regular hit with the hammer: its normal damage, armor damage and armor ignore. If the target's **shield** stops it, it still **Staggers** and **knocks them back** one tile. Needs and spends one charge. |
 
-Follow Through's own hits count as hammer hits like any other: they grant Steadfast, apply Rattled and count towards the
-next charge. Its tooltip shows the charges and the progress to the next one. While you have charges, Ironbreaker shows
+Follow Through's own hits count as hammer hits like any other (they grant Steadfast and apply Rattled), but they don't
+count towards the next charge. Its tooltip shows the charges and the progress to the next one. While you have charges, Ironbreaker shows
 in the effect row with the count.
 
 ### What changed compared to Reforged
@@ -328,6 +328,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.21** – Follow Through
+- Follow Through's own hits no longer count towards Ironbreaker's charges
 
 **0.4.20** – Follow Through, Mace Mastery
 - Ironbreaker: **Full Force is replaced by Follow Through**, a regular hammer hit for **1 AP** with one-handed hammers and **3 AP** with two-handed ones, **5 Fatigue**. Same charges as before (one per 120 hammer armor damage). Like Full Force, a blow stopped by a shield still Staggers and knocks the target back. No more bonus damage, all-AP spending or Stagger on a hit

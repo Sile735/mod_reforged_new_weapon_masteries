@@ -5,7 +5,7 @@
 // (::NWM.Hammer.FollowThroughArmorDamagePerCharge) grants a charge of Follow Through
 // (scripts/skills/actives/nwm_follow_through_skill.nut), the hammer strike this perk adds to every hammer.
 // Charges stack and last until the end of the battle; using Follow Through spends one. All hammer hits count, also
-// attacks of opportunity and Rebuke counterattacks.
+// attacks of opportunity and Rebuke counterattacks, except Follow Through's own hits.
 // The leftover below 120 carries over to the next hit (NWM_ChargeProgress), so a single big hit can grant
 // several charges at once.
 //
@@ -94,6 +94,8 @@
 		__original(_skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor);
 		if (!::NWM.Hammer.isHammerAttack(_skill) || _damageInflictedArmor <= 0)
 			return;		// only armor damage from hammer attacks counts
+		if (_skill.getID() == "actives.nwm_follow_through")
+			return;		// Follow Through's own hits don't build charges
 
 		local armorDamage = ::Math.round(_damageInflictedArmor);
 		this.m.NWM_ArmorDamageDealt += armorDamage;

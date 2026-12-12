@@ -66,7 +66,7 @@ local getDescriptions = function()
 					{
 						Type = ::UPD.EffectType.Passive,
 						Description = [
-							"Every " + ::MSU.Text.colorPositive(H.FollowThroughArmorDamagePerCharge) + " armor damage you deal with hammers grants a charge of Follow Through. Charges stack and last until the end of the battle."
+							"Every " + ::MSU.Text.colorPositive(H.FollowThroughArmorDamagePerCharge) + " armor damage you deal with hammers grants a charge of Follow Through (its own hits don't count). Charges stack and last until the end of the battle."
 						]
 					},
 					{
