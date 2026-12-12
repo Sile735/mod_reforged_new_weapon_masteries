@@ -23,7 +23,7 @@ Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus De
 | Tier | Perk | Core | One-handed | Two-handed |
 |---|---|---|---|---|
 | 2 | **Concussive Strikes** | Head hits **Daze** for 1 turn | Bash and Knock Out cost **1 AP less** against **Controlled** targets, and hits on them refund **25%** of the skill's Fatigue cost | When **Strike Down / Knock Over** stuns, **1 random adjacent enemy is Dazed** for 1 turn |
-| 4 | **Mace Mastery** | 25% less Fatigue, Bear Down, **100% stun** with Knock Out / Knock Over / Strike Down, no Polemace adjacency penalty | After you stun, **+10 Melee Defense** until your next turn | Hits always **Daze** the target for 1 turn |
+| 4 | **Mace Mastery** | 25% less Fatigue, Bear Down, **100% stun** with Knock Out / Knock Over / Strike Down, no Polemace adjacency penalty | After you stun, **+10 Melee Defense** until your next turn | – |
 | 7 | **Bone Breaker** | Every hit adds **Crushed** for the whole battle, also on stun-immune enemies | Up to **5** Crushed stacks, and every hit also adds **Winded** (up to 5) | Up to **3** Crushed stacks; a **hit to the head applies all 3** at once. Attacks on **Controlled** targets ignore **+15%** more armor |
 
 ### What changed compared to Reforged
@@ -31,7 +31,7 @@ Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus De
 | Perk | Reforged | This mod |
 |---|---|---|
 | **Concussive Strikes** | Head hits stun (2H), or daze (1H) and stun an already dazed target | Head hits daze for everyone; separate 1H tempo and 2H shockwave riders |
-| **Mace Mastery** | 25% less Fatigue, Bear Down, 100% stun, no Polemace penalty | Same core, plus the 1H Melee Defense and 2H Daze riders |
+| **Mace Mastery** | 25% less Fatigue, Bear Down, 100% stun, no Polemace penalty | Same core, plus the 1H Melee Defense rider |
 | **Bone Breaker** | Chance (1H 50%, 2H 100%) to inflict an injury on stunned, netted, webbed, rooted or sleeping targets | No injury mechanic; Crushed and Winded stacks instead, 2H armor ignore against Controlled targets |
 
 ### New status effects
@@ -72,11 +72,10 @@ you crush loads up **Full Force**, a finisher that takes everything you have lef
 
 | AP | Fatigue | Range | Effect |
 |---|---|---|---|
-| 4 + **all remaining** | 25 | the hammer's (2 for the Polehammer) | **(weapon damage + 25) × (1 + 8% per extra AP spent)**. Always **Staggers** on a hit. If the target's **shield** stops it, it still Staggers and **knocks them back** one tile. Needs and spends one charge. |
+| 3 + **all remaining** | 20 | the hammer's (2 for the Polehammer and Halberd) | **(weapon damage + bonus) × (1 + 8% per extra AP spent)**. Bonus: **15** one-handed, **20** Polehammer and Halberd, **30** other two-handed hammers. Always **Staggers** on a hit. If the target's **shield** stops it, it still Staggers and **knocks them back** one tile. Needs and spends one charge. |
 
-Full Force costs the same AP as the hammer's own attacks (4 one-handed, 6 two-handed, 5 for the Polehammer and Halberd
-with their mastery) and then spends all AP you have left on your turn; each one above the cost adds 8% damage
-(e.g. 9 AP: 4 + 5 extra, ×1.40). The +25 is added to the damage roll, so it goes through the same multipliers as the
+Full Force costs 3 AP with any hammer and then spends all AP you have left on your turn; each one above the 3 adds 8%
+damage (e.g. 9 AP: 3 + 6 extra, ×1.48). The bonus is added to the damage roll, so it goes through the same multipliers as the
 weapon's damage (armor damage, head hits, ...). "Stopped by the shield" is the same miss that plays the game's
 shield-block animation.
 It lands with a heavy slam, a burst of dust and a camera quake that grow with the AP spent.
@@ -334,6 +333,11 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.19** – Mace Mastery, Full Force cost
+- Mace Mastery: the two-handed bonus (hits always Daze) is removed. Cudgel already dazes on every hit, and Mace Mastery's stuns outlast a 1-turn daze, so it did next to nothing
+- Full Force costs **3 AP and 20 Fatigue** with every hammer (was the hammer's own AP, 4 / 6, and 25 Fatigue)
+- Full Force's bonus damage depends on the hammer: **15** one-handed, **20** Polehammer and Halberd, **30** other two-handed hammers (was 25 for all). The perk tooltip just says it deals bonus damage; the skill's tooltip shows the number for the hammer it is on
 
 **0.4.18** – Heavy Throw knockback direction
 - Heavy Throw knocks the target back along the line of the throw: to the free tile behind it closest to that line, never more than 60° off it. Before, a throw from range on a slanted line could push the target almost sideways, and a second push could bend further away

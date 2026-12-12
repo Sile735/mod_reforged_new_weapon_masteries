@@ -13,9 +13,8 @@
 //                     Demolish Armor at 5 AP on the Polehammer and Halberd.
 //  T6 Ironbreaker   - replaces Deep Impact. Counts the armor damage the character deals with hammers during the battle.
 //                     Every 120 of it grants a charge of Full Force (scripts/skills/actives/nwm_full_force_skill):
-//                     a hammer strike costing the weapon's AP (4 one-handed, 6 two-handed, 5 for 2-tile hammers with
-//                     the reach discount) and 25 Fatigue that spends all remaining AP, dealing
-//                     (weapon roll + 25) x (1 + 8% per AP spent above the cost). Always Staggers on a hit; a miss
+//                     a 3 AP / 20 Fatigue hammer strike (any hammer) that spends all remaining AP, dealing
+//                     (weapon roll + 15 one-handed / 20 Polehammer and Halberd / 30 two-handed) x (1 + 8% per AP spent above the cost). Always Staggers on a hit; a miss
 //                     blocked by the target's shield Staggers and knocks back. Charges stack until the end of the battle.
 // =====================================================================================================
 
@@ -27,11 +26,14 @@
 	SteadfastDurationTurns = 2,			// turns of the character, per stack (each gain has its own timer)
 	SteadfastStacksArmorSkills = 2,		// Destroy / Demolish Armor hitting: stacks instead of 1
 	FullForceArmorDamagePerCharge = 120,	// Ironbreaker: a Full Force charge for every this much hammer armor damage
-	FullForceFlatDamage = 25,			// Full Force: added to the damage roll
-	// Full Force: AP cost, the same as the weapon's own attacks; every AP left after paying it goes into the blow.
-	// 2-tile hammers (Polehammer, Halberd) get the reach masteries' 6 -> 5 discount like their other skills.
-	FullForceAPCostOneHanded = 4,
-	FullForceAPCostTwoHanded = 6,
+	// Full Force: added to the damage roll, by weapon (see getFullForceFlatDamage)
+	FullForceFlatDamageOneHanded = 15,
+	FullForceFlatDamageReach = 20,		// 2-tile hammers: Polehammer, Halberd
+	FullForceFlatDamageTwoHanded = 30,
+	// Full Force: the same for every hammer; every AP left after paying it goes into the blow. The reach masteries'
+	// 2-tile discount only lowers skills that cost more than 5 AP, so it does not touch this one.
+	FullForceAPCost = 3,
+	FullForceFatigueCost = 20,
 	FullForceDamagePerExtraAP = 0.08,	// Full Force: more damage per AP spent above the cost (DamageTotalMult)
 
 	// Sound of a new Full Force charge (playChargeSound)
@@ -77,10 +79,16 @@
 		return !::MSU.isNull(_item) && _item.isItemType(::Const.Items.ItemType.Weapon) && _item.isWeaponType(::Const.Items.WeaponType.Hammer);
 	}
 
-	// Full Force's base AP cost on _item (before the reach discount)
-	function getFullForceAPCost( _item )
+	// Full Force's bonus damage with _item: 2-tile hammers (Polehammer, Halberd), other two-handed hammers, one-handed
+	function getFullForceFlatDamage( _item )
 	{
-		return _item.isItemType(::Const.Items.ItemType.OneHanded) ? this.FullForceAPCostOneHanded : this.FullForceAPCostTwoHanded;
+		if (::MSU.isNull(_item))
+			return this.FullForceFlatDamageOneHanded;
+		if (_item.getRangeMax() >= 2)
+			return this.FullForceFlatDamageReach;
+		if (_item.isItemType(::Const.Items.ItemType.TwoHanded))
+			return this.FullForceFlatDamageTwoHanded;
+		return this.FullForceFlatDamageOneHanded;
 	}
 
 	// ---- Feedback

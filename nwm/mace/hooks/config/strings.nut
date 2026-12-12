@@ -42,8 +42,7 @@ local getDescriptions = function()
 						"Gain the [$ $|Perk+perk_rf_bear_down] perk.",
 						"[$ $|Skill+knock_out], [$ $|Skill+knock_over_skill] and [$ $|Skill+strike_down_skill] have a " + pct(100) + " chance to [stun|Skill+stunned_effect] the target if not immune.",
 						"The Polemace no longer has a penalty for attacking targets directly adjacent" + ::NWM.ReachMastery.getTooltipTail("its"),
-						"One-handed: after you stun a target, gain " + pos(M.MasteryGuardMeleeDefense) + " [Melee Defense|Concept.MeleeDefense] until your next [turn|Concept.Turn].",
-						"Two-handed: hits always apply [$ $|Skill+dazed_effect] to the target for " + ::MSU.Text.colorPositive(M.MasteryDazeTurns) + " [turn|Concept.Turn]."
+						"One-handed: after you stun a target, gain " + pos(M.MasteryGuardMeleeDefense) + " [Melee Defense|Concept.MeleeDefense] until your next [turn|Concept.Turn]."
 					]
 				}]
 			})

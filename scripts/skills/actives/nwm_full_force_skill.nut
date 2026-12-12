@@ -3,9 +3,8 @@
 // Added to every hammer while its wielder has Ironbreaker. Usable only with a charge: Ironbreaker grants one for
 // every 120 armor damage dealt with hammers, they stack and last until the end of the battle. Each use spends one.
 //
-// Cost: the weapon's AP (4 one-handed, 6 two-handed, set by Ironbreaker when it adds the skill; 2-tile hammers get the
-// reach masteries' 6 -> 5 discount) and 25 Fatigue, then it spends all the AP left (on the character's own turn, idea
-// from Hardened's Full Force). Damage: (weapon roll + FullForceFlatDamage) x (1 + FullForceDamagePerExtraAP per AP spent above the
+// Cost: 3 AP (FullForceAPCost) and 20 Fatigue (FullForceFatigueCost) on every hammer, then it spends all the AP left
+// (on the character's own turn, idea from Hardened's Full Force). Damage: (weapon roll + bonus by weapon, ::NWM.Hammer.getFullForceFlatDamage) x (1 + FullForceDamagePerExtraAP per AP spent above the
 // cost). The flat part is added to the damage roll like the weapon's own damage; the multiplier is a
 // DamageTotalMult, so both also count against armor.
 //
@@ -52,8 +51,8 @@ this.nwm_full_force_skill <- ::inherit("scripts/skills/skill", {
 		this.m.InjuriesOnBody = ::Const.Injury.BluntBody;	// also makes it a Blunt attack (MSU damage type)
 		this.m.InjuriesOnHead = ::Const.Injury.BluntHead;
 		this.m.DirectDamageMult = 0.5;		// replaced by the hammer's own value when Ironbreaker adds the skill
-		this.m.ActionPointCost = ::NWM.Hammer.FullForceAPCostOneHanded;	// replaced by the hammer's own cost when Ironbreaker adds the skill
-		this.m.FatigueCost = 25;
+		this.m.ActionPointCost = ::NWM.Hammer.FullForceAPCost;
+		this.m.FatigueCost = ::NWM.Hammer.FullForceFatigueCost;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;				// the hammer's reach, see onItemSet
 		this.m.ChanceDecapitate = 0;
@@ -97,6 +96,12 @@ this.nwm_full_force_skill <- ::inherit("scripts/skills/skill", {
 		return 1.0 + ::NWM.Hammer.FullForceDamagePerExtraAP * _extraAP;
 	}
 
+	// Bonus damage of the hammer this skill belongs to
+	function getFlatDamage()
+	{
+		return ::NWM.Hammer.getFullForceFlatDamage(this.getItem());
+	}
+
 	function getTooltip()
 	{
 		local ret = this.getDefaultTooltip();
@@ -109,7 +114,7 @@ this.nwm_full_force_skill <- ::inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = "Deals " + ::MSU.Text.colorPositive("+" + H.FullForceFlatDamage) + " damage"
+				text = "Deals " + ::MSU.Text.colorPositive("+" + this.getFlatDamage()) + " damage"
 			},
 			{
 				id = 11,
@@ -179,8 +184,9 @@ this.nwm_full_force_skill <- ::inherit("scripts/skills/skill", {
 		if (_skill != this)
 			return;
 
-		_properties.DamageRegularMin += ::NWM.Hammer.FullForceFlatDamage;
-		_properties.DamageRegularMax += ::NWM.Hammer.FullForceFlatDamage;
+		local flat = this.getFlatDamage();
+		_properties.DamageRegularMin += flat;
+		_properties.DamageRegularMax += flat;
 		_properties.DamageTotalMult *= this.getDamageMult(this.getExtraAP());
 	}
 

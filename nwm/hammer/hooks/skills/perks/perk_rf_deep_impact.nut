@@ -60,7 +60,6 @@
 
 		_item.addSkill(::Reforged.new("scripts/skills/actives/nwm_full_force_skill", function(o) {
 			o.m.DirectDamageMult = _item.m.DirectDamageMult;
-			o.m.ActionPointCost = ::NWM.Hammer.getFullForceAPCost(_item);	// set before it is added, so it is the base cost
 		}));
 	}}.onEquip;
 
