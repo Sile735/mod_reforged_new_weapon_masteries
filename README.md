@@ -331,6 +331,9 @@ Safe to add to or remove from an existing savegame.
 
 ## Changelog
 
+**0.4.23** – Bloodletter's Reach icon
+- The quiver looks fuller: more arrows packed in, centered in the opening and clear of the rim, with the rim's sides in front of them like the original
+
 **0.4.22** – Bloodletter's Reach
 - Bloodletter's Reach holds **20** arrows (was 10), with a new icon: the same quiver, bigger, with two more arrows in it
 
