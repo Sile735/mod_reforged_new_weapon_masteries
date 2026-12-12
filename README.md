@@ -207,6 +207,8 @@ ranged weapon.
 
 Brothers recruited before the update keep their old perk tree layout; new ones get the new one.
 
+**Bloodletter's Reach**, the legendary quiver, is a bigger quiver: it holds **20** arrows instead of 10.
+
 ### Throwing
 
 | Tier | Perk | Effect |
@@ -328,6 +330,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.22** – Bloodletter's Reach
+- Bloodletter's Reach holds **20** arrows (was 10), with a new icon: the same quiver, bigger, with two more arrows in it
 
 **0.4.21** – Follow Through
 - Follow Through's own hits no longer count towards Ironbreaker's charges
