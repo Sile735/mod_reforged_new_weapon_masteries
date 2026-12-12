@@ -3,16 +3,19 @@
 // Added to every hammer while its wielder has Ironbreaker. Usable only with a charge: Ironbreaker grants one for
 // every 120 armor damage dealt with hammers, they stack and last until the end of the battle. Each use spends one.
 //
-// A plain hit with the hammer (its own damage, armor damage and armor ignore, nothing added) for
-// 1 AP with one-handed hammers and 3 AP with two-handed ones (FollowThroughAPCostOneHanded / TwoHanded, set by
-// Ironbreaker when it adds the skill), 5 Fatigue (less with Hammer Mastery). Its hits count as hammer hits like any other (Steadfast,
-// Rattled, Ironbreaker charges).
+// Hits exactly like the hammer's main attack (::NWM.Hammer.FollowThroughPrimaryAttacks: Hammer, Smite, Batter, Sunder):
+// same damage and modifiers (that skill's onAnySkillUsed is run for this one), armor ignore, damage type, injuries,
+// sounds, and Smite's Stagger on a hit. Only the cost differs: 1 AP with one-handed hammers and 3 AP with two-handed
+// ones (FollowThroughAPCostOneHanded / TwoHanded, set by Ironbreaker when it adds the skill), 5 Fatigue (less with
+// Hammer Mastery). Its hits count as hammer hits for Steadfast and Rattled, but not for Ironbreaker charges.
 // On a miss that the target's shield blocked (as Full Force did): Staggers and knocks the target back one tile.
 // "Blocked by the shield" uses the game's own rule (Modular Vanilla's MV_onAttackEntityMissed, which decides when the
 // shield-block animation plays): a shield-relevant miss whose roll is within twice the shield's bonus of the chance to hit.
 // Uses Reforged's Deep Impact icons (that skill is no longer handed out: Ironbreaker replaced Deep Impact).
 this.nwm_follow_through_skill <- ::inherit("scripts/skills/skill", {
-	m = {},
+	m = {
+		NWM_CopiedFrom = null		// ID of the main attack whose looks and damage type were last copied
+	},
 
 	function create()
 	{
@@ -68,9 +71,56 @@ this.nwm_follow_through_skill <- ::inherit("scripts/skills/skill", {
 		return perk == null ? 0 : perk.m.NWM_Charges;
 	}
 
+	// The hammer's main attack, whose hit Follow Through copies, or null
+	function getPrimaryAttack()
+	{
+		local item = this.getItem();
+		if (::MSU.isNull(item))
+			return null;
+
+		foreach (id in ::NWM.Hammer.FollowThroughPrimaryAttacks)
+		{
+			foreach (s in item.getSkills())
+			{
+				if (s.getID() == id)
+					return s;
+			}
+		}
+		return null;
+	}
+
+	// Takes over the main attack's armor ignore, damage type, injuries, kill text and sounds (once per main attack)
+	function copyPrimaryAttack( _primary )
+	{
+		if (this.m.NWM_CopiedFrom == _primary.getID())
+			return;
+
+		this.m.NWM_CopiedFrom = _primary.getID();
+		this.m.DirectDamageMult = _primary.m.DirectDamageMult;
+		this.m.DamageType = clone _primary.m.DamageType;
+		this.m.InjuriesOnBody = _primary.m.InjuriesOnBody;
+		this.m.InjuriesOnHead = _primary.m.InjuriesOnHead;
+		this.m.ChanceDecapitate = _primary.m.ChanceDecapitate;
+		this.m.ChanceDisembowel = _primary.m.ChanceDisembowel;
+		this.m.ChanceSmash = _primary.m.ChanceSmash;
+		this.m.KilledString = _primary.m.KilledString;
+		this.m.SoundOnUse = _primary.m.SoundOnUse;
+		this.m.SoundOnHit = _primary.m.SoundOnHit;
+	}
+
 	function getTooltip()
 	{
 		local ret = this.getDefaultTooltip();
+		local primary = this.getPrimaryAttack();
+		if (primary != null)
+		{
+			ret.push({
+				id = 9,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Strikes exactly like " + primary.getName() + (primary.getID() == "actives.smite" ? ", and Staggers on a hit" : "")
+			});
+		}
 		local perCharge = ::NWM.Hammer.FollowThroughArmorDamagePerCharge;
 		local charges = this.getCharges();
 		local perk = this.getIronbreaker();
@@ -108,6 +158,26 @@ this.nwm_follow_through_skill <- ::inherit("scripts/skills/skill", {
 	{
 		if (_properties.IsSpecializedInHammers)
 			this.m.FatigueCostMult *= ::Const.Combat.WeaponSpecFatigueMult;
+
+		local primary = this.getPrimaryAttack();
+		if (primary != null)
+			this.copyPrimaryAttack(primary);
+	}
+
+	// The main attack's own damage and hit modifiers (Smite +20 damage, Hammer and Batter at least 10 through armor,
+	// Batter's adjacency penalty, Sunder's bonuses...), applied as if that attack were used
+	function onAnySkillUsed( _skill, _targetEntity, _properties )
+	{
+		this.skill.onAnySkillUsed(_skill, _targetEntity, _properties);
+		if (_skill != this)
+			return;
+
+		local primary = this.getPrimaryAttack();
+		if (primary == null)
+			return;
+
+		primary.onAnySkillUsed(primary, _targetEntity, _properties);
+		this.m.HitChanceBonus = primary.m.HitChanceBonus;
 	}
 
 	function onUse( _user, _targetTile )
@@ -116,8 +186,19 @@ this.nwm_follow_through_skill <- ::inherit("scripts/skills/skill", {
 		if (perk != null)
 			perk.NWM_spendCharge();
 
-		this.spawnAttackEffect(_targetTile, ::Const.Tactical.AttackEffectBash);
-		return this.attackEntity(_user, _targetTile.getEntity());
+		local primary = this.getPrimaryAttack();
+		local isSmite = primary != null && primary.getID() == "actives.smite";
+		local isSunder = primary != null && primary.getID() == "actives.strike";
+		this.spawnAttackEffect(_targetTile, isSunder ? ::Const.Tactical.AttackEffectSplitShield : ::Const.Tactical.AttackEffectBash);
+		local success = this.attackEntity(_user, _targetTile.getEntity());
+		if (!_user.isAlive() || _user.isDying())
+			return success;
+
+		// Smite's Stagger on a hit
+		if (isSmite && success && _targetTile.IsOccupiedByActor && !_targetTile.getEntity().isNonCombatant())
+			this.applyStagger(_user, _targetTile.getEntity(), _targetTile);
+
+		return success;
 	}
 
 	// The target's shield stopped the blow (same rule as the game's shield-block animation): Stagger and knock back

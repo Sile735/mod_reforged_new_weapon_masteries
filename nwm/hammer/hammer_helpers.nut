@@ -30,7 +30,9 @@
 	// lowers skills that cost more than 5 AP, so it does not touch this one.
 	FollowThroughAPCostOneHanded = 1,
 	FollowThroughAPCostTwoHanded = 3,
-	FollowThroughFatigueCost = 5,		// before Hammer Mastery's 25% less
+	FollowThroughFatigueCost = 5,
+	// The hammer's main attack, which Follow Through copies (first one the weapon has; Sunder is "actives.strike")
+	FollowThroughPrimaryAttacks = ["actives.smite", "actives.hammer", "actives.batter", "actives.strike"],		// before Hammer Mastery's 25% less
 
 	// Sound of a new Follow Through charge (playChargeSound)
 	ChargeSound = "sounds/nwm_armor_break.wav",	// sounds/ (impact + temple bell + dock bell, ~2.5s, soft-limited)

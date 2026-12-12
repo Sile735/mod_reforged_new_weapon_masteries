@@ -72,7 +72,7 @@ local getDescriptions = function()
 					{
 						Type = ::UPD.EffectType.Active,
 						Description = [
-							"Unlock [$ $|Skill+nwm_follow_through_skill]: a regular hammer hit for " + ::MSU.Text.colorNegative(H.FollowThroughAPCostOneHanded) + " [Action Point|Concept.ActionPoints] with one-handed hammers or " + ::MSU.Text.colorNegative(H.FollowThroughAPCostTwoHanded) + " with two-handed ones, and " + ::MSU.Text.colorNegative(H.FollowThroughFatigueCost) + " [Fatigue|Concept.Fatigue]. If the target\'s shield stops it, it still [staggers|Skill+staggered_effect] and knocks them back. Uses one charge."
+							"Unlock [$ $|Skill+nwm_follow_through_skill]: the hammer's main attack (Hammer, Smite, Batter or Sunder) with the same damage and effects, for " + ::MSU.Text.colorNegative(H.FollowThroughAPCostOneHanded) + " [Action Point|Concept.ActionPoints] with one-handed hammers or " + ::MSU.Text.colorNegative(H.FollowThroughAPCostTwoHanded) + " with two-handed ones, and " + ::MSU.Text.colorNegative(H.FollowThroughFatigueCost) + " [Fatigue|Concept.Fatigue]. If the target\'s shield stops it, it still [staggers|Skill+staggered_effect] and knocks them back. Uses one charge."
 						]
 					}
 				]

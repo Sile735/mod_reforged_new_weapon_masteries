@@ -72,7 +72,7 @@ you crush loads up **Follow Through**, quick extra blows.
 
 | AP | Fatigue | Range | Effect |
 |---|---|---|---|
-| **1** one-handed, **3** two-handed | 5 | the hammer's (2 for the Polehammer and Halberd) | A regular hit with the hammer: its normal damage, armor damage and armor ignore. If the target's **shield** stops it, it still **Staggers** and **knocks them back** one tile. Needs and spends one charge. |
+| **1** one-handed, **3** two-handed | 5 | the hammer's (2 for the Polehammer and Halberd) | The hammer's main attack, exactly: **Hammer**, **Smite** (with its +20 damage and Stagger), **Batter** or **Sunder**, with the same damage, armor ignore, hit modifiers and sounds. If the target's **shield** stops it, it still **Staggers** and **knocks them back** one tile. Needs and spends one charge. |
 
 Follow Through's own hits count as hammer hits like any other (they grant Steadfast and apply Rattled), but they don't
 count towards the next charge. Its tooltip shows the charges and the progress to the next one. While you have charges, Ironbreaker shows
@@ -84,7 +84,7 @@ in the effect row with the count.
 |---|---|---|
 | **Rattle** | Hits apply Rattled (−3 Reach) until the end of the target's turn | Rattled stacks twice; new Steadfast self-buff |
 | **Hammer Mastery** | Shatter +5%, Pummel for two-handed hammers | Kept; the 6 AP 2-tile hammer skills (Demolish Armor) cost 5 |
-| **Deep Impact → Ironbreaker** | An extra Deep Impact attack that weakens the target | Hammer armor damage charges Follow Through, a cheap extra hammer hit (1 AP one-handed, 3 AP two-handed, 5 Fatigue) that still smashes through shields |
+| **Deep Impact → Ironbreaker** | An extra Deep Impact attack that weakens the target | Hammer armor damage charges Follow Through, a cheap copy of the hammer's main attack (1 AP one-handed, 3 AP two-handed, 5 Fatigue) that still smashes through shields |
 
 ### New status effect
 
@@ -330,6 +330,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.24** – Follow Through
+- Follow Through now strikes exactly like the hammer's main attack: **Hammer**, **Smite** (+20 damage and Stagger on a hit), **Batter** or **Sunder** (Halberd, +20 damage). Same damage, armor ignore, hit modifiers, injuries and sounds; only the cost stays 1 / 3 AP and 5 Fatigue
 
 **0.4.23** – Bloodletter's Reach icon
 - The quiver looks fuller: more arrows packed in, centered in the opening and clear of the rim, with the rim's sides in front of them like the original
