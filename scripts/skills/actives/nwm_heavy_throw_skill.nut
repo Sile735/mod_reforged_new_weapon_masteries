@@ -300,7 +300,8 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 		local tiles = 1;
 		if (::Math.rand(1, 100) <= ::NWM.Throwing.getKnockbackChance(user, _targetEntity, ::NWM.Throwing.HeavyThrowSecondKnockbackMeleeMult))
 		{
-			local secondTile = this.findTileToKnockBackTo(user.getTile(), knockToTile);
+			// Along the line of the throw (thrower to where the target stood), not a new line from the bent position
+			local secondTile = this.findTileToKnockBackTo(user.getTile(), knockToTile, targetTile);
 			if (secondTile != null)
 			{
 				damage += ::Math.max(0, ::Math.abs(secondTile.Level - knockToTile.Level) - 1) * ::Const.Combat.FallingDamage;
@@ -312,7 +313,7 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 			else
 			{
 				// Driven into whatever stands behind its new tile
-				this.onKnockbackBlocked(user, _targetEntity, knockToTile);
+				this.onKnockbackBlocked(user, _targetEntity, knockToTile, targetTile);
 			}
 		}
 
@@ -352,23 +353,88 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 			_entity.onDamageReceived(_tag.Attacker, _tag.Skill, _tag.HitInfo);
 	}
 
-	// The tiles a knockback from _fromTile can go to, in order: straight away from the thrower, then the two
-	// neighbouring directions (vanilla Knock Back). Tiles off the map are left out.
-	function getKnockbackTiles( _userTile, _fromTile )
+	// The step to the neighbour in each direction (N, NE, SE, S, SW, NW, as getNextTile numbers them), as [a, b] for
+	// the point (a, sqrt(3) b), with neighbouring tile centres sqrt(3) apart: every step has a^2 + 3 b^2 = 3.
+	// The sqrt(3) is kept out of the numbers; the products below put the 3 back in, so no square roots are needed.
+	HexSteps = [[0.0, 1.0], [1.5, 0.5], [1.5, -0.5], [0.0, -1.0], [-1.5, -0.5], [-1.5, 0.5]],
+
+	// Where _to lies seen from _from, as [a, b] (see HexSteps): the sum of the steps of a path between them, which is
+	// the same for any path. Walks the game's own directions, so it needs no knowledge of how tiles are numbered.
+	// Null if the walk does not arrive (it always should; the distance only goes down).
+	function getHexOffset( _from, _to )
 	{
-		local dir = _userTile.getDirectionTo(_fromTile);
-		local ret = [];
-		foreach (d in [dir, dir - 1 >= 0 ? dir - 1 : 5, dir + 1 <= 5 ? dir + 1 : 0])
+		local a = 0.0, b = 0.0;
+		local tile = _from;
+		local left = _from.getDistanceTo(_to);
+		while (left > 0)
 		{
-			if (_fromTile.hasNextTile(d))
-				ret.push(_fromTile.getNextTile(d));
+			local d = tile.getDirectionTo(_to);
+			if (!tile.hasNextTile(d))
+				return null;
+			local next = tile.getNextTile(d);
+			local nextLeft = next.getDistanceTo(_to);
+			if (nextLeft >= left)
+				return null;
+			a += this.HexSteps[d][0];
+			b += this.HexSteps[d][1];
+			tile = next;
+			left = nextLeft;
 		}
+		return [a, b];
+	}
+
+	// The tiles a knockback from _fromTile can go to, best first. The push follows the line of the throw, from the
+	// thrower (_userTile) through _lineTile (where the target stood when hit; by default _fromTile):
+	// - only the neighbours of _fromTile whose step is at most 60 degrees off that line (never sideways or back);
+	//   on a hex map that is the tile straight behind, or the two tiles closest to the line when it runs between them
+	// - the step closest in angle to the line first; on a tie, the tile nearest the line
+	// Tiles off the map are left out.
+	function getKnockbackTiles( _userTile, _fromTile, _lineTile = null )
+	{
+		if (_lineTile == null)
+			_lineTile = _fromTile;
+		local line = this.getHexOffset(_userTile, _lineTile);
+		local from = this.getHexOffset(_userTile, _fromTile);
+		if (line == null || from == null)
+			return [];
+		local lineLen2 = line[0] * line[0] + 3 * line[1] * line[1];
+		if (lineLen2 <= 0)
+			return [];
+
+		local candidates = [];
+		for (local d = 0; d < 6; d++)
+		{
+			if (!_fromTile.hasNextTile(d))
+				continue;
+			local step = this.HexSteps[d];
+			local dot = step[0] * line[0] + 3 * step[1] * line[1];
+			// cos(angle) >= 0.5, i.e. at most 60 degrees off (every step has length^2 3; a little room for rounding)
+			if (dot <= 0 || 4 * dot * dot < 0.99 * 3 * lineLen2)
+				continue;
+			// Distance of the tile from the line, up to a constant factor (only compared with each other)
+			local offA = from[0] + step[0], offB = from[1] + step[1];
+			local off = offA * line[1] - offB * line[0];
+			candidates.push({ Tile = _fromTile.getNextTile(d), Dot = dot, Off = off < 0 ? -off : off });
+		}
+
+		// All neighbours are equally far, so the larger dot product is the smaller angle
+		candidates.sort(function( _a, _b ) {
+			if (_a.Dot > _b.Dot + 0.001) return -1;
+			if (_b.Dot > _a.Dot + 0.001) return 1;
+			if (_a.Off < _b.Off - 0.001) return -1;
+			if (_b.Off < _a.Off - 0.001) return 1;
+			return 0;
+		});
+
+		local ret = [];
+		foreach (c in candidates)
+			ret.push(c.Tile);
 		return ret;
 	}
 
-	function findTileToKnockBackTo( _userTile, _fromTile )
+	function findTileToKnockBackTo( _userTile, _fromTile, _lineTile = null )
 	{
-		foreach (tile in this.getKnockbackTiles(_userTile, _fromTile))
+		foreach (tile in this.getKnockbackTiles(_userTile, _fromTile, _lineTile))
 		{
 			if (tile.IsEmpty && tile.Level - _fromTile.Level <= 1)
 				return tile;
@@ -377,8 +443,8 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 	}
 
 	// The knockback was rolled but every tile behind _fromTile is blocked: the target is Dazed, and one enemy of the
-	// thrower on those tiles is Staggered (the straight one first, else a random diagonal one)
-	function onKnockbackBlocked( _user, _target, _fromTile )
+	// thrower on those tiles is Staggered (the best-aligned one first, else a random one of the others)
+	function onKnockbackBlocked( _user, _target, _fromTile, _lineTile = null )
 	{
 		local visible = !_user.isHiddenToPlayer() && _fromTile.IsVisibleForPlayer;
 
@@ -389,7 +455,7 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_target) + " is slammed against what stands behind and is dazed");
 		}
 
-		local tiles = this.getKnockbackTiles(_user.getTile(), _fromTile);
+		local tiles = this.getKnockbackTiles(_user.getTile(), _fromTile, _lineTile);
 		local blockers = [];
 		foreach (i, tile in tiles)
 		{
@@ -398,7 +464,7 @@ this.nwm_heavy_throw_skill <- ::inherit("scripts/skills/skill", {
 			local other = tile.getEntity();
 			if (other == null || other.getID() == _target.getID() || !other.isAlive() || other.isDying() || other.isAlliedWith(_user))
 				continue;
-			// The tile straight behind the target is always the one hit
+			// The tile best in line behind the target is always the one hit
 			if (i == 0)
 			{
 				blockers = [other];

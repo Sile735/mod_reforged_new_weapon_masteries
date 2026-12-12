@@ -224,9 +224,11 @@ Brothers recruited before the update keep their old perk tree layout; new ones g
 **Heavy Throw** (new skill): the weapon's own throw (same accuracy, range and ammo) for **6 AP** and **25 Fatigue**,
 with **+20% armor penetration** on top of the weapon's own, and on a hit a chance to **knock the target back 1 tile**:
 **2× your Melee Skill minus the target's Ranged Defense** (almost always), then a second roll at **1× your Melee
-Skill minus their Ranged Defense** to knock it back one more tile. If a knockback finds no room (every tile behind
-the target taken or too high), the target is **Dazed** instead, and one enemy blocking the way is **Staggered**: the one
-straight behind the target, else a random one on the two diagonal tiles. Works with javelins, throwing axes, bolas and
+Skill minus their Ranged Defense** to knock it back one more tile. The target flies **along the line of the throw**:
+to the free tile behind it closest to that line, never more than 60° off it (never sideways), and a second push keeps
+to the same line. If a knockback finds no room (every such tile taken or too high), the target is **Dazed** instead,
+and one enemy blocking the way is **Staggered**: the one best in line behind the target, else a random one of the
+others. Works with javelins, throwing axes, bolas and
 throwing spears (not slings); a throwing spear is thrown away, and Heavy Throw aims at the target even behind a shield,
 unlike the spear's own throw. No enemy gets Heavy Hand.
 
@@ -332,6 +334,10 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.18** – Heavy Throw knockback direction
+- Heavy Throw knocks the target back along the line of the throw: to the free tile behind it closest to that line, never more than 60° off it. Before, a throw from range on a slanted line could push the target almost sideways, and a second push could bend further away
+- The enemy staggered when the way is blocked is the one best in line behind the target
 
 **0.4.17** – Full Force cost, Steadfast timers
 - Full Force costs the hammer's own AP: 4 one-handed, 6 two-handed; 2-tile hammers get their mastery's 6 → 5 discount
