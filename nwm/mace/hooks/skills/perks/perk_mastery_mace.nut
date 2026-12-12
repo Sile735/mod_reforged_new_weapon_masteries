@@ -3,6 +3,7 @@
 //  One-handed: after stunning with a mace, +10 Melee Defense until your next turn (set in ::NWM.Mace.onStun).
 //              While that bonus is active the perk shows up in the status effect row (icon + mini icon above the
 //              character) with an extra tooltip line, like Reforged does for some of its perks.
+//  Two-handed: every two-handed mace hit dazes the target (unless immune or already dazed).
 ::NWM.HooksMod.hook("scripts/skills/perks/perk_mastery_mace", function(q) {
 	q.m.NWM_IsGuardActive <- false;
 
@@ -41,6 +42,16 @@
 		if (this.m.NWM_IsGuardActive)
 			_properties.MeleeDefense += ::NWM.Mace.MasteryGuardMeleeDefense;
 	}}.onUpdate;
+
+	// Two-handed: every hit dazes the target. Dazed counts as Controlled, so from the second hit on the target
+	// also triggers Bear Down, Bone Breaker's armor ignore and Executioner. A hit that stuns dazes as well
+	// (both effects coexist). applyDaze skips daze-immune and already dazed targets, so it never refreshes.
+	q.onTargetHit = @(__original) { function onTargetHit( _skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor )
+	{
+		__original(_skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor);
+		if (_targetEntity.isAlive() && ::NWM.Mace.isMaceAttack(_skill) && ::NWM.Mace.isTwoHanded(_skill))
+			::NWM.Mace.applyDaze(this.getContainer().getActor(), _targetEntity, ::NWM.Mace.MasteryDazeTurns);
+	}}.onTargetHit;
 
 	q.onTurnStart = @(__original) { function onTurnStart()
 	{

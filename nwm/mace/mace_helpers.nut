@@ -10,6 +10,7 @@
 //  T4 Mace Mastery       - focus:    vanilla/Reforged (25% less Fatigue, Bear Down, 100% stun, no Polemace
 //                                    adjacency penalty).
 //                                    1H: +10 Melee Defense until your next turn after stunning.
+//                                    2H: hits always daze the target.
 //  T7 Bone Breaker       - payoff:   every hit adds Crushed (-Melee Skill, -Initiative, whole battle).
 //                                    1H: up to 5 Crushed stacks, and every hit also adds Winded (-Fatigue Recovery).
 //                                    2H: up to 3 Crushed stacks (all 3 on a head hit), +15% armor ignore vs controlled.
@@ -20,6 +21,7 @@
 ::NWM.Mace <- {
 	// ---- Numbers (all tunable here)
 	MasteryGuardMeleeDefense = 10,		// 1H: Melee Defense until your next turn after stunning
+	MasteryDazeTurns = 1,				// 2H: every hit dazes the target for this many turns
 	ConcussiveDazeTurns = 1,			// head hits daze for this many turns
 	ConcussiveControlledAPDiscount = 1,	// 1H: Bash / Knock Out cost this much less against a controlled target
 	ConcussiveControlledFatigueRefund = 0.25,	// 1H: share of the skill's Fatigue cost refunded on a hit against one

@@ -1,43 +1,37 @@
-// Full Force - hammer strike granted by Ironbreaker (nwm/hammer/hooks/skills/perks/perk_rf_deep_impact.nut).
+// Follow Through - hammer strike granted by Ironbreaker (nwm/hammer/hooks/skills/perks/perk_rf_deep_impact.nut).
 //
 // Added to every hammer while its wielder has Ironbreaker. Usable only with a charge: Ironbreaker grants one for
 // every 120 armor damage dealt with hammers, they stack and last until the end of the battle. Each use spends one.
 //
-// Cost: 3 AP (FullForceAPCost) and 20 Fatigue (FullForceFatigueCost) on every hammer, then it spends all the AP left
-// (on the character's own turn, idea from Hardened's Full Force). Damage: (weapon roll + bonus by weapon, ::NWM.Hammer.getFullForceFlatDamage) x (1 + FullForceDamagePerExtraAP per AP spent above the
-// cost). The flat part is added to the damage roll like the weapon's own damage; the multiplier is a
-// DamageTotalMult, so both also count against armor.
-//
-// On a hit: always Staggers. On a miss that the target's shield blocked: Staggers and knocks the target back one
-// tile. "Blocked by the shield" uses the game's own rule (Modular Vanilla's MV_onAttackEntityMissed, which decides
-// when the shield-block animation plays): a shield-relevant miss whose roll is within twice the shield's bonus of
-// the chance to hit.
-//
-// Feel: Smite's swing, the Lindwurm's tail slam on a hit, and ::NWM.Hammer.playFullForceImpact (smash, dust burst,
-// camera quake growing with the AP spent) on a hit and on a shield block.
+// A plain hit with the hammer (its own damage, armor damage and armor ignore, nothing added) for
+// 1 AP with one-handed hammers and 3 AP with two-handed ones (FollowThroughAPCostOneHanded / TwoHanded, set by
+// Ironbreaker when it adds the skill), 5 Fatigue (less with Hammer Mastery). Its hits count as hammer hits like any other (Steadfast,
+// Rattled, Ironbreaker charges).
+// On a miss that the target's shield blocked (as Full Force did): Staggers and knocks the target back one tile.
+// "Blocked by the shield" uses the game's own rule (Modular Vanilla's MV_onAttackEntityMissed, which decides when the
+// shield-block animation plays): a shield-relevant miss whose roll is within twice the shield's bonus of the chance to hit.
 // Uses Reforged's Deep Impact icons (that skill is no longer handed out: Ironbreaker replaced Deep Impact).
-this.nwm_full_force_skill <- ::inherit("scripts/skills/skill", {
-	m = {
-		ExtraAP = null		// AP spent above the cost during the use in progress (null = not in use, see getExtraAP)
-	},
+this.nwm_follow_through_skill <- ::inherit("scripts/skills/skill", {
+	m = {},
 
 	function create()
 	{
-		this.m.ID = "actives.nwm_full_force";
-		this.m.Name = "Full Force";
-		this.m.Description = "Put everything behind one blow. Nothing you have left is held back.";
+		this.m.ID = "actives.nwm_follow_through";
+		this.m.Name = "Follow Through";
+		this.m.Description = "The plate is already cracked. Strike again before they can steady themselves.";
 		this.m.KilledString = "Crushed";
 		this.m.Icon = "skills/rf_deep_impact_skill.png";
 		this.m.IconDisabled = "skills/rf_deep_impact_skill_sw.png";
 		this.m.Overlay = "rf_deep_impact_skill";
 		this.m.SoundOnUse = [
-			"sounds/combat/smash_01.wav",
-			"sounds/combat/smash_02.wav",
-			"sounds/combat/smash_03.wav"
+			"sounds/combat/hammer_strike_01.wav",
+			"sounds/combat/hammer_strike_02.wav",
+			"sounds/combat/hammer_strike_03.wav"
 		];
 		this.m.SoundOnHit = [
-			"sounds/enemies/lindwurm_tail_slam_hit_01.wav",
-			"sounds/enemies/lindwurm_tail_slam_hit_03.wav"
+			"sounds/combat/hammer_strike_hit_01.wav",
+			"sounds/combat/hammer_strike_hit_02.wav",
+			"sounds/combat/hammer_strike_hit_03.wav"
 		];
 		this.m.Type = ::Const.SkillType.Active;
 		this.m.Order = ::Const.SkillOrder.OffensiveTargeted;
@@ -51,8 +45,8 @@ this.nwm_full_force_skill <- ::inherit("scripts/skills/skill", {
 		this.m.InjuriesOnBody = ::Const.Injury.BluntBody;	// also makes it a Blunt attack (MSU damage type)
 		this.m.InjuriesOnHead = ::Const.Injury.BluntHead;
 		this.m.DirectDamageMult = 0.5;		// replaced by the hammer's own value when Ironbreaker adds the skill
-		this.m.ActionPointCost = ::NWM.Hammer.FullForceAPCost;
-		this.m.FatigueCost = ::NWM.Hammer.FullForceFatigueCost;
+		this.m.ActionPointCost = ::NWM.Hammer.FollowThroughAPCostOneHanded;	// replaced by the hammer's cost, see above
+		this.m.FatigueCost = ::NWM.Hammer.FollowThroughFatigueCost;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;				// the hammer's reach, see onItemSet
 		this.m.ChanceDecapitate = 0;
@@ -74,77 +68,24 @@ this.nwm_full_force_skill <- ::inherit("scripts/skills/skill", {
 		return perk == null ? 0 : perk.m.NWM_Charges;
 	}
 
-	// AP spent above the cost: the real number during a use, otherwise a preview of using it now (only on the
-	// character's own turn, with the AP left after paying the cost). Shown in the tooltip and the damage preview.
-	function getExtraAP()
-	{
-		if (this.m.ExtraAP != null)
-			return this.m.ExtraAP;
-
-		local container = this.getContainer();
-		if (container == null || ::MSU.isNull(container.getActor()))
-			return 0;
-
-		local actor = container.getActor();
-		if (!actor.isPlacedOnMap() || !::Tactical.TurnSequenceBar.isActiveEntity(actor))
-			return 0;
-		return ::Math.max(0, actor.getActionPoints() - this.getActionPointCost());
-	}
-
-	function getDamageMult( _extraAP )
-	{
-		return 1.0 + ::NWM.Hammer.FullForceDamagePerExtraAP * _extraAP;
-	}
-
-	// Bonus damage of the hammer this skill belongs to
-	function getFlatDamage()
-	{
-		return ::NWM.Hammer.getFullForceFlatDamage(this.getItem());
-	}
-
 	function getTooltip()
 	{
 		local ret = this.getDefaultTooltip();
-		local H = ::NWM.Hammer;
-		local extra = this.getExtraAP();
-		local pctPerAP = ::Math.round(H.FullForceDamagePerExtraAP * 100);
-
-		ret.extend([
-			{
-				id = 10,
-				type = "text",
-				icon = "ui/icons/regular_damage.png",
-				text = "Deals " + ::MSU.Text.colorPositive("+" + this.getFlatDamage()) + " damage"
-			},
-			{
-				id = 11,
-				type = "text",
-				icon = "ui/icons/action_points.png",
-				text = ::Reforged.Mod.Tooltips.parseString("Spends all remaining [Action Points|Concept.ActionPoints] during your [turn|Concept.Turn]: " + ::MSU.Text.colorPositive("+" + pctPerAP + "%") + " damage for each one" + (extra > 0 ? " (now " + ::MSU.Text.colorPositive(extra) + ", " + ::MSU.Text.colorPositive("+" + (pctPerAP * extra) + "%") + ")" : ""))
-			},
-			{
-				id = 12,
-				type = "text",
-				icon = "ui/icons/special.png",
-				text = ::Reforged.Mod.Tooltips.parseString("[Staggers|Skill+staggered_effect] the target on a hit")
-			},
-			{
-				id = 13,
-				type = "text",
-				icon = "ui/icons/special.png",
-				text = ::Reforged.Mod.Tooltips.parseString("If the target\'s shield stops the blow, it still [Staggers|Skill+staggered_effect] and knocks them back")
-			}
-		]);
-
+		local perCharge = ::NWM.Hammer.FollowThroughArmorDamagePerCharge;
 		local charges = this.getCharges();
 		local perk = this.getIronbreaker();
-		local perCharge = H.FullForceArmorDamagePerCharge;
 		local progress = perk == null ? 0 : perk.m.NWM_ChargeProgress;
 		ret.push({
-			id = 14,
+			id = 10,
 			type = "text",
 			icon = charges > 0 ? "ui/icons/special.png" : "ui/icons/warning.png",
 			text = (charges > 0 ? "Charges: " + ::MSU.Text.colorPositive(charges) : ::MSU.Text.colorNegative("No charges.")) + " One for every " + ::MSU.Text.colorPositive(perCharge) + " armor damage dealt with hammers (next: " + progress + "/" + perCharge + ")"
+		});
+		ret.push({
+			id = 11,
+			type = "text",
+			icon = "ui/icons/special.png",
+			text = ::Reforged.Mod.Tooltips.parseString("If the target\'s shield stops the blow, it still [Staggers|Skill+staggered_effect] and knocks them back")
 		});
 		return ret;
 	}
@@ -169,59 +110,14 @@ this.nwm_full_force_skill <- ::inherit("scripts/skills/skill", {
 			this.m.FatigueCostMult *= ::Const.Combat.WeaponSpecFatigueMult;
 	}
 
-	// Modular Vanilla's AP preview: hovering a target with Full Force shows all AP spent
-	function onCostsPreview( _costsPreview )
-	{
-		local preview = this.getContainer().getActor().getPreviewSkill();
-		if (!::MSU.isNull(preview) && preview.getID() == this.getID())
-			_costsPreview.actionPointsPreview = 0;	// AP left after the use
-	}
-
-	// Flat bonus on the damage roll, then the per-AP multiplier. Also used while building the tooltip and the
-	// damage preview, so they show the damage of using it now.
-	function onAnySkillUsed( _skill, _targetEntity, _properties )
-	{
-		if (_skill != this)
-			return;
-
-		local flat = this.getFlatDamage();
-		_properties.DamageRegularMin += flat;
-		_properties.DamageRegularMax += flat;
-		_properties.DamageTotalMult *= this.getDamageMult(this.getExtraAP());
-	}
-
 	function onUse( _user, _targetTile )
 	{
 		local perk = this.getIronbreaker();
 		if (perk != null)
 			perk.NWM_spendCharge();
 
-		// The AP cost is already paid (skill.use). On the user's own turn everything left goes into the blow.
-		local extra = 0;
-		if (::Tactical.TurnSequenceBar.isActiveEntity(_user))
-		{
-			extra = ::Math.max(0, _user.getActionPoints());
-			_user.setActionPoints(0);
-		}
-		this.m.ExtraAP = extra;
-
-		local target = _targetTile.getEntity();
 		this.spawnAttackEffect(_targetTile, ::Const.Tactical.AttackEffectBash);
-
-		// Melee hits are resolved right here (no projectile), so the effects land together with the hit.
-		// A shield block is handled in MV_onAttackEntityMissed, during the attack.
-		local hit = this.attackEntity(_user, target);
-		this.m.ExtraAP = null;
-
-		if (!_user.isAlive() || _user.isDying())
-			return hit;
-
-		if (hit)
-		{
-			::NWM.Hammer.playFullForceImpact(_targetTile, extra, this.getActionPointCost());
-			this.applyStagger(_user, target, _targetTile);
-		}
-		return hit;
+		return this.attackEntity(_user, _targetTile.getEntity());
 	}
 
 	// The target's shield stopped the blow (same rule as the game's shield-block animation): Stagger and knock back
@@ -244,7 +140,6 @@ this.nwm_full_force_skill <- ::inherit("scripts/skills/skill", {
 		if (!user.isHiddenToPlayer() && targetTile.IsVisibleForPlayer)
 			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + "\'s shield takes the full force of the blow");
 
-		::NWM.Hammer.playFullForceImpact(targetTile, this.m.ExtraAP == null ? 0 : this.m.ExtraAP, this.getActionPointCost());
 		this.applyStagger(user, target, targetTile);
 		this.knockBack(user, target, targetTile);
 	}

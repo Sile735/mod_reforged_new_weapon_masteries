@@ -2,9 +2,9 @@
 // characters keep the perk; renamed in nwm/hammer/hooks/config/strings.nut).
 //
 // Counts the armor damage the character deals with hammer attacks during the battle. Every 120 of it
-// (::NWM.Hammer.FullForceArmorDamagePerCharge) grants a charge of Full Force
-// (scripts/skills/actives/nwm_full_force_skill.nut), the hammer strike this perk adds to every hammer.
-// Charges stack and last until the end of the battle; using Full Force spends one. All hammer hits count, also
+// (::NWM.Hammer.FollowThroughArmorDamagePerCharge) grants a charge of Follow Through
+// (scripts/skills/actives/nwm_follow_through_skill.nut), the hammer strike this perk adds to every hammer.
+// Charges stack and last until the end of the battle; using Follow Through spends one. All hammer hits count, also
 // attacks of opportunity and Rebuke counterattacks.
 // The leftover below 120 carries over to the next hit (NWM_ChargeProgress), so a single big hit can grant
 // several charges at once.
@@ -13,8 +13,8 @@
 // character) with the number of charges.
 ::NWM.HooksMod.hook("scripts/skills/perks/perk_rf_deep_impact", function(q) {
 	q.m.NWM_ArmorDamageDealt <- 0;	// armor damage dealt this battle (kept for reference; not used by any number now)
-	q.m.NWM_Charges <- 0;			// Full Force charges
-	q.m.NWM_ChargeProgress <- 0;	// armor damage counted towards the next charge (0 to FullForceArmorDamagePerCharge - 1)
+	q.m.NWM_Charges <- 0;			// Follow Through charges
+	q.m.NWM_ChargeProgress <- 0;	// armor damage counted towards the next charge (0 to FollowThroughArmorDamagePerCharge - 1)
 	q.m.NWM_IsRefreshNeeded <- false;	// a charge was gained during the attack in progress (see onAnySkillExecuted)
 
 	q.create = @(__original) { function create()
@@ -46,20 +46,21 @@
 				id = 20,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive(this.m.NWM_Charges) + " [$ $|Skill+nwm_full_force_skill] " + (this.m.NWM_Charges == 1 ? "charge" : "charges"))
+				text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive(this.m.NWM_Charges) + " [$ $|Skill+nwm_follow_through_skill] " + (this.m.NWM_Charges == 1 ? "charge" : "charges"))
 			});
 		}
 		return ret;
 	}}.getTooltip;
 
-	// ---- Full Force on every hammer. Replaces Reforged's Deep Impact, which added the Deep Impact attack here.
+	// ---- Follow Through on every hammer. Replaces Reforged's Deep Impact, which added the Deep Impact attack here.
 	q.onEquip = @() { function onEquip( _item )
 	{
 		if (!::NWM.Hammer.isHammer(_item))
 			return;
 
-		_item.addSkill(::Reforged.new("scripts/skills/actives/nwm_full_force_skill", function(o) {
+		_item.addSkill(::Reforged.new("scripts/skills/actives/nwm_follow_through_skill", function(o) {
 			o.m.DirectDamageMult = _item.m.DirectDamageMult;
+			o.m.ActionPointCost = ::NWM.Hammer.getFollowThroughAPCost(_item);	// set before it is added, so it is the base cost
 		}));
 	}}.onEquip;
 
@@ -70,7 +71,7 @@
 			this.onEquip(weapon);
 	}}.onAdded;
 
-	// Removes Full Force again when the perk is removed (e.g. perk refund), like Reforged did for its Deep Impact attack
+	// Removes Follow Through again when the perk is removed (e.g. perk refund), like Reforged did for its Deep Impact attack
 	q.onRemoved = @() { function onRemoved()
 	{
 		local weapon = this.getContainer().getActor().getMainhandItem();
@@ -79,7 +80,7 @@
 
 		foreach (s in weapon.getSkills())
 		{
-			if (s.getID() == "actives.nwm_full_force")
+			if (s.getID() == "actives.nwm_follow_through")
 			{
 				weapon.removeSkill(s);
 				break;
@@ -99,9 +100,9 @@
 		this.m.NWM_ChargeProgress += armorDamage;
 
 		local gained = 0;
-		while (this.m.NWM_ChargeProgress >= ::NWM.Hammer.FullForceArmorDamagePerCharge)
+		while (this.m.NWM_ChargeProgress >= ::NWM.Hammer.FollowThroughArmorDamagePerCharge)
 		{
-			this.m.NWM_ChargeProgress -= ::NWM.Hammer.FullForceArmorDamagePerCharge;
+			this.m.NWM_ChargeProgress -= ::NWM.Hammer.FollowThroughArmorDamagePerCharge;
 			gained++;
 		}
 		if (gained == 0)
@@ -117,7 +118,7 @@
 		if (actor.isPlacedOnMap())
 			this.spawnIcon("nwm_ironbreaker", actor.getTile());
 		if (!actor.isHiddenToPlayer())
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " breaks through: Full Force " + ::MSU.Text.colorPositive("x" + this.m.NWM_Charges));
+			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " breaks through: Follow Through " + ::MSU.Text.colorPositive("x" + this.m.NWM_Charges));
 	}}.onTargetHit;
 
 	// Refreshes the skill bar and the status effect row once the attack that gained a charge is over
@@ -133,7 +134,7 @@
 			actor.getSkills().update();
 	}}.onAnySkillExecuted;
 
-	// ---- Used by Full Force
+	// ---- Used by Follow Through
 
 	q.NWM_spendCharge <- function()
 	{

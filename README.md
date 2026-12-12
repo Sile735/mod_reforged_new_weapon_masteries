@@ -23,7 +23,7 @@ Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus De
 | Tier | Perk | Core | One-handed | Two-handed |
 |---|---|---|---|---|
 | 2 | **Concussive Strikes** | Head hits **Daze** for 1 turn | Bash and Knock Out cost **1 AP less** against **Controlled** targets, and hits on them refund **25%** of the skill's Fatigue cost | When **Strike Down / Knock Over** stuns, **1 random adjacent enemy is Dazed** for 1 turn |
-| 4 | **Mace Mastery** | 25% less Fatigue, Bear Down, **100% stun** with Knock Out / Knock Over / Strike Down, no Polemace adjacency penalty | After you stun, **+10 Melee Defense** until your next turn | – |
+| 4 | **Mace Mastery** | 25% less Fatigue, Bear Down, **100% stun** with Knock Out / Knock Over / Strike Down, no Polemace adjacency penalty | After you stun, **+10 Melee Defense** until your next turn | Hits always **Daze** the target for 1 turn |
 | 7 | **Bone Breaker** | Every hit adds **Crushed** for the whole battle, also on stun-immune enemies | Up to **5** Crushed stacks, and every hit also adds **Winded** (up to 5) | Up to **3** Crushed stacks; a **hit to the head applies all 3** at once. Attacks on **Controlled** targets ignore **+15%** more armor |
 
 ### What changed compared to Reforged
@@ -31,7 +31,7 @@ Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus De
 | Perk | Reforged | This mod |
 |---|---|---|
 | **Concussive Strikes** | Head hits stun (2H), or daze (1H) and stun an already dazed target | Head hits daze for everyone; separate 1H tempo and 2H shockwave riders |
-| **Mace Mastery** | 25% less Fatigue, Bear Down, 100% stun, no Polemace penalty | Same core, plus the 1H Melee Defense rider |
+| **Mace Mastery** | 25% less Fatigue, Bear Down, 100% stun, no Polemace penalty | Same core, plus the 1H Melee Defense and 2H Daze riders |
 | **Bone Breaker** | Chance (1H 50%, 2H 100%) to inflict an injury on stunned, netted, webbed, rooted or sleeping targets | No injury mechanic; Crushed and Winded stacks instead, 2H armor ignore against Controlled targets |
 
 ### New status effects
@@ -60,28 +60,23 @@ Both show a small icon above the character's HP bar, and the icon flashes each t
 ## Hammer
 
 The hammer breaks heavy armor. Every hit plants your feet, the armor skills plant them twice as deep, and the armor
-you crush loads up **Full Force**, a finisher that takes everything you have left.
+you crush loads up **Follow Through**, quick extra blows.
 
 | Tier | Perk | Effect |
 |---|---|---|
 | 3 | **Rattle** | Hammer hits apply **Rattled** (−3 Reach), **up to 2 stacks**, until the end of the target's next turn. Each hammer attack that hits, including attacks of opportunity and **Rebuke** counterattacks, grants **Steadfast** (−5% damage taken per stack, up to **6** stacks, **each stack lasting 2 turns** on its own). **Destroy Armor** and **Demolish Armor** grant **2** stacks instead of 1. |
 | 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Shatter +5%** chance to hit; no Polehammer adjacency penalty, and 2-tile hammer skills that cost 6 AP cost **5** ([Reach masteries](#reach-masteries)). **Two-handed:** gain **Pummel** |
-| 6 | **Ironbreaker** (replaces Deep Impact) | Counts the armor damage you deal with hammers during the battle, also with attacks of opportunity and **Rebuke** counterattacks. Every **120** of it grants a charge of **Full Force**; the rest carries over to the next hit, and one big hit can grant several. Each new charge rings out with a bell. Charges stack and last until the end of the battle. |
+| 6 | **Ironbreaker** (replaces Deep Impact) | Counts the armor damage you deal with hammers during the battle, also with attacks of opportunity and **Rebuke** counterattacks. Every **120** of it grants a charge of **Follow Through**; the rest carries over to the next hit, and one big hit can grant several. Each new charge rings out with a bell. Charges stack and last until the end of the battle. |
 
-### Full Force (new skill, Ironbreaker)
+### Follow Through (new skill, Ironbreaker)
 
 | AP | Fatigue | Range | Effect |
 |---|---|---|---|
-| 3 + **all remaining** | 20 | the hammer's (2 for the Polehammer and Halberd) | **(weapon damage + bonus) × (1 + 8% per extra AP spent)**. Bonus: **15** one-handed, **20** Polehammer and Halberd, **30** other two-handed hammers. Always **Staggers** on a hit. If the target's **shield** stops it, it still Staggers and **knocks them back** one tile. Needs and spends one charge. |
+| **1** one-handed, **3** two-handed | 5 | the hammer's (2 for the Polehammer and Halberd) | A regular hit with the hammer: its normal damage, armor damage and armor ignore. If the target's **shield** stops it, it still **Staggers** and **knocks them back** one tile. Needs and spends one charge. |
 
-Full Force costs 3 AP with any hammer and then spends all AP you have left on your turn; each one above the 3 adds 8%
-damage (e.g. 9 AP: 3 + 6 extra, ×1.48). The bonus is added to the damage roll, so it goes through the same multipliers as the
-weapon's damage (armor damage, head hits, ...). "Stopped by the shield" is the same miss that plays the game's
-shield-block animation.
-It lands with a heavy slam, a burst of dust and a camera quake that grow with the AP spent.
-Full Force's own hits count towards the next charge. Its tooltip shows the damage for your current AP, the charges and
-the progress to the next one; hovering a target previews all AP spent. While you have charges, Ironbreaker shows in the
-effect row with the count.
+Follow Through's own hits count as hammer hits like any other: they grant Steadfast, apply Rattled and count towards the
+next charge. Its tooltip shows the charges and the progress to the next one. While you have charges, Ironbreaker shows
+in the effect row with the count.
 
 ### What changed compared to Reforged
 
@@ -89,7 +84,7 @@ effect row with the count.
 |---|---|---|
 | **Rattle** | Hits apply Rattled (−3 Reach) until the end of the target's turn | Rattled stacks twice; new Steadfast self-buff |
 | **Hammer Mastery** | Shatter +5%, Pummel for two-handed hammers | Kept; the 6 AP 2-tile hammer skills (Demolish Armor) cost 5 |
-| **Deep Impact → Ironbreaker** | An extra Deep Impact attack that weakens the target | Hammer armor damage charges Full Force, an all-AP strike that always Staggers and smashes through shields |
+| **Deep Impact → Ironbreaker** | An extra Deep Impact attack that weakens the target | Hammer armor damage charges Follow Through, a cheap extra hammer hit (1 AP one-handed, 3 AP two-handed, 5 Fatigue) that still smashes through shields |
 
 ### New status effect
 
@@ -306,13 +301,13 @@ Disarmed and Distracted targets now count as well.
   and above their head, with a tooltip line about the bonus. It flashes when the stun lands, and the combat log says so.
 - **AP preview:** hovering a Controlled enemy with Bash or Knock Out shows the discounted AP cost. With only enough AP
   for the discounted cost, you can still select the skill, and only Controlled enemies are valid targets.
-- **Ironbreaker:** while you have Full Force charges, the perk icon shows in the effect row and above the character's
+- **Ironbreaker:** while you have Follow Through charges, the perk icon shows in the effect row and above the character's
   head, with the number of charges. It flashes when a charge is gained, and the combat log says so.
 - **Steadfast:** shown in the effect row and above the HP bar, flashes when a stack is added.
 - **Swift Stabs:** while the discount is on, the perk shows in the effect row, naming the enemy it applies to.
   Hovering that enemy with a dagger attack shows the discounted AP cost; the skill bar keeps the normal cost.
 - **Between the Ribs:** hovering a target with Puncture shows the reduced Fatigue cost.
-- **Full Force charge sound:** an impact with a ringing bell whenever Ironbreaker grants a charge.
+- **Follow Through charge sound:** an impact with a ringing bell whenever Ironbreaker grants a charge.
 - **Tooltips:** all perk descriptions are rewritten; Controlled, Crushed, Winded, Steadfast and every listed effect can
   be hovered.
 
@@ -333,6 +328,10 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.20** – Follow Through, Mace Mastery
+- Ironbreaker: **Full Force is replaced by Follow Through**, a regular hammer hit for **1 AP** with one-handed hammers and **3 AP** with two-handed ones, **5 Fatigue**. Same charges as before (one per 120 hammer armor damage). Like Full Force, a blow stopped by a shield still Staggers and knocks the target back. No more bonus damage, all-AP spending or Stagger on a hit
+- Mace Mastery: the two-handed bonus is back: every hit **Dazes** the target for 1 turn
 
 **0.4.19** – Mace Mastery, Full Force cost
 - Mace Mastery: the two-handed bonus (hits always Daze) is removed. Cudgel already dazes on every hit, and Mace Mastery's stuns outlast a 1-turn daze, so it did next to nothing

@@ -60,19 +60,19 @@ local getDescriptions = function()
 			ID = "perk.rf_deep_impact",
 			Key = "RF_DeepImpact",
 			Description = ::UPD.getDescription({
-				Fluff = "Every plate you crack is a debt. Collect it in one blow.",
+				Fluff = "Every plate you crack leaves an opening. Take it.",
 				Requirement = "Hammer",
 				Effects = [
 					{
 						Type = ::UPD.EffectType.Passive,
 						Description = [
-							"Every " + ::MSU.Text.colorPositive(H.FullForceArmorDamagePerCharge) + " armor damage you deal with hammers grants a charge of Full Force. Charges stack and last until the end of the battle."
+							"Every " + ::MSU.Text.colorPositive(H.FollowThroughArmorDamagePerCharge) + " armor damage you deal with hammers grants a charge of Follow Through. Charges stack and last until the end of the battle."
 						]
 					},
 					{
 						Type = ::UPD.EffectType.Active,
 						Description = [
-							"Unlock [$ $|Skill+nwm_full_force_skill]: a strike for " + ::MSU.Text.colorNegative(H.FullForceAPCost) + " [Action Points|Concept.ActionPoints] and " + ::MSU.Text.colorNegative(H.FullForceFatigueCost) + " [Fatigue|Concept.Fatigue] that spends all your remaining [Action Points|Concept.ActionPoints]. Deals bonus damage, and " + pct(H.FullForceDamagePerExtraAP) + " more for each extra [Action Point|Concept.ActionPoints] spent. Always [staggers|Skill+staggered_effect] on a hit; if the target\'s shield stops it, it still staggers and knocks them back. Uses one charge."
+							"Unlock [$ $|Skill+nwm_follow_through_skill]: a regular hammer hit for " + ::MSU.Text.colorNegative(H.FollowThroughAPCostOneHanded) + " [Action Point|Concept.ActionPoints] with one-handed hammers or " + ::MSU.Text.colorNegative(H.FollowThroughAPCostTwoHanded) + " with two-handed ones, and " + ::MSU.Text.colorNegative(H.FollowThroughFatigueCost) + " [Fatigue|Concept.Fatigue]. If the target\'s shield stops it, it still [staggers|Skill+staggered_effect] and knocks them back. Uses one charge."
 						]
 					}
 				]
