@@ -16,7 +16,7 @@
 // =====================================================================================================
 
 ::NWM.Cleaver <- {
-	// A whip (Battle Whip and its named versions): gets Crack the Whip with Mauler
+	// A whip (Battle Whip and its named versions): gets Flog with Mauler
 	function isWhip( _item )
 	{
 		return !::MSU.isNull(_item) && _item.isItemType(::Const.Items.ItemType.Weapon) && _item.getID().find("whip") != null;
@@ -26,7 +26,13 @@
 	// ---- Numbers (all tunable here)
 	MaulerBleedStacks = 2,			// extra Bleeding stacks per cleaver hit
 	MaulerInjuryThresholds = [6, 9, 12],	// Bleeding stacks for the 1st, 2nd and 3rd Mauler injury
-	CrackTheWhipBleedStacks = 1,		// Bleeding stacks from Crack the Whip (Mauler, whips) on your own brother
+	// Flog (Mauler, whips): lash one of your own brothers
+	FlogAPCost = 4,
+	FlogFatigueCost = 10,
+	FlogMaxRange = 3,
+	FlogDamageMin = 1,				// damage that ignores armor
+	FlogDamageMax = 3,
+	FlogBleedStacks = 3,			// Bleeding stacks (no minimum damage needed)
 
 	SeveredCollarbonePerStack = 0.02,	// Severed Collarbone: -2% Melee Skill and Melee Defense per Bleeding stack (-20% at 10)
 	// All Mauler injuries scale with the character's Bleeding stacks (the values here are per stack; x10 = the value

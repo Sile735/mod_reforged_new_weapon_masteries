@@ -7,7 +7,7 @@
 // Cleave adds it after the hit) must be counted too. Targets hit by this attack are collected in onTargetHit.
 // MSU also reports free attacks (attacks of opportunity) through onAnySkillExecuted, so they count as well.
 //
-// Whips also get Crack the Whip (scripts/skills/actives/nwm_crack_the_whip_skill.nut) while the character has Mauler.
+// Whips also get Flog (scripts/skills/actives/nwm_flog_skill.nut) while the character has Mauler.
 ::NWM.HooksMod.hook("scripts/skills/perks/perk_rf_mauler", function(q) {
 	q.m.NWM_HitTargets <- [];
 
@@ -47,7 +47,7 @@
 		}
 	}}.onAnySkillExecuted;
 
-	// ---- Crack the Whip on whips
+	// ---- Flog on whips
 	q.onEquip = @(__original) { function onEquip( _item )
 	{
 		__original(_item);
@@ -55,10 +55,10 @@
 			return;
 		foreach (s in _item.getSkills())
 		{
-			if (s.getID() == "actives.nwm_crack_the_whip")
+			if (s.getID() == "actives.nwm_flog")
 				return;
 		}
-		_item.addSkill(::new("scripts/skills/actives/nwm_crack_the_whip_skill"));
+		_item.addSkill(::new("scripts/skills/actives/nwm_flog_skill"));
 	}}.onEquip;
 
 	q.onAdded = @(__original) { function onAdded()
@@ -77,7 +77,7 @@
 			return;
 		foreach (s in weapon.getSkills())
 		{
-			if (s.getID() == "actives.nwm_crack_the_whip")
+			if (s.getID() == "actives.nwm_flog")
 			{
 				weapon.removeSkill(s);
 				break;
