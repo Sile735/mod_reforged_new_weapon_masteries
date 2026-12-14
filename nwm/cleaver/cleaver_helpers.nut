@@ -33,6 +33,7 @@
 	FlogDamageMin = 1,				// damage that ignores armor
 	FlogDamageMax = 3,
 	FlogBleedStacks = 3,			// Bleeding stacks (no minimum damage needed)
+	FlogMoraleResolveMult = 0.75,	// rally check to Steady gets this share of the user's Resolve as a bonus
 
 	SeveredCollarbonePerStack = 0.02,	// Severed Collarbone: -2% Melee Skill and Melee Defense per Bleeding stack (-20% at 10)
 	// All Mauler injuries scale with the character's Bleeding stacks (the values here are per stack; x10 = the value

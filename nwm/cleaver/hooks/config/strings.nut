@@ -60,7 +60,7 @@ local getDescriptions = function()
 				{
 					Type = ::UPD.EffectType.Active,
 					Description = [
-						"Whips gain [$ $|Skill+nwm_flog_skill]: lash one of your brothers for " + ::MSU.Text.colorDamage(C.FlogDamageMin) + " - " + ::MSU.Text.colorDamage(C.FlogDamageMax) + " damage that ignores armor and " + ::MSU.Text.colorNegative(C.FlogBleedStacks) + " stacks of [$ $|Skill+bleeding_effect], and reset their [morale|Concept.Morale] to Steady if it is lower."
+						"Whips gain [$ $|Skill+nwm_flog_skill]: lash one of your brothers for " + ::MSU.Text.colorDamage(C.FlogDamageMin) + " - " + ::MSU.Text.colorDamage(C.FlogDamageMax) + " damage that ignores armor and " + ::MSU.Text.colorNegative(C.FlogBleedStacks) + " stacks of [$ $|Skill+bleeding_effect], and give them a [morale check|Concept.Morale] to rise to Steady with " + ::MSU.Text.colorPositive(::Math.round(C.FlogMoraleResolveMult * 100) + "%") + " of your [Resolve|Concept.Bravery] as a bonus."
 					]
 				}]
 			})

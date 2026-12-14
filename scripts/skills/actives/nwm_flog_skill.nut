@@ -1,7 +1,8 @@
 // Flog - granted by Mauler (nwm/cleaver/hooks/skills/perks/perk_rf_mauler.nut) to every whip.
 //
 // Lash one of your own brothers: FlogDamageMin-Max damage that ignores armor, FlogBleedStacks stacks of Bleeding
-// (unless immune; no minimum damage needed), and morale back to Steady if it is lower.
+// (unless immune; no minimum damage needed), and a positive morale check straight to Steady
+// with FlogMoraleResolveMult of the user's Resolve as a bonus.
 // Its own skill (not the Manhunters' Crack the Whip), so it can be tuned on its own: all numbers in ::NWM.Cleaver.
 // Borrows the vanilla Crack the Whip icon and sounds.
 this.nwm_flog_skill <- ::inherit("scripts/skills/skill", {
@@ -56,10 +57,15 @@ this.nwm_flog_skill <- ::inherit("scripts/skills/skill", {
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Reforged.Mod.Tooltips.parseString("Resets the target\'s [morale|Concept.Morale] to Steady if it is lower")
+				text = ::Reforged.Mod.Tooltips.parseString("If the target\'s [morale|Concept.Morale] is below Steady, it gets a [morale check|Concept.Morale] to rise to Steady with " + ::MSU.Text.colorPositive("+" + this.getMoraleBonus()) + " bonus (" + ::Math.round(C.FlogMoraleResolveMult * 100) + "% of your [Resolve|Concept.Bravery])")
 			}
 		]);
 		return ret;
+	}
+
+	function getMoraleBonus()
+	{
+		return ::Math.floor(this.getContainer().getActor().getBravery() * ::NWM.Cleaver.FlogMoraleResolveMult);
 	}
 
 	// Your own brothers only
@@ -98,8 +104,9 @@ this.nwm_flog_skill <- ::inherit("scripts/skills/skill", {
 			}
 		}
 
-		if (t.isAlive() && t.getMoraleState() < ::Const.MoraleState.Steady)
-			t.setMoraleState(::Const.MoraleState.Steady);
+		// Positive morale check straight to Steady (from any lower state, Fleeing included)
+		if (t.isAlive() && !t.isDying() && t.getMoraleState() < ::Const.MoraleState.Steady)
+			t.checkMorale(::Const.MoraleState.Steady - t.getMoraleState(), this.getMoraleBonus(), ::Const.MoraleCheckType.Default, "active_214");
 
 		return true;
 	}
