@@ -56,6 +56,12 @@ local getDescriptions = function()
 						"Attacks from cleavers apply " + ::MSU.Text.colorNegative(C.MaulerBleedStacks) + " additional stacks of [$ $|Skill+bleeding_effect] on the target.",
 						"Hack the wounds open: when your cleaver hit leaves the target at " + steps + " or more stacks of [$ $|Skill+bleeding_effect], it suffers a gruesome [injury|Concept.InjuryTemporary] it does not have yet, at random: " + getInjuryList() + ". These [injuries|Concept.InjuryTemporary] can only be inflicted by Mauler."
 					]
+				},
+				{
+					Type = ::UPD.EffectType.Active,
+					Description = [
+						"Whips gain [$ $|Skill+nwm_crack_the_whip_skill]: lash one of your brothers for " + ::MSU.Text.colorDamage(1) + " - " + ::MSU.Text.colorDamage(3) + " damage that ignores armor and " + ::MSU.Text.colorNegative(C.CrackTheWhipBleedStacks) + " [$ $|Skill+bleeding_effect], and reset their [morale|Concept.Morale] to Steady if it is lower."
+					]
 				}]
 			})
 		}

@@ -175,7 +175,7 @@ that nothing else in the game inflicts.
 |---|---|---|
 | 2 | **Sanguinary** | Unchanged: the first 2 fatalities during your turn restore **3 AP** each |
 | 4 | **Cleaver Mastery** | Unchanged except: cleaver hits **no longer apply an extra Bleeding stack**. Still 25% less Fatigue, Bloodlust, half Disarm penalty, Gouge injury threshold, no Voulge adjacency penalty |
-| 6 | **Mauler** | Cleaver hits apply **2 extra Bleeding stacks** (Reforged: 1). When your cleaver hit leaves the target at **6**, **9** or **12+** Bleeding stacks, it suffers a random **Mauler injury** it does not have yet. Replaces Reforged's 33% injury chance at 3+ stacks |
+| 6 | **Mauler** | Cleaver hits apply **2 extra Bleeding stacks** (Reforged: 1). When your cleaver hit leaves the target at **6**, **9** or **12+** Bleeding stacks, it suffers a random **Mauler injury** it does not have yet. Replaces Reforged's 33% injury chance at 3+ stacks. **Whips** gain **Crack the Whip** (the Manhunters' skill, on any of your brothers): 1–3 damage that ignores armor, **1 Bleeding**, and morale back to **Steady** if lower. 4 AP, 10 Fatigue, 1–3 tiles |
 
 Bleeding stacks only land on hits that deal at least 6 damage to Hitpoints.
 
@@ -330,6 +330,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.25** – Crack the Whip
+- Mauler: whips gain **Crack the Whip**, the Manhunters' skill, usable on any of your brothers: 1–3 damage that ignores armor, 1 Bleeding, and morale back to Steady if lower (4 AP, 10 Fatigue, 1–3 tiles)
 
 **0.4.24** – Follow Through
 - Follow Through now strikes exactly like the hammer's main attack: **Hammer**, **Smite** (+20 damage and Stagger on a hit), **Batter** or **Sunder** (Halberd, +20 damage). Same damage, armor ignore, hit modifiers, injuries and sounds; only the cost stays 1 / 3 AP and 5 Fatigue
