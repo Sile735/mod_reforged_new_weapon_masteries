@@ -286,6 +286,10 @@ This is Reforged's Bear Down list plus Disarmed and Distracted. The same list is
 
 The **Cheap Trick** skill builds **5 Fatigue** (Reforged: 10). Still costs 0 AP.
 
+## Hook
+
+**Hook** (Billhook, Hooked Blade) can also pull an **ally** 2 tiles away. The ally is always hooked (no hit roll), lands next to you and is **Staggered**, but never takes damage, not even from a drop.
+
 ---
 
 ## Executioner
@@ -331,7 +335,8 @@ Safe to add to or remove from an existing savegame.
 
 ## Changelog
 
-**0.4.25** – Flog
+**0.4.25** – Flog, Hook on allies
+- Hook (Billhook, Hooked Blade) can also pull an ally: always hooked, Staggered, never damaged
 - Mauler: whips gain **Flog**: lash one of your own brothers for 1–3 damage that ignores armor and 3 Bleeding stacks (they never cause a morale check), and a morale check to rise to Steady with 75% of your Resolve as a bonus (4 AP, 10 Fatigue, 1–3 tiles)
 
 **0.4.24** – Follow Through
