@@ -1,7 +1,7 @@
 // Flog - granted by Mauler (nwm/cleaver/hooks/skills/perks/perk_rf_mauler.nut) to every whip.
 //
 // Lash one of your own brothers: FlogDamageMin-Max damage that ignores armor, FlogBleedStacks stacks of Bleeding
-// (unless immune; no minimum damage needed), and a positive morale check straight to Steady
+// (unless immune; no minimum damage needed; they never trigger Bleeding's negative morale check), and a positive morale check straight to Steady
 // with FlogMoraleResolveMult of the user's Resolve as a bonus.
 // Its own skill (not the Manhunters' Crack the Whip), so it can be tuned on its own: all numbers in ::NWM.Cleaver.
 // Borrows the vanilla Crack the Whip icon and sounds.
@@ -51,7 +51,7 @@ this.nwm_flog_skill <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Reforged.Mod.Tooltips.parseString("Inflicts " + ::MSU.Text.colorNegative(C.FlogBleedStacks) + " " + (C.FlogBleedStacks == 1 ? "stack" : "stacks") + " of [$ $|Skill+bleeding_effect]")
+				text = ::Reforged.Mod.Tooltips.parseString("Inflicts " + ::MSU.Text.colorNegative(C.FlogBleedStacks) + " " + (C.FlogBleedStacks == 1 ? "stack" : "stacks") + " of [$ $|Skill+bleeding_effect], which never cause a [morale check|Concept.Morale]")
 			},
 			{
 				id = 8,
@@ -79,6 +79,41 @@ this.nwm_flog_skill <- ::inherit("scripts/skills/skill", {
 		return ::isKindOf(target, "player") && target.getFaction() == user.getFaction() && target.getID() != user.getID();
 	}
 
+	// Adds the Bleeding stacks without triggering Reforged's "3+ stacks in one turn" negative morale check,
+	// and without counting them toward that check for later bleeds this turn.
+	function addBleeding( _target, _stacks )
+	{
+		local skills = _target.getSkills();
+		local bleed = skills.getSkillByID("effects.bleeding");
+		local prevStacksThisTurn = 0;
+
+		if (bleed == null)
+		{
+			skills.add(::new("scripts/skills/effects/bleeding_effect"));
+			bleed = skills.getSkillByID("effects.bleeding");
+			_stacks--;
+		}
+		else if ("StacksThisTurn" in bleed.m)
+		{
+			prevStacksThisTurn = bleed.m.StacksThisTurn;
+		}
+
+		if (bleed == null || !("StacksForMoraleCheck" in bleed.m))
+		{
+			// No Reforged stack tracking: nothing to guard
+			for (local i = 0; i < _stacks && _target.isAlive(); i++)
+				skills.add(::new("scripts/skills/effects/bleeding_effect"));
+			return;
+		}
+
+		local threshold = bleed.m.StacksForMoraleCheck;
+		bleed.m.StacksForMoraleCheck = 100000;
+		for (local i = 0; i < _stacks && _target.isAlive(); i++)
+			skills.add(::new("scripts/skills/effects/bleeding_effect"));
+		bleed.m.StacksForMoraleCheck = threshold;
+		bleed.m.StacksThisTurn = prevStacksThisTurn;
+	}
+
 	function onUse( _user, _targetTile )
 	{
 		local C = ::NWM.Cleaver;
@@ -95,14 +130,7 @@ this.nwm_flog_skill <- ::inherit("scripts/skills/skill", {
 			return true;
 
 		if (!t.getCurrentProperties().IsImmuneToBleeding)
-		{
-			for (local i = 0; i < C.FlogBleedStacks; i++)
-			{
-				if (!t.isAlive())
-					break;
-				t.getSkills().add(::new("scripts/skills/effects/bleeding_effect"));
-			}
-		}
+			this.addBleeding(t, C.FlogBleedStacks);
 
 		// Positive morale check straight to Steady (from any lower state, Fleeing included)
 		if (t.isAlive() && !t.isDying() && t.getMoraleState() < ::Const.MoraleState.Steady)
