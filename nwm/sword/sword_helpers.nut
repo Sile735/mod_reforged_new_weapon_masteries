@@ -33,6 +33,21 @@
 	// _leavingItem: an item that is being unequipped right now (still in its slot while this runs).
 	// _allowAdd: false during skill updates. Unequipping updates the skills once while the weapon is still in its
 	// slot, so adding there would bring Fencer back right after the unequip removed it.
+	function isGrantedFencer( _skill )
+	{
+		return "NWM_IsGranted" in _skill.m && _skill.m.NWM_IsGranted;
+	}
+
+	// Stack Based Skills replaces removeSelf with a version that only takes away a saved copy of the perk, so the
+	// unsaved granted Fencer would never leave; remove it as the unsaved copy it is.
+	function removeGrantedFencer( _skill )
+	{
+		if ("removeSelfByStack" in _skill)
+			_skill.removeSelfByStack(false);
+		else
+			_skill.removeSelf();
+	}
+
 	function syncGrantedFencer( _actor, _leavingItem = null, _allowAdd = true )
 	{
 		if (::MSU.isNull(_actor) || !_actor.isAlive())
@@ -44,8 +59,8 @@
 		local fencer = skills.getSkillByID("perk.rf_fencer");
 		if (fencer != null)
 		{
-			if (!wieldsFencing && "NWM_IsGranted" in fencer.m && fencer.m.NWM_IsGranted)
-				fencer.removeSelf();
+			if (!wieldsFencing && this.isGrantedFencer(fencer))
+				this.removeGrantedFencer(fencer);
 			return;
 		}
 

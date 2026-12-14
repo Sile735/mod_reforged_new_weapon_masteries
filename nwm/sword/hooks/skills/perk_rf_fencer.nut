@@ -44,8 +44,8 @@
 	{
 		__original();
 		local fencer = this.getContainer().getSkillByID("perk.rf_fencer");
-		if (fencer != null && "NWM_IsGranted" in fencer.m && fencer.m.NWM_IsGranted)
-			fencer.removeSelf();
+		if (fencer != null && ::NWM.Sword.isGrantedFencer(fencer))
+			::NWM.Sword.removeGrantedFencer(fencer);
 	}}.onRemoved;
 
 	q.onEquip <- function( _item )
