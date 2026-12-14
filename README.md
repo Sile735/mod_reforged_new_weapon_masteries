@@ -243,6 +243,37 @@ Two fencing swords get new names:
 
 The **Rapier** (and the Named Rapier) has **Reach 5**, up from 4, the same as the Épée.
 
+### Fencing sword attacks
+
+Fencing swords hit as surely as they cut deep. On the Rapier, the Épée and their named versions:
+
+| | Reforged | Now |
+|---|---|---|
+| **Sword Thrust**, **Lunge** chance to hit | −20% | **+10%** |
+| **Sword Thrust**, **Lunge**, **Riposte** Fatigue | – | **20% less** |
+
+Enemies with fencing swords attack at +0%, as before.
+
+### Fencer
+
+Fencer is no longer a perk you roll or pick. It sits in the **Sword** group at **tier 7**, next to En Garde, and is
+always greyed out. **Sword Mastery** grants it while you hold a fencing sword, and the tree lights it up.
+
+| | Fencer now |
+|---|---|
+| One-handed fencing sword | Sword Thrust, Riposte and Lunge cost **1 AP less** |
+| Two-handed fencing sword | Lunge reaches **1 tile further** |
+
+Its old Fatigue and hit chance bonuses are now part of the swords (above), and Passing Step no longer needs it.
+The Fencer special perk group is gone. Brothers who picked Fencer in an older save get the perk point back once.
+The Old Swordmaster keeps their own Fencer.
+
+### Passing Step
+
+Sword Mastery's **Passing Step** is unlocked by a successful sword attack against an **adjacent** enemy, with any
+damage type (Reforged: a cutting attack). Fencing swords, a Swordstaff's Prong used up close and the Ancient Sword's
+Stab now work too. **Lunge** opens it after landing its strike.
+
 ---
 
 ## Reach masteries
@@ -334,6 +365,11 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.26** – Fencing swords, Fencer, Passing Step
+- Fencing swords: Sword Thrust and Lunge +10% chance to hit (Reforged: −20%), Sword Thrust, Lunge and Riposte 20% less Fatigue
+- Fencer: granted by Sword Mastery while holding a fencing sword, shown greyed out in the Sword group (tier 7) and never picked; keeps −1 AP (Rapier) and +1 Lunge range (Épée). Its special perk group is gone; older picks are refunded
+- Passing Step: unlocked by a successful sword attack against an adjacent enemy, any damage type; works after Lunge
 
 **0.4.25** – Flog, Hook on allies
 - Hook (Billhook, Hooked Blade) can also pull an ally: always hooked, Staggered, never damaged
