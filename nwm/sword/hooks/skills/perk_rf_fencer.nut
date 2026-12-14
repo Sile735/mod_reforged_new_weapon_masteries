@@ -63,10 +63,10 @@
 		::NWM.Sword.syncGrantedFencer(this.getContainer().getActor());
 	}
 
-	// Safety net, e.g. after loading a save before the items are equipped again: checked on every update
+	// Safety net: every update removes a granted Fencer that no longer applies (never adds one, see syncGrantedFencer)
 	q.onUpdate = @(__original) { function onUpdate( _properties )
 	{
 		__original(_properties);
-		::NWM.Sword.syncGrantedFencer(this.getContainer().getActor());
+		::NWM.Sword.syncGrantedFencer(this.getContainer().getActor(), null, false);
 	}}.onUpdate;
 });

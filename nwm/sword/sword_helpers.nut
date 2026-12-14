@@ -31,7 +31,9 @@
 
 	// Adds or removes the Fencer that Sword Mastery grants, depending on the weapon in hand.
 	// _leavingItem: an item that is being unequipped right now (still in its slot while this runs).
-	function syncGrantedFencer( _actor, _leavingItem = null )
+	// _allowAdd: false during skill updates. Unequipping updates the skills once while the weapon is still in its
+	// slot, so adding there would bring Fencer back right after the unequip removed it.
+	function syncGrantedFencer( _actor, _leavingItem = null, _allowAdd = true )
 	{
 		if (::MSU.isNull(_actor) || !_actor.isAlive())
 			return;
@@ -47,7 +49,7 @@
 			return;
 		}
 
-		if (wieldsFencing)
+		if (wieldsFencing && _allowAdd)
 		{
 			local granted = ::new("scripts/skills/perks/perk_rf_fencer");
 			granted.m.NWM_IsGranted <- true;

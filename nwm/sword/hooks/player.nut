@@ -14,13 +14,15 @@
 		__original(_in);
 
 		local fencer = this.getSkills().getSkillByID("perk.rf_fencer");
-		if (fencer == null || !fencer.isRefundable())
-			return;
+		if (fencer != null && fencer.isRefundable())
+		{
+			fencer.removeSelf();
+			this.m.PerkPoints++;
+			this.m.PerkPointsSpent = ::Math.max(0, this.m.PerkPointsSpent - 1);
+			this.resetPerkTier();
+			this.getSkills().collectGarbage(false);
+		}
 
-		fencer.removeSelf();
-		this.m.PerkPoints++;
-		this.m.PerkPointsSpent = ::Math.max(0, this.m.PerkPointsSpent - 1);
-		this.resetPerkTier();
-		this.getSkills().collectGarbage(false);
+		::NWM.Sword.syncGrantedFencer(this);	// items and skills are both loaded now
 	}}.onDeserialize;
 });
