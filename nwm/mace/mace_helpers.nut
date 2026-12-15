@@ -3,7 +3,7 @@
 // =====================================================================================================
 // Design: every perk has a shared core plus a one-handed rider (tempo) and a two-handed rider (impact).
 //
-//  T2 Concussive Strikes - control:  head hits daze, or stun controlled targets.
+//  T2 Concussive Strikes - control:  head hits stun controlled targets.
 //                                    1H: attacks on controlled targets cost 1 AP less (see "AP discount" below),
 //                                        and hits on them refund 25% of the skill's Fatigue cost.
 //                                    2H: stuns from Strike Down / Knock Over and kills on adjacent enemies daze
@@ -22,8 +22,7 @@
 	// ---- Numbers (all tunable here)
 	MasteryGuardMeleeDefense = 10,		// 1H: Melee Defense until your next turn after stunning
 	MasteryDazeTurns = 1,				// 2H: every hit dazes the target for this many turns
-	ConcussiveDazeTurns = 1,			// head hits daze for this many turns
-	ConcussiveStunTurns = 1,			// head hits on a controlled target stun for this many turns instead
+	ConcussiveStunTurns = 1,			// head hits on a controlled target stun for this many turns
 	ConcussiveControlledAPDiscount = 1,	// 1H: Bash / Knock Out cost this much less against a controlled target
 	ConcussiveControlledFatigueRefund = 0.25,	// 1H: share of the skill's Fatigue cost refunded on a hit against one
 	ConcussiveShockwaveDazeTurns = 1,	// 2H: dazes 1 random adjacent enemy when stunning or killing in melee range
