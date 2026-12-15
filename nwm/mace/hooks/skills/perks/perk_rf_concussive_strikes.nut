@@ -6,7 +6,7 @@
 //              and hits against controlled targets refund 25% of the skill's Fatigue cost.
 //              "Controlled" is checked before the hit, so this hit's own daze does not count.
 //  Two-handed: stunning with Strike Down / Knock Over dazes 1 random adjacent enemy (see ::NWM.Mace.onStun).
-//              Killing an enemy with a 1-tile mace attack (so not with the Polemace) dazes all enemies next to it.
+//              Killing an adjacent enemy does the same (Polemace included, but not from 2 tiles away).
 ::NWM.HooksMod.hook("scripts/skills/perks/perk_rf_concussive_strikes", function(q) {
 	q.m.NWM_TargetWasControlled <- false;	// set right before each hit
 	q.m.NWM_GuaranteedStunID <- null;		// target whose stun by the skill in use is guaranteed (::NWM.Mace.hookStunSkill)
@@ -53,21 +53,19 @@
 		}
 	}}.onTargetHit;
 
-	// Two-handed: a kill in melee range dazes every enemy next to the victim (who is still on its tile here)
+	// Two-handed: killing an adjacent enemy dazes 1 random enemy next to it (the victim is still on its tile here)
 	q.onTargetKilled = @(__original) { function onTargetKilled( _targetEntity, _skill )
 	{
 		__original(_targetEntity, _skill);
 
-		if (!::NWM.Mace.isMaceAttack(_skill) || !::NWM.Mace.isTwoHanded(_skill) || _skill.getMaxRange() != 1)
+		if (!::NWM.Mace.isMaceAttack(_skill) || !::NWM.Mace.isTwoHanded(_skill))
 			return;
 
 		local actor = this.getContainer().getActor();
-		if (_targetEntity.isAlliedWith(actor) || !_targetEntity.isPlacedOnMap())
+		if (_targetEntity.isAlliedWith(actor) || !_targetEntity.isPlacedOnMap() || !actor.isPlacedOnMap())
 			return;
 
-		foreach (enemy in ::NWM.Mace.getDazeTargets(actor, _targetEntity.getTile()))
-		{
-			::NWM.Mace.applyDaze(actor, enemy, ::NWM.Mace.ConcussiveKillDazeTurns);
-		}
+		if (actor.getTile().getDistanceTo(_targetEntity.getTile()) == 1)
+			::NWM.Mace.shockwave(actor, _targetEntity.getTile());
 	}}.onTargetKilled;
 });

@@ -24,8 +24,7 @@ local getDescriptions = function()
 					Description = [
 						"Hits to the head apply [$ $|Skill+dazed_effect] for " + ::MSU.Text.colorPositive(M.ConcussiveDazeTurns) + " [turn|Concept.Turn]. Against " + controlled + " targets, they always [stun|Skill+stunned_effect] instead.",
 						"One-handed: [$ $|Skill+bash] and [$ $|Skill+knock_out] cost " + ::MSU.Text.colorPositive(M.ConcussiveControlledAPDiscount) + " [Action Point|Concept.ActionPoints] less against " + controlled + " targets, and hits against them refund " + pct(::Math.round(M.ConcussiveControlledFatigueRefund * 100)) + " of the skill\'s [Fatigue|Concept.Fatigue] cost.",
-						"Two-handed: when [$ $|Skill+strike_down_skill] or [$ $|Skill+knock_over_skill] stuns a target, " + ::MSU.Text.colorPositive(1) + " random enemy adjacent to it is [Dazed|Skill+dazed_effect] for " + ::MSU.Text.colorPositive(M.ConcussiveShockwaveDazeTurns) + " [turn|Concept.Turn].",
-						"Two-handed: killing an enemy in melee range applies [$ $|Skill+dazed_effect] to all enemies adjacent to it for " + ::MSU.Text.colorPositive(M.ConcussiveKillDazeTurns) + " [turn|Concept.Turn]. Does not work with the Polemace."
+						"Two-handed: when [$ $|Skill+strike_down_skill] or [$ $|Skill+knock_over_skill] stuns a target, or when you kill an enemy in melee range, " + ::MSU.Text.colorPositive(1) + " random enemy adjacent to it is [Dazed|Skill+dazed_effect] for " + ::MSU.Text.colorPositive(M.ConcussiveShockwaveDazeTurns) + " [turn|Concept.Turn]."
 					]
 				}]
 			})

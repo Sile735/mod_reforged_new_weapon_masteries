@@ -22,7 +22,7 @@ Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus De
 
 | Tier | Perk | Core | One-handed | Two-handed |
 |---|---|---|---|---|
-| 2 | **Concussive Strikes** | Head hits **Daze** for 1 turn; against **Controlled** targets they always **stun** for 1 turn instead | Bash and Knock Out cost **1 AP less** against **Controlled** targets, and hits on them refund **25%** of the skill's Fatigue cost | When **Strike Down / Knock Over** stuns, **1 random adjacent enemy is Dazed** for 1 turn. **Killing** an enemy in melee range (not with the Polemace) **Dazes all enemies adjacent to it** for 1 turn |
+| 2 | **Concussive Strikes** | Head hits **Daze** for 1 turn; against **Controlled** targets they always **stun** for 1 turn instead | Bash and Knock Out cost **1 AP less** against **Controlled** targets, and hits on them refund **25%** of the skill's Fatigue cost | When **Strike Down / Knock Over** stuns, or when you **kill** an enemy in melee range (Polemace too, but not from 2 tiles), **1 random enemy adjacent to it is Dazed** for 1 turn |
 | 4 | **Mace Mastery** | 25% less Fatigue, Bear Down, **100% stun** with Knock Out / Knock Over / Strike Down | After you stun, **+10 Melee Defense** until your next turn | Hits always **Daze** the target for 1 turn |
 | 7 | **Bone Breaker** | Every hit adds **Crushed** for the whole battle, also on stun-immune enemies | Up to **5** Crushed stacks, and every hit also adds **Winded** (up to 5) | Up to **3** Crushed stacks; a **hit to the head applies all 3** at once. Attacks on **Controlled** targets ignore **+15%** more armor |
 
@@ -298,7 +298,8 @@ Poleflails are unaffected: their 2-tile skills already cost 5 AP.
 
 Attacking an **adjacent** target with a 2-tile weapon skill always has **−15% chance to hit**. In Reforged, each weapon
 mastery removes this penalty for its own weapons; here **no mastery does** (Polearm, Axe, Cleaver, Flail, Hammer, Mace,
-Spear). This also goes for enemies. Reforged's separate **Crowded** penalty is unchanged.
+Spear). This also goes for enemies. The one exception: **Spearwall** attacks never have it with
+**Spear Mastery**. Reforged's separate **Crowded** penalty is unchanged.
 
 ---
 
@@ -373,8 +374,8 @@ Safe to add to or remove from an existing savegame.
 ## Changelog
 
 **0.4.27** – Reach weapons up close, Concussive Strikes
-- Concussive Strikes: hits to the head of a Controlled target always stun it instead of dazing. Two-handed: killing an enemy in melee range dazes all enemies adjacent to it (not with the Polemace)
-- Weapon masteries no longer remove the −15% chance to hit adjacent targets with 2-tile weapon skills (Polearm, Axe, Cleaver, Flail, Hammer, Mace and Spear Mastery; enemies too). The AP discount of the reach masteries stays
+- Concussive Strikes: hits to the head of a Controlled target always stun it instead of dazing. Two-handed: killing an enemy in melee range also dazes 1 random enemy adjacent to it
+- Weapon masteries no longer remove the −15% chance to hit adjacent targets with 2-tile weapon skills (Polearm, Axe, Cleaver, Flail, Hammer, Mace and Spear Mastery; enemies too), except for Spearwall attacks with Spear Mastery. The AP discount of the reach masteries stays
 
 **0.4.26** – Fencing swords, Fencer, Passing Step
 - Fencing swords: Sword Thrust and Lunge +10% chance to hit (Reforged: −20%), Sword Thrust, Lunge and Riposte 20% less Fatigue

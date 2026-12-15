@@ -2,8 +2,16 @@
 // In vanilla and Reforged each weapon mastery removes this penalty for its own weapons (checked inside every skill with
 // the mastery's IsSpecializedIn... property). Here it is put back for exactly those characters; everyone else already
 // gets it from the skill itself, so it never applies twice. Applies to enemies with a mastery too.
+// Exception: Spearwall's attacks never get it with Spear Mastery.
 // Reforged's separate "Crowded" penalty (per adjacent enemy) is not touched.
 local Penalty = -15;	// same as the skills' own
+
+// Free attacks while Spearwall is up, i.e. outside the character's own turn (Spearwall ends when it starts). Reforged
+// waives "Crowded" under the same condition.
+local isSpearwallAttack = function( _actor )
+{
+	return _actor.getCurrentProperties().IsSpecializedInSpears && _actor.getSkills().hasSkill("effects.spearwall") && !::Tactical.TurnSequenceBar.isActiveEntity(_actor);
+}
 
 // _ignoresPenalty: whether the skill's own code skips the penalty for a character with these properties
 local hookReachSkill = function( _script, _ignoresPenalty )
@@ -17,7 +25,7 @@ local hookReachSkill = function( _script, _ignoresPenalty )
 				return;
 
 			local actor = this.getContainer().getActor();
-			if (!_ignoresPenalty(this, actor.getCurrentProperties()) || actor.getTile().getDistanceTo(_targetEntity.getTile()) != 1)
+			if (!_ignoresPenalty(this, actor.getCurrentProperties()) || actor.getTile().getDistanceTo(_targetEntity.getTile()) != 1 || isSpearwallAttack(actor))
 				return;
 
 			_properties.MeleeSkill += Penalty;

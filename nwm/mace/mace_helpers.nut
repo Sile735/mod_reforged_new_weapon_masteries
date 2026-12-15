@@ -6,8 +6,8 @@
 //  T2 Concussive Strikes - control:  head hits daze, or stun controlled targets.
 //                                    1H: attacks on controlled targets cost 1 AP less (see "AP discount" below),
 //                                        and hits on them refund 25% of the skill's Fatigue cost.
-//                                    2H: stuns from Strike Down / Knock Over daze 1 random adjacent enemy;
-//                                    1-tile kills daze all enemies next to the victim.
+//                                    2H: stuns from Strike Down / Knock Over and kills on adjacent enemies daze
+//                                    1 random enemy next to the target.
 //  T4 Mace Mastery       - focus:    vanilla/Reforged (25% less Fatigue, Bear Down, 100% stun).
 //                                    1H: +10 Melee Defense until your next turn after stunning.
 //                                    2H: hits always daze the target.
@@ -24,10 +24,9 @@
 	MasteryDazeTurns = 1,				// 2H: every hit dazes the target for this many turns
 	ConcussiveDazeTurns = 1,			// head hits daze for this many turns
 	ConcussiveStunTurns = 1,			// head hits on a controlled target stun for this many turns instead
-	ConcussiveKillDazeTurns = 1,		// 2H: a melee range kill dazes all enemies next to the victim
 	ConcussiveControlledAPDiscount = 1,	// 1H: Bash / Knock Out cost this much less against a controlled target
 	ConcussiveControlledFatigueRefund = 0.25,	// 1H: share of the skill's Fatigue cost refunded on a hit against one
-	ConcussiveShockwaveDazeTurns = 1,	// 2H: dazes 1 random adjacent enemy when stunning
+	ConcussiveShockwaveDazeTurns = 1,	// 2H: dazes 1 random adjacent enemy when stunning or killing in melee range
 	CrushedMaxStacks1H = 5,
 	CrushedMaxStacks2H = 3,
 	WindedMaxStacks = 5,				// 1H Bone Breaker
@@ -114,6 +113,14 @@
 		return ret;
 	}
 
+	// T2, two-handed: dazes 1 random enemy adjacent to _tile
+	function shockwave( _user, _tile )
+	{
+		local candidates = this.getDazeTargets(_user, _tile);
+		if (candidates.len() != 0)
+			this.applyDaze(_user, ::MSU.Array.rand(candidates), this.ConcussiveShockwaveDazeTurns);
+	}
+
 	// Adds stacks of a battle-long stacking effect (Crushed / Winded) to _target
 	function addStacks( _target, _script, _id, _stacks, _maxStacks )
 	{
@@ -145,9 +152,7 @@
 		// Only enemies that can actually be dazed are candidates (not immune, not already dazed).
 		if (twoHanded && _user.getSkills().hasSkill("perk.rf_concussive_strikes") && _target.isPlacedOnMap())
 		{
-			local candidates = this.getDazeTargets(_user, _target.getTile());
-			if (candidates.len() != 0)
-				this.applyDaze(_user, ::MSU.Array.rand(candidates), this.ConcussiveShockwaveDazeTurns);
+			this.shockwave(_user, _target.getTile());
 		}
 
 		if (!twoHanded)
