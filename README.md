@@ -22,7 +22,7 @@ Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus De
 
 | Tier | Perk | Core | One-handed | Two-handed |
 |---|---|---|---|---|
-| 2 | **Concussive Strikes** | Head hits against **Controlled** targets always **stun** for 1 turn | Bash and Knock Out cost **1 AP less** against **Controlled** targets, and hits on them refund **25%** of the skill's Fatigue cost | When **Strike Down / Knock Over** stuns, or when you **kill** an enemy in melee range (Polemace too, but not from 2 tiles), **1 random enemy adjacent to it is Dazed** for 1 turn |
+| 2 | **Concussive Strikes** | Head hits against **Controlled** targets always **stun** for 1 turn | Bash and Knock Out cost **1 AP less** against **Controlled** targets, and hits on them refund **25%** of the skill's Fatigue cost | When **Strike Down / Knock Over** stuns, or when you **kill** an enemy in melee range (Polemace too, but not from 2 tiles), **1 random enemy adjacent to it is Dazed** for 1 turn, picked from those also adjacent to you if there are any |
 | 4 | **Mace Mastery** | 25% less Fatigue, Bear Down, **100% stun** with Knock Out / Knock Over / Strike Down | After you stun, **+10 Melee Defense** until your next turn | Hits always **Daze** the target for 1 turn |
 | 7 | **Bone Breaker** | Every hit adds **Crushed** for the whole battle, also on stun-immune enemies | Up to **5** Crushed stacks, and every hit also adds **Winded** (up to 5) | Up to **3** Crushed stacks; a **hit to the head applies all 3** at once. Attacks on **Controlled** targets ignore **+15%** more armor |
 
@@ -374,7 +374,7 @@ Safe to add to or remove from an existing savegame.
 ## Changelog
 
 **0.4.27** – Reach weapons up close, Concussive Strikes
-- Concussive Strikes: hits to the head against Controlled targets always stun; other head hits no longer daze. Two-handed: killing an enemy in melee range also dazes 1 random enemy adjacent to it
+- Concussive Strikes: hits to the head against Controlled targets always stun; other head hits no longer daze. Two-handed: killing an enemy in melee range also dazes 1 random enemy adjacent to it. This daze, and the one from two-handed stuns, now picks enemies next to you first
 - Weapon masteries no longer remove the −15% chance to hit adjacent targets with 2-tile weapon skills (Polearm, Axe, Cleaver, Flail, Hammer, Mace and Spear Mastery; enemies too), except for Spearwall attacks with Spear Mastery. The AP discount of the reach masteries stays
 
 **0.4.26** – Fencing swords, Fencer, Passing Step

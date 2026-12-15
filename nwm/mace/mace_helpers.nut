@@ -112,10 +112,17 @@
 		return ret;
 	}
 
-	// T2, two-handed: dazes 1 random enemy adjacent to _tile
+	// T2, two-handed: dazes 1 random enemy adjacent to _tile, preferably one that is also adjacent to _user
 	function shockwave( _user, _tile )
 	{
 		local candidates = this.getDazeTargets(_user, _tile);
+		if (_user.isPlacedOnMap())
+		{
+			local userTile = _user.getTile();
+			local close = candidates.filter(@(_i, _enemy) _enemy.getTile().getDistanceTo(userTile) == 1);
+			if (close.len() != 0)
+				candidates = close;
+		}
 		if (candidates.len() != 0)
 			this.applyDaze(_user, ::MSU.Array.rand(candidates), this.ConcussiveShockwaveDazeTurns);
 	}
