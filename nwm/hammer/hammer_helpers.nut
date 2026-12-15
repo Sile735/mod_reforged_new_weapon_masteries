@@ -8,7 +8,7 @@
 //                     Each hammer attack that hits grants Steadfast (-5% damage taken per stack, up to 6 stacks,
 //                     each stack lasting 2 turns on its own). Destroy Armor and Demolish Armor grant 2 stacks.
 //  T4 Hammer Mastery - Reforged's mastery as it is (25% less Fatigue, +33% armor damage and Dented Armor for
-//                     Destroy / Demolish Armor, no Polehammer adjacency penalty, Pummel for two-handed hammers,
+//                     Destroy / Demolish Armor, Pummel for two-handed hammers,
 //                     Shatter -5% instead of -10% chance to hit). Its 2-tile discount (nwm/reach_mastery.nut) puts
 //                     Demolish Armor at 5 AP on the Polehammer and Halberd.
 //  T6 Ironbreaker   - replaces Deep Impact. Counts the armor damage the character deals with hammers during the battle.

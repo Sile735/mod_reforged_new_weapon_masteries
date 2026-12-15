@@ -1,5 +1,5 @@
 // T4 Mace Mastery (on top of vanilla + Reforged: 25% less Fatigue, Bear Down, 100% stun with Knock Out /
-// Knock Over / Strike Down, no Polemace adjacency penalty)
+// Knock Over / Strike Down)
 //  One-handed: after stunning with a mace, +10 Melee Defense until your next turn (set in ::NWM.Mace.onStun).
 //              While that bonus is active the perk shows up in the status effect row (icon + mini icon above the
 //              character) with an extra tooltip line, like Reforged does for some of its perks.

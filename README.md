@@ -23,7 +23,7 @@ Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus De
 | Tier | Perk | Core | One-handed | Two-handed |
 |---|---|---|---|---|
 | 2 | **Concussive Strikes** | Head hits **Daze** for 1 turn | Bash and Knock Out cost **1 AP less** against **Controlled** targets, and hits on them refund **25%** of the skill's Fatigue cost | When **Strike Down / Knock Over** stuns, **1 random adjacent enemy is Dazed** for 1 turn |
-| 4 | **Mace Mastery** | 25% less Fatigue, Bear Down, **100% stun** with Knock Out / Knock Over / Strike Down, no Polemace adjacency penalty | After you stun, **+10 Melee Defense** until your next turn | Hits always **Daze** the target for 1 turn |
+| 4 | **Mace Mastery** | 25% less Fatigue, Bear Down, **100% stun** with Knock Out / Knock Over / Strike Down | After you stun, **+10 Melee Defense** until your next turn | Hits always **Daze** the target for 1 turn |
 | 7 | **Bone Breaker** | Every hit adds **Crushed** for the whole battle, also on stun-immune enemies | Up to **5** Crushed stacks, and every hit also adds **Winded** (up to 5) | Up to **3** Crushed stacks; a **hit to the head applies all 3** at once. Attacks on **Controlled** targets ignore **+15%** more armor |
 
 ### What changed compared to Reforged
@@ -31,7 +31,7 @@ Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus De
 | Perk | Reforged | This mod |
 |---|---|---|
 | **Concussive Strikes** | Head hits stun (2H), or daze (1H) and stun an already dazed target | Head hits daze for everyone; separate 1H tempo and 2H shockwave riders |
-| **Mace Mastery** | 25% less Fatigue, Bear Down, 100% stun, no Polemace penalty | Same core, plus the 1H Melee Defense and 2H Daze riders |
+| **Mace Mastery** | 25% less Fatigue, Bear Down, 100% stun, no Polemace penalty | Same core without the Polemace part, plus the 1H Melee Defense and 2H Daze riders |
 | **Bone Breaker** | Chance (1H 50%, 2H 100%) to inflict an injury on stunned, netted, webbed, rooted or sleeping targets | No injury mechanic; Crushed and Winded stacks instead, 2H armor ignore against Controlled targets |
 
 ### New status effects
@@ -65,7 +65,7 @@ you crush loads up **Follow Through**, quick extra blows.
 | Tier | Perk | Effect |
 |---|---|---|
 | 3 | **Rattle** | Hammer hits apply **Rattled** (−3 Reach), **up to 2 stacks**, until the end of the target's next turn. Each hammer attack that hits, including attacks of opportunity and **Rebuke** counterattacks, grants **Steadfast** (−5% damage taken per stack, up to **6** stacks, **each stack lasting 2 turns** on its own). **Destroy Armor** and **Demolish Armor** grant **2** stacks instead of 1. |
-| 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Shatter +5%** chance to hit; no Polehammer adjacency penalty, and 2-tile hammer skills that cost 6 AP cost **5** ([Reach masteries](#reach-masteries)). **Two-handed:** gain **Pummel** |
+| 4 | **Hammer Mastery** | 25% less Fatigue; Destroy Armor and Demolish Armor deal **+33%** armor damage and apply **Dented Armor**; **Shatter +5%** chance to hit; 2-tile hammer skills that cost 6 AP cost **5** ([Reach masteries](#reach-masteries)). **Two-handed:** gain **Pummel** |
 | 6 | **Ironbreaker** (replaces Deep Impact) | Counts the armor damage you deal with hammers during the battle, also with attacks of opportunity and **Rebuke** counterattacks (not with Follow Through itself). Every **120** of it grants a charge of **Follow Through**; the rest carries over to the next hit, and one big hit can grant several. Each new charge rings out with a bell. Charges stack and last until the end of the battle. |
 
 ### Follow Through (new skill, Ironbreaker)
@@ -174,7 +174,7 @@ that nothing else in the game inflicts.
 | Tier | Perk | Effect |
 |---|---|---|
 | 2 | **Sanguinary** | Unchanged: the first 2 fatalities during your turn restore **3 AP** each |
-| 4 | **Cleaver Mastery** | Unchanged except: cleaver hits **no longer apply an extra Bleeding stack**. Still 25% less Fatigue, Bloodlust, half Disarm penalty, Gouge injury threshold, no Voulge adjacency penalty |
+| 4 | **Cleaver Mastery** | Unchanged except: cleaver hits **no longer apply an extra Bleeding stack**. Still 25% less Fatigue, Bloodlust, half Disarm penalty, Gouge injury threshold |
 | 6 | **Mauler** | Cleaver hits apply **2 extra Bleeding stacks** (Reforged: 1). When your cleaver hit leaves the target at **6**, **9** or **12+** Bleeding stacks, it suffers a random **Mauler injury** it does not have yet. Replaces Reforged's 33% injury chance at 3+ stacks. **Whips** gain **Flog**: lash one of your own brothers for 1–3 damage that ignores armor and **3 Bleeding stacks** (they never cause a morale check), and a morale check to rise to **Steady** with **75%** of your Resolve as a bonus. 4 AP, 10 Fatigue, 1–3 tiles |
 
 Bleeding stacks only land on hits that deal at least 6 damage to Hitpoints.
@@ -279,7 +279,7 @@ Stab now work too. **Lunge** opens it after landing its strike.
 ## Reach masteries
 
 Reforged's Polearm Mastery lowers every 2-tile skill costing **6 AP** to **5 AP** on *any* two-handed melee weapon.
-Now each mastery does this for its own reach weapons only, next to its "no adjacency penalty" line:
+Now each mastery does this for its own reach weapons only:
 
 | Mastery | Weapons |
 |---|---|
@@ -293,6 +293,12 @@ Now each mastery does this for its own reach weapons only, next to its "no adjac
 **No double dipping:** a weapon of several classes (the Halberd is a Polearm, Axe and Hammer) gets the discount
 only once, however many of its masteries the character has.
 Poleflails are unaffected: their 2-tile skills already cost 5 AP.
+
+### Reach weapons up close
+
+Attacking an **adjacent** target with a 2-tile weapon skill always has **−15% chance to hit**. In Reforged, each weapon
+mastery removes this penalty for its own weapons; here **no mastery does** (Polearm, Axe, Cleaver, Flail, Hammer, Mace,
+Spear). This also goes for enemies. Reforged's separate **Crowded** penalty is unchanged.
 
 ---
 
@@ -365,6 +371,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.27** – Reach weapons up close
+- Weapon masteries no longer remove the −15% chance to hit adjacent targets with 2-tile weapon skills (Polearm, Axe, Cleaver, Flail, Hammer, Mace and Spear Mastery; enemies too). The AP discount of the reach masteries stays
 
 **0.4.26** – Fencing swords, Fencer, Passing Step
 - Fencing swords: Sword Thrust and Lunge +10% chance to hit (Reforged: −20%), Sword Thrust, Lunge and Riposte 20% less Fatigue

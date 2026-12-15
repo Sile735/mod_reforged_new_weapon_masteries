@@ -7,8 +7,7 @@
 //                                    1H: attacks on controlled targets cost 1 AP less (see "AP discount" below),
 //                                        and hits on them refund 25% of the skill's Fatigue cost.
 //                                    2H: stuns from Strike Down / Knock Over daze 1 random adjacent enemy.
-//  T4 Mace Mastery       - focus:    vanilla/Reforged (25% less Fatigue, Bear Down, 100% stun, no Polemace
-//                                    adjacency penalty).
+//  T4 Mace Mastery       - focus:    vanilla/Reforged (25% less Fatigue, Bear Down, 100% stun).
 //                                    1H: +10 Melee Defense until your next turn after stunning.
 //                                    2H: hits always daze the target.
 //  T7 Bone Breaker       - payoff:   every hit adds Crushed (-Melee Skill, -Initiative, whole battle).

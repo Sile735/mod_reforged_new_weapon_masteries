@@ -24,11 +24,10 @@
 		{ ID = "perk.mastery.spear", Script = "scripts/skills/perks/perk_mastery_spear", WeaponType = ::Const.Items.WeaponType.Spear }
 	],
 
-	// Tooltip tail appended to each mastery's "no longer has a penalty for attacking targets directly adjacent"
-	// line. _its: "its" for a single weapon, "their" for several.
-	function getTooltipTail( _its )
+	// The discount's line in each mastery's description. _class: "Polearm", "Axe", ...
+	function getTooltipLine( _class )
 	{
-		return ", and " + _its + " skills that cost " + this.MinBaseAPCost + " [Action Points|Concept.ActionPoints] cost " + ::MSU.Text.colorPositive(this.MinBaseAPCost - this.APDiscount) + " instead.";
+		return _class + " skills that reach " + ::MSU.Text.colorPositive(2) + " tiles and cost " + this.MinBaseAPCost + " [Action Points|Concept.ActionPoints] cost " + ::MSU.Text.colorPositive(this.MinBaseAPCost - this.APDiscount) + " instead.";
 	}
 
 	// The weapon's skill qualifies (2 tiles, base cost of 6+) and the character has a mastery for the weapon's class.

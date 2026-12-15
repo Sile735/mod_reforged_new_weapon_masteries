@@ -1,9 +1,10 @@
-// Descriptions of the Reforged masteries whose only change is the per-class 2-tile AP discount
-// (nwm/reach_mastery.nut): Polearm, Axe and Spear. Reforged's text, with the discount added to the adjacency line.
-// Cleaver, Hammer and Mace Mastery get the same tail in their own strings files.
-local tail = function( _its )
+// Descriptions of the masteries that are Reforged's except for the reach weapon changes: Polearm, Axe, Spear and Flail.
+// Reforged's text without the "no penalty against adjacent targets" line (nwm/hooks/skills/reach_weapon_penalty.nut),
+// plus the per-class 2-tile AP discount (nwm/reach_mastery.nut; not for flails).
+// Cleaver, Hammer and Mace Mastery have their own strings files.
+local discount = function( _class )
 {
-	return ::NWM.ReachMastery.getTooltipTail(_its);
+	return ::NWM.ReachMastery.getTooltipLine(_class);
 }
 
 local getDescriptions = function()
@@ -20,7 +21,7 @@ local getDescriptions = function()
 					Description = [
 						"Skills build up " + ::MSU.Text.colorPositive("25%") + " less [Fatigue|Concept.Fatigue].",
 						"Gain the [$ $|Perk+perk_rf_bolster] perk.",
-						"Polearms no longer have a penalty for attacking targets directly adjacent" + tail("their")
+						discount("Polearm")
 					]
 				}]
 			})
@@ -37,7 +38,7 @@ local getDescriptions = function()
 						Description = [
 							"Skills build up " + ::MSU.Text.colorPositive("25%") + " less [Fatigue|Concept.Fatigue].",
 							"[$ $|Skill+round_swing] gains " + ::MSU.Text.colorPositive("+5%") + " chance to hit.",
-							"The [$ $|Item+longaxe] and [$ $|Item+rf_poleaxe] no longer have a penalty for attacking targets directly adjacent" + tail("their")
+							discount("Axe")
 						]
 					},
 					{
@@ -67,7 +68,25 @@ local getDescriptions = function()
 						"Skills build up " + ::MSU.Text.colorPositive("25%") + " less [Fatigue|Concept.Fatigue].",
 						"[$ $|Skill+spearwall] is no longer disabled once an opponent manages to overcome it. Instead, [$ $|Skill+spearwall] can still be used and continues to give free attacks on any further opponent attempting to enter the [Zone of Control|Concept.ZoneOfControl]",
 						"When starting your [turn|Concept.Turn] with a spear equipped, the first piercing spear attack costs " + ::MSU.Text.colorPositive("no") + " [Action Points|Concept.ActionPoints] and builds " + ::MSU.Text.colorPositive("50%") + " less [Fatigue|Concept.Fatigue]. This expires upon moving from your position if using a two-handed spear, or moving more than 1 tile if using a one-handed spear.",
-						"The [$ $|Item+spetum] and [$ $|Item+warfork] no longer have a penalty for attacking targets directly adjacent" + tail("their")
+						discount("Spear")
+					]
+				}]
+			})
+		},
+		{
+			ID = "perk.mastery.flail",
+			Key = "SpecFlail",
+			Description = ::UPD.getDescription({
+				Fluff = "Master flails and circumvent your opponent\'s shield.",
+				Requirement = "Flail",
+				Effects = [{
+					Type = ::UPD.EffectType.Passive,
+					Description = [
+						"Skills build up " + ::MSU.Text.colorPositive("25%") + " less [Fatigue|Concept.Fatigue].",
+						"[$ $|Skill+lash_skill] and [$ $|Skill+hail_skill] ignore the defense bonus granted by shields but not by [$ $|Skill+shieldwall_effect].",
+						"Gain the [$ $|Perk+perk_rf_from_all_sides] perk.",
+						"[$ $|Skill+pound] ignores an additional " + ::MSU.Text.colorPositive("+10%") + " of armor on head hits.",
+						"[$ $|Skill+thresh] gains " + ::MSU.Text.colorPositive("+5%") + " chance to hit."
 					]
 				}]
 			})

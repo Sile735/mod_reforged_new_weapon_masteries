@@ -6,7 +6,7 @@
 //
 //  T2 Sanguinary     - unchanged (Reforged).
 //  T4 Cleaver Mastery - Reforged's mastery without its extra Bleeding stack (25% less Fatigue, Bloodlust, half
-//                     Disarm penalty, Gouge injury threshold, no Voulge adjacency penalty).
+//                     Disarm penalty, Gouge injury threshold).
 //  T6 Mauler         - cleaver hits apply 2 extra Bleeding stacks (Reforged: 1, plus a 33% injury chance at 3+ stacks,
 //                     both replaced). When a hit leaves the target at 6 / 9 / 12 or more Bleeding stacks, it suffers
 //                     a random Mauler injury it does not have yet (Mauled Injuries, MaulerInjuries below).
