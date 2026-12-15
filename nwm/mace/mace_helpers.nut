@@ -7,7 +7,8 @@
 //                                    1H: attacks on controlled targets cost 1 AP less (see "AP discount" below),
 //                                        and hits on them refund 25% of the skill's Fatigue cost.
 //                                    2H: stuns from Strike Down / Knock Over and kills on adjacent enemies daze
-//                                    1 random enemy next to the target.
+//                                    the enemies next to the target (closest one always, others on a failed
+//                                    Resolve check).
 //  T4 Mace Mastery       - focus:    vanilla/Reforged (25% less Fatigue, Bear Down, 100% stun).
 //                                    1H: +10 Melee Defense until your next turn after stunning.
 //                                    2H: hits always daze the target.
@@ -25,7 +26,8 @@
 	ConcussiveStunTurns = 1,			// head hits on a controlled target stun for this many turns
 	ConcussiveControlledAPDiscount = 1,	// 1H: Bash / Knock Out cost this much less against a controlled target
 	ConcussiveControlledFatigueRefund = 0.25,	// 1H: share of the skill's Fatigue cost refunded on a hit against one
-	ConcussiveShockwaveDazeTurns = 1,	// 2H: dazes 1 random adjacent enemy when stunning or killing in melee range
+	ConcussiveShockwaveDazeTurns = 1,	// 2H: shockwave daze when stunning or killing in melee range
+	ConcussiveShockwaveDifficulty = 0,	// 2H: modifier to the Resolve check of everyone but the closest enemy
 	CrushedMaxStacks1H = 5,
 	CrushedMaxStacks2H = 3,
 	WindedMaxStacks = 5,				// 1H Bone Breaker
@@ -112,19 +114,43 @@
 		return ret;
 	}
 
-	// T2, two-handed: dazes 1 random enemy adjacent to _tile, preferably one that is also adjacent to _user
+	// T2, two-handed: dazes the enemy adjacent to _tile that is closest to _user (random among equally close ones).
+	// All other enemies adjacent to _tile roll a Resolve check (no effect on morale) and are dazed if they fail it.
+	// Enemies without morale (most undead) always fail, as with every Resolve check of this kind (e.g. Rebuke).
 	function shockwave( _user, _tile )
 	{
-		local candidates = this.getDazeTargets(_user, _tile);
-		if (_user.isPlacedOnMap())
+		local targets = this.getDazeTargets(_user, _tile);
+		if (targets.len() == 0)
+			return;
+
+		local userTile = _user.getTile();
+		local closest = [];
+		local minDistance = 99;
+		foreach (enemy in targets)
 		{
-			local userTile = _user.getTile();
-			local close = candidates.filter(@(_i, _enemy) _enemy.getTile().getDistanceTo(userTile) == 1);
-			if (close.len() != 0)
-				candidates = close;
+			local distance = enemy.getTile().getDistanceTo(userTile);
+			if (distance < minDistance)
+			{
+				minDistance = distance;
+				closest.clear();
+			}
+			if (distance == minDistance)
+				closest.push(enemy);
 		}
-		if (candidates.len() != 0)
-			this.applyDaze(_user, ::MSU.Array.rand(candidates), this.ConcussiveShockwaveDazeTurns);
+
+		local main = ::MSU.Array.rand(closest);
+		this.applyDaze(_user, main, this.ConcussiveShockwaveDazeTurns);
+
+		foreach (enemy in targets)
+		{
+			if (enemy.getID() == main.getID())
+				continue;
+
+			if (!enemy.checkMorale(0, this.ConcussiveShockwaveDifficulty))
+				this.applyDaze(_user, enemy, this.ConcussiveShockwaveDazeTurns);
+			else if (!enemy.isHiddenToPlayer())
+				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(enemy) + " withstands the shockwave");
+		}
 	}
 
 	// Adds stacks of a battle-long stacking effect (Crushed / Winded) to _target
@@ -154,7 +180,7 @@
 
 		local twoHanded = this.isTwoHanded(_skill);
 
-		// T2, two-handed: shockwave - dazes 1 random enemy adjacent to the stunned target.
+		// T2, two-handed: shockwave around the stunned target.
 		// Only enemies that can actually be dazed are candidates (not immune, not already dazed).
 		if (twoHanded && _user.getSkills().hasSkill("perk.rf_concussive_strikes") && _target.isPlacedOnMap())
 		{

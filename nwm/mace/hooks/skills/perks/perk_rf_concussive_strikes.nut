@@ -4,7 +4,8 @@
 //  One-handed: Bash / Knock Out cost 1 AP less against controlled targets (see "AP discount" in mace_helpers.nut),
 //              and hits against controlled targets refund 25% of the skill's Fatigue cost.
 //              "Controlled" is checked before the hit, so effects of this hit itself (Mace Mastery's daze) do not count.
-//  Two-handed: stunning with Strike Down / Knock Over dazes 1 random adjacent enemy (see ::NWM.Mace.onStun).
+//  Two-handed: stunning with Strike Down / Knock Over sends a shockwave: the enemy next to the target that is closest
+//              to the user is dazed, the others next to it must pass a Resolve check or be dazed (::NWM.Mace.shockwave).
 //              Killing an adjacent enemy does the same (Polemace included, but not from 2 tiles away).
 ::NWM.HooksMod.hook("scripts/skills/perks/perk_rf_concussive_strikes", function(q) {
 	q.m.NWM_TargetWasControlled <- false;	// set right before each hit
@@ -45,7 +46,7 @@
 		}
 	}}.onTargetHit;
 
-	// Two-handed: killing an adjacent enemy dazes 1 random enemy next to it (the victim is still on its tile here)
+	// Two-handed: killing an adjacent enemy sends the same shockwave (the victim is still on its tile here)
 	q.onTargetKilled = @(__original) { function onTargetKilled( _targetEntity, _skill )
 	{
 		__original(_targetEntity, _skill);
