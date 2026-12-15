@@ -3,10 +3,11 @@
 // =====================================================================================================
 // Design: every perk has a shared core plus a one-handed rider (tempo) and a two-handed rider (impact).
 //
-//  T2 Concussive Strikes - control:  head hits daze.
+//  T2 Concussive Strikes - control:  head hits daze, or stun controlled targets.
 //                                    1H: attacks on controlled targets cost 1 AP less (see "AP discount" below),
 //                                        and hits on them refund 25% of the skill's Fatigue cost.
-//                                    2H: stuns from Strike Down / Knock Over daze 1 random adjacent enemy.
+//                                    2H: stuns from Strike Down / Knock Over daze 1 random adjacent enemy;
+//                                    1-tile kills daze all enemies next to the victim.
 //  T4 Mace Mastery       - focus:    vanilla/Reforged (25% less Fatigue, Bear Down, 100% stun).
 //                                    1H: +10 Melee Defense until your next turn after stunning.
 //                                    2H: hits always daze the target.
@@ -22,6 +23,8 @@
 	MasteryGuardMeleeDefense = 10,		// 1H: Melee Defense until your next turn after stunning
 	MasteryDazeTurns = 1,				// 2H: every hit dazes the target for this many turns
 	ConcussiveDazeTurns = 1,			// head hits daze for this many turns
+	ConcussiveStunTurns = 1,			// head hits on a controlled target stun for this many turns instead
+	ConcussiveKillDazeTurns = 1,		// 2H: a melee range kill dazes all enemies next to the victim
 	ConcussiveControlledAPDiscount = 1,	// 1H: Bash / Knock Out cost this much less against a controlled target
 	ConcussiveControlledFatigueRefund = 0.25,	// 1H: share of the skill's Fatigue cost refunded on a hit against one
 	ConcussiveShockwaveDazeTurns = 1,	// 2H: dazes 1 random adjacent enemy when stunning
@@ -68,6 +71,49 @@
 		return true;
 	}
 
+	function canStun( _target )
+	{
+		return _target.isAlive() && !_target.getCurrentProperties().IsImmuneToStun && !_target.getSkills().hasSkill("effects.stunned");
+	}
+
+	// Stuns _target for _turns. Returns true if it is stunned now (some enemies can shake it off).
+	function applyStun( _user, _target, _turns )
+	{
+		if (!this.canStun(_target))
+			return false;
+
+		local effect = ::new("scripts/skills/effects/stunned_effect");
+		_target.getSkills().add(effect);
+		if (effect.isGarbage())
+			return false;
+		if (_turns > 1)
+			effect.setTurns(_turns);
+
+		if (!_user.isHiddenToPlayer() && _target.isPlacedOnMap() && _target.getTile().IsVisibleForPlayer)
+		{
+			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has stunned " + ::Const.UI.getColorizedEntityName(_target) + (_turns > 1 ? " for two turns" : " for one turn"));
+		}
+		return true;
+	}
+
+	// Enemies of _user adjacent to _tile that can actually be dazed (not immune, not already dazed)
+	function getDazeTargets( _user, _tile )
+	{
+		local ret = [];
+		for (local i = 0; i < 6; i++)
+		{
+			if (!_tile.hasNextTile(i))
+				continue;
+			local next = _tile.getNextTile(i);
+			if (!next.IsOccupiedByActor)
+				continue;
+			local other = next.getEntity();
+			if (other.getID() != _user.getID() && other.isAlive() && !other.isAlliedWith(_user) && !other.getCurrentProperties().IsImmuneToDaze && !other.getSkills().hasSkill("effects.dazed"))
+				ret.push(other);
+		}
+		return ret;
+	}
+
 	// Adds stacks of a battle-long stacking effect (Crushed / Winded) to _target
 	function addStacks( _target, _script, _id, _stacks, _maxStacks )
 	{
@@ -99,39 +145,30 @@
 		// Only enemies that can actually be dazed are candidates (not immune, not already dazed).
 		if (twoHanded && _user.getSkills().hasSkill("perk.rf_concussive_strikes") && _target.isPlacedOnMap())
 		{
-			local candidates = [];
-			local tile = _target.getTile();
-			for (local i = 0; i < 6; i++)
-			{
-				if (!tile.hasNextTile(i))
-					continue;
-				local next = tile.getNextTile(i);
-				if (!next.IsOccupiedByActor)
-					continue;
-				local other = next.getEntity();
-				if (other.getID() != _user.getID() && other.isAlive() && !other.isAlliedWith(_user) && !other.getCurrentProperties().IsImmuneToDaze && !other.getSkills().hasSkill("effects.dazed"))
-					candidates.push(other);
-			}
+			local candidates = this.getDazeTargets(_user, _target.getTile());
 			if (candidates.len() != 0)
 				this.applyDaze(_user, ::MSU.Array.rand(candidates), this.ConcussiveShockwaveDazeTurns);
 		}
 
-		// T4, one-handed: guard up after stunning
 		if (!twoHanded)
-		{
-			local mastery = _user.getSkills().getSkillByID("perk.mastery.mace");
-			if (mastery != null)
-			{
-				mastery.m.NWM_IsGuardActive = true;
-				_user.getSkills().update();
+			this.guardUp(_user);
+	}
 
-				// Flash the Mace Mastery icon over the character (brushes/nwm_icons.brush) and log it
-				if (_user.isPlacedOnMap())
-					mastery.spawnIcon("nwm_mace_mastery", _user.getTile());
-				if (!_user.isHiddenToPlayer())
-					::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " presses the advantage: " + ::MSU.Text.colorPositive("+" + this.MasteryGuardMeleeDefense) + " Melee Defense");
-			}
-		}
+	// T4, one-handed: Melee Defense after stunning (does nothing without Mace Mastery)
+	function guardUp( _user )
+	{
+		local mastery = _user.getSkills().getSkillByID("perk.mastery.mace");
+		if (mastery == null)
+			return;
+
+		mastery.m.NWM_IsGuardActive = true;
+		_user.getSkills().update();
+
+		// Flash the Mace Mastery icon over the character (brushes/nwm_icons.brush) and log it
+		if (_user.isPlacedOnMap())
+			mastery.spawnIcon("nwm_mace_mastery", _user.getTile());
+		if (!_user.isHiddenToPlayer())
+			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " presses the advantage: " + ::MSU.Text.colorPositive("+" + this.MasteryGuardMeleeDefense) + " Melee Defense");
 	}
 
 	// ---- AP discount (T2 Concussive Strikes, one-handed): Bash and Knock Out cost 1 AP less against a controlled target.
@@ -152,13 +189,18 @@
 
 	// ---- Hooks the three stun skills so the perks above can react to a stun (::NWM.Mace.onStun).
 	// Copy of vanilla onUse: attack, then stun on a hit - 100% with Mace Mastery, otherwise the skill's
-	// StunChance (75%). Strike Down stuns for 2 turns. Vanilla's tooltip already shows the right chance.
+	// StunChance (75%), or 100% if Concussive Strikes guarantees it (head hit on a controlled target). Strike Down stuns for 2 turns. Vanilla's tooltip already shows the right chance.
 	function hookStunSkill( _script, _stunTurns )
 	{
 		::NWM.HooksMod.hook(_script, function(q) {
+			q.m.NWM_HasOwnStun <- true;
+
 			q.onUse = @() { function onUse( _user, _targetTile )
 			{
 				local target = _targetTile.getEntity();
+				local concussive = _user.getSkills().getSkillByID("perk.rf_concussive_strikes");
+				if (concussive != null)
+					concussive.m.NWM_GuaranteedStunID = null;
 				this.spawnAttackEffect(_targetTile, ::Const.Tactical.AttackEffectBash);
 				local success = this.attackEntity(_user, target);
 
@@ -167,7 +209,7 @@
 
 				if (success && target != null && target.isAlive() && !target.isDying())
 				{
-					local stuns = _user.getCurrentProperties().IsSpecializedInMaces || ::Math.rand(1, 100) <= this.m.StunChance;
+					local stuns = _user.getCurrentProperties().IsSpecializedInMaces || (concussive != null && concussive.m.NWM_GuaranteedStunID == target.getID()) || ::Math.rand(1, 100) <= this.m.StunChance;
 					if (stuns && !target.getCurrentProperties().IsImmuneToStun && !target.getSkills().hasSkill("effects.stunned"))
 					{
 						local stun = ::new("scripts/skills/effects/stunned_effect");

@@ -22,7 +22,7 @@ Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus De
 
 | Tier | Perk | Core | One-handed | Two-handed |
 |---|---|---|---|---|
-| 2 | **Concussive Strikes** | Head hits **Daze** for 1 turn | Bash and Knock Out cost **1 AP less** against **Controlled** targets, and hits on them refund **25%** of the skill's Fatigue cost | When **Strike Down / Knock Over** stuns, **1 random adjacent enemy is Dazed** for 1 turn |
+| 2 | **Concussive Strikes** | Head hits **Daze** for 1 turn; against **Controlled** targets they always **stun** for 1 turn instead | Bash and Knock Out cost **1 AP less** against **Controlled** targets, and hits on them refund **25%** of the skill's Fatigue cost | When **Strike Down / Knock Over** stuns, **1 random adjacent enemy is Dazed** for 1 turn. **Killing** an enemy in melee range (not with the Polemace) **Dazes all enemies adjacent to it** for 1 turn |
 | 4 | **Mace Mastery** | 25% less Fatigue, Bear Down, **100% stun** with Knock Out / Knock Over / Strike Down | After you stun, **+10 Melee Defense** until your next turn | Hits always **Daze** the target for 1 turn |
 | 7 | **Bone Breaker** | Every hit adds **Crushed** for the whole battle, also on stun-immune enemies | Up to **5** Crushed stacks, and every hit also adds **Winded** (up to 5) | Up to **3** Crushed stacks; a **hit to the head applies all 3** at once. Attacks on **Controlled** targets ignore **+15%** more armor |
 
@@ -30,7 +30,7 @@ Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus De
 
 | Perk | Reforged | This mod |
 |---|---|---|
-| **Concussive Strikes** | Head hits stun (2H), or daze (1H) and stun an already dazed target | Head hits daze for everyone; separate 1H tempo and 2H shockwave riders |
+| **Concussive Strikes** | Head hits stun (2H), or daze (1H) and stun an already dazed target | Head hits daze, or stun Controlled targets, for everyone; separate 1H tempo and 2H shockwave riders |
 | **Mace Mastery** | 25% less Fatigue, Bear Down, 100% stun, no Polemace penalty | Same core without the Polemace part, plus the 1H Melee Defense and 2H Daze riders |
 | **Bone Breaker** | Chance (1H 50%, 2H 100%) to inflict an injury on stunned, netted, webbed, rooted or sleeping targets | No injury mechanic; Crushed and Winded stacks instead, 2H armor ignore against Controlled targets |
 
@@ -47,7 +47,7 @@ Both show a small icon above the character's HP bar, and the icon flashes each t
 
 | Perks | Build |
 |---|---|
-| Concussive Strikes only | Head-hit dazes, cheaper attacks on Controlled targets (1H) or shockwave dazes when stunning (2H) |
+| Concussive Strikes only | Head-hit dazes that turn into stuns on Controlled targets, cheaper attacks on them (1H) or shockwave dazes on stuns and kills (2H) |
 | Mastery only | Guaranteed stuns and Bear Down (1H); every hit Dazes, so Bear Down is on from the second hit (2H) |
 | Bone Breaker only | One-handed + shield anchor: Crushed and Winded stacks so the enemy hits less often and tires |
 | Concussive + Mastery | **Utility Stunner** (1H + shield): stun, +10 Melee Defense, cheaper follow-ups on stunned targets |
@@ -372,7 +372,8 @@ Safe to add to or remove from an existing savegame.
 
 ## Changelog
 
-**0.4.27** – Reach weapons up close
+**0.4.27** – Reach weapons up close, Concussive Strikes
+- Concussive Strikes: hits to the head of a Controlled target always stun it instead of dazing. Two-handed: killing an enemy in melee range dazes all enemies adjacent to it (not with the Polemace)
 - Weapon masteries no longer remove the −15% chance to hit adjacent targets with 2-tile weapon skills (Polearm, Axe, Cleaver, Flail, Hammer, Mace and Spear Mastery; enemies too). The AP discount of the reach masteries stays
 
 **0.4.26** – Fencing swords, Fencer, Passing Step
