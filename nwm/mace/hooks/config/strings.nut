@@ -24,7 +24,7 @@ local getDescriptions = function()
 					Description = [
 						"Hits to the head against " + controlled + " targets always [stun|Skill+stunned_effect].",
 						"One-handed: [$ $|Skill+bash] and [$ $|Skill+knock_out] cost " + ::MSU.Text.colorPositive(M.ConcussiveControlledAPDiscount) + " [Action Point|Concept.ActionPoints] less against " + controlled + " targets, and hits against them refund " + pct(::Math.round(M.ConcussiveControlledFatigueRefund * 100)) + " of the skill\'s [Fatigue|Concept.Fatigue] cost.",
-						"Two-handed: when [$ $|Skill+strike_down_skill] or [$ $|Skill+knock_over_skill] stuns a target, or when you kill an enemy in melee range, the enemy adjacent to it that is closest to you is always [Dazed|Skill+dazed_effect] for " + ::MSU.Text.colorPositive(M.ConcussiveShockwaveDazeTurns) + " [turn|Concept.Turn]. All other enemies adjacent to it must pass a [Resolve|Concept.Bravery] check or be [Dazed|Skill+dazed_effect] too."
+						"Two-handed: when [$ $|Skill+strike_down_skill] or [$ $|Skill+knock_over_skill] stuns a target, or when you kill an enemy in melee range, the enemy adjacent to it that is closest to you is always [Dazed|Skill+dazed_effect] for " + ::MSU.Text.colorPositive(M.ConcussiveShockwaveDazeTurns) + " [turn|Concept.Turn]. All other enemies adjacent to it must pass a [Resolve|Concept.Bravery] check, with a penalty of " + pct(::Math.round(M.ConcussiveShockwaveResolveMult * 100)) + " of your [Resolve|Concept.Bravery], or be [Dazed|Skill+dazed_effect] too."
 					]
 				}]
 			})

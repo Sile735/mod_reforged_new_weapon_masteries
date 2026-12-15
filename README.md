@@ -22,7 +22,7 @@ Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus De
 
 | Tier | Perk | Core | One-handed | Two-handed |
 |---|---|---|---|---|
-| 2 | **Concussive Strikes** | Head hits against **Controlled** targets always **stun** for 1 turn | Bash and Knock Out cost **1 AP less** against **Controlled** targets, and hits on them refund **25%** of the skill's Fatigue cost | When **Strike Down / Knock Over** stuns, or when you **kill** an enemy in melee range (Polemace too, but not from 2 tiles), the enemy adjacent to it that is **closest to you is always Dazed** for 1 turn, and **all others adjacent to it** must pass a **Resolve check** or be Dazed too. Enemies without morale (most undead) always fail it |
+| 2 | **Concussive Strikes** | Head hits against **Controlled** targets always **stun** for 1 turn | Bash and Knock Out cost **1 AP less** against **Controlled** targets, and hits on them refund **25%** of the skill's Fatigue cost | When **Strike Down / Knock Over** stuns, or when you **kill** an enemy in melee range (Polemace too, but not from 2 tiles), the enemy adjacent to it that is **closest to you is always Dazed** for 1 turn, and **all others adjacent to it** must pass a **Resolve check**, with a penalty of **25% of your Resolve**, or be Dazed too. Enemies without morale (most undead) always fail it |
 | 4 | **Mace Mastery** | 25% less Fatigue, Bear Down, **100% stun** with Knock Out / Knock Over / Strike Down | After you stun, **+10 Melee Defense** until your next turn | Hits always **Daze** the target for 1 turn |
 | 7 | **Bone Breaker** | Every hit adds **Crushed** for the whole battle, also on stun-immune enemies | Up to **5** Crushed stacks, and every hit also adds **Winded** (up to 5) | Up to **3** Crushed stacks; a **hit to the head applies all 3** at once. Attacks on **Controlled** targets ignore **+15%** more armor |
 
@@ -372,6 +372,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.29** – Concussive Strikes and Resolve
+- Concussive Strikes (two-handed): the Resolve check against the area daze now has a penalty of **25% of your Resolve**, so a brave mace user dazes more enemies
 
 **0.4.28** – Concussive Strikes shockwave
 - Concussive Strikes (two-handed): the daze on stuns and melee range kills is now an area effect. The enemy adjacent to the target that is closest to you is always Dazed, all others adjacent to it must pass a Resolve check or be Dazed too

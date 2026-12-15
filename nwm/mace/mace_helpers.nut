@@ -27,7 +27,7 @@
 	ConcussiveControlledAPDiscount = 1,	// 1H: Bash / Knock Out cost this much less against a controlled target
 	ConcussiveControlledFatigueRefund = 0.25,	// 1H: share of the skill's Fatigue cost refunded on a hit against one
 	ConcussiveShockwaveDazeTurns = 1,	// 2H: shockwave daze when stunning or killing in melee range
-	ConcussiveShockwaveDifficulty = 0,	// 2H: modifier to the Resolve check of everyone but the closest enemy
+	ConcussiveShockwaveResolveMult = 0.25,	// 2H: share of the user's Resolve that everyone but the closest enemy gets as a penalty to the check
 	CrushedMaxStacks1H = 5,
 	CrushedMaxStacks2H = 3,
 	WindedMaxStacks = 5,				// 1H Bone Breaker
@@ -115,7 +115,8 @@
 	}
 
 	// T2, two-handed: dazes the enemy adjacent to _tile that is closest to _user (random among equally close ones).
-	// All other enemies adjacent to _tile roll a Resolve check (no effect on morale) and are dazed if they fail it.
+	// All other enemies adjacent to _tile roll a Resolve check (no effect on morale) with a penalty of 25% of _user's
+	// Resolve (ConcussiveShockwaveResolveMult) and are dazed if they fail it.
 	// Enemies without morale (most undead) always fail, as with every Resolve check of this kind (e.g. Rebuke).
 	function shockwave( _user, _tile )
 	{
@@ -141,12 +142,13 @@
 		local main = ::MSU.Array.rand(closest);
 		this.applyDaze(_user, main, this.ConcussiveShockwaveDazeTurns);
 
+		local penalty = ::Math.max(0, ::Math.floor(_user.getBravery() * this.ConcussiveShockwaveResolveMult));
 		foreach (enemy in targets)
 		{
 			if (enemy.getID() == main.getID())
 				continue;
 
-			if (!enemy.checkMorale(0, this.ConcussiveShockwaveDifficulty))
+			if (!enemy.checkMorale(0, -penalty))
 				this.applyDaze(_user, enemy, this.ConcussiveShockwaveDazeTurns);
 			else if (!enemy.isHiddenToPlayer())
 				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(enemy) + " withstands the shockwave");
