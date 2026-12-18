@@ -373,6 +373,9 @@ Safe to add to or remove from an existing savegame.
 
 ## Changelog
 
+**0.4.30** – Crash fix
+- Fixed a crash to desktop when a hammer blow killed its target and gained a Follow Through charge at the same time
+
 **0.4.29** – Concussive Strikes and Resolve
 - Concussive Strikes (two-handed): the Resolve check against the area daze now has a penalty of **25% of your Resolve**, so a brave mace user dazes more enemies
 

@@ -113,10 +113,11 @@
 		this.m.NWM_Charges += gained;
 		this.m.NWM_IsRefreshNeeded = true;
 
-		// Ring the bell where the blow landed (on the attacker if the target already left the map), flash the
+		// Ring the bell where the blow landed (on the attacker if the blow killed the target), flash the
 		// Ironbreaker icon over the character (brushes/nwm_icons.brush) and log it
 		local actor = this.getContainer().getActor();
-		::NWM.Hammer.playChargeSound(_targetEntity.isPlacedOnMap() ? _targetEntity : actor);
+		local isTargetAlive = _targetEntity.isAlive() && !_targetEntity.isDying() && _targetEntity.isPlacedOnMap();
+		::NWM.Hammer.playChargeSound(isTargetAlive ? _targetEntity : actor);
 		if (actor.isPlacedOnMap())
 			this.spawnIcon("nwm_ironbreaker", actor.getTile());
 		if (!actor.isHiddenToPlayer())

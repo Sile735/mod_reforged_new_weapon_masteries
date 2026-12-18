@@ -74,10 +74,11 @@
 	// Delayed by ChargeSoundDelay so it doesn't drown in the weapon's own hit sound. Virtual time, like
 	// Reforged's Rebuke delay, so it stays in step with the combat speed. The position is taken now, because the
 	// target may have died or been knocked back by the time the sound plays.
-	// _target: the entity the sound comes from (the one hit, or the attacker if that one already left the map)
+	// _target: the entity the sound comes from (the one hit, or the attacker if the hit killed that one). It must be
+	// alive: a killed entity can still claim to be on the map, and asking for its tile then crashes the game.
 	function playChargeSound( _target )
 	{
-		if (!_target.isPlacedOnMap() || !_target.getTile().IsVisibleForPlayer)
+		if (!_target.isAlive() || _target.isDying() || !_target.isPlacedOnMap() || !_target.getTile().IsVisibleForPlayer)
 			return;
 
 		local data = {
