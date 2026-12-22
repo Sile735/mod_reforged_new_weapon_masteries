@@ -24,7 +24,7 @@ Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus De
 |---|---|---|---|---|
 | 2 | **Concussive Strikes** | Head hits against **Controlled** targets always **stun** for 1 turn | Bash and Knock Out cost **1 AP less** against **Controlled** targets, and hits on them refund **25%** of the skill's Fatigue cost | When **Strike Down / Knock Over** stuns, or when you **kill** an enemy in melee range (Polemace too, but not from 2 tiles), the enemy adjacent to it that is **closest to you is always Dazed** for 1 turn, and **all others adjacent to it** must pass a **Resolve check**, with a penalty of **25% of your Resolve**, or be Dazed too. Enemies without morale (most undead) always fail it |
 | 4 | **Mace Mastery** | 25% less Fatigue, Bear Down, **100% stun** with Knock Out / Knock Over / Strike Down | After you stun, **+10 Melee Defense** until your next turn | Hits always **Daze** the target for 1 turn |
-| 7 | **Bone Breaker** | Every hit adds **Crushed** for the whole battle, also on stun-immune enemies | Up to **5** Crushed stacks, and every hit also adds **Winded** (up to 5) | Up to **3** Crushed stacks; a **hit to the head applies all 3** at once. Attacks on **Controlled** targets ignore **+15%** more armor |
+| 7 | **Bone Breaker** | Every hit adds **Crushed** for the whole battle (up to **5** stacks), also on stun-immune enemies | Every hit also adds **Winded** (up to 5) | A **hit to the head applies 3** Crushed stacks at once. Attacks on **Controlled** targets ignore **+15%** more armor |
 
 ### What changed compared to Reforged
 
@@ -38,7 +38,7 @@ Ironbreaker), **Dagger** (Between the Ribs, Dagger Mastery, Swift Stabs, plus De
 
 | Effect | Per stack | Duration | Notes |
 |---|---|---|---|
-| **Crushed** | −5 Melee Skill, −5 Initiative | Rest of the battle | Up to 5 stacks from one-handed maces, 3 from two-handed maces |
+| **Crushed** | −5 Melee Skill, −5 Initiative | Rest of the battle | Up to 5 stacks; a two-handed head hit applies 3 at once |
 | **Winded** | −3 Fatigue Recovery | Rest of the battle | Up to 5 stacks, one-handed maces only. **Removed when the character uses Recover** |
 
 Both show a small icon above the character's HP bar, and the icon flashes each time a stack is added.
@@ -372,6 +372,11 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.4.31** – Bone Breaker
+- Bone Breaker, two-handed: Crushed now goes up to **5** stacks, the same as one-handed (was 3)
+- Bone Breaker, two-handed: a hit to the head applies **3** stacks of Crushed at once (was all of them); other hits apply 1
+- Shorter Bone Breaker and Crushed tooltips
 
 **0.4.30** – Crash fix
 - Fixed a crash to desktop when a hammer blow killed its target and gained a Follow Through charge at the same time

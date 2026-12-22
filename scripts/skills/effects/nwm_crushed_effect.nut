@@ -1,11 +1,11 @@
 // Crushed (applied by every mace hit with the reworked Bone Breaker perk,
 // see nwm/mace/hooks/skills/perks/perk_rf_bone_breaker.nut)
 // Per stack: -5 Melee Skill and -5 Initiative for the rest of the battle.
-// The maximum number of stacks is the highest maximum of all maces that hit the target (2H: 3, 1H: 5).
+// Up to ::NWM.Mace.CrushedMaxStacks (5) stacks, from one- and two-handed maces alike.
 this.nwm_crushed_effect <- ::inherit("scripts/skills/skill", {
 	m = {
 		Stacks = 0,
-		MaxStacks = 3,
+		MaxStacks = 5,	// set from ::NWM.Mace.CrushedMaxStacks by addStacks
 		MeleeSkillPerStack = 5,
 		InitiativePerStack = 5
 	},
@@ -59,7 +59,7 @@ this.nwm_crushed_effect <- ::inherit("scripts/skills/skill", {
 				id = 12,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Lasts until the end of the battle. Up to " + ::NWM.Mace.CrushedMaxStacks1H + " stacks from one-handed maces, " + ::NWM.Mace.CrushedMaxStacks2H + " from two-handed maces"
+				text = "Lasts until the end of the battle. Up to " + ::NWM.Mace.CrushedMaxStacks + " stacks"
 			}
 		]);
 		return ret;

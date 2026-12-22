@@ -13,8 +13,9 @@
 //                                    1H: +10 Melee Defense until your next turn after stunning.
 //                                    2H: hits always daze the target.
 //  T7 Bone Breaker       - payoff:   every hit adds Crushed (-Melee Skill, -Initiative, whole battle).
-//                                    1H: up to 5 Crushed stacks, and every hit also adds Winded (-Fatigue Recovery).
-//                                    2H: up to 3 Crushed stacks (all 3 on a head hit), +15% armor ignore vs controlled.
+//                                    Up to 5 Crushed stacks with any mace.
+//                                    1H: every hit also adds Winded (-Fatigue Recovery).
+//                                    2H: a head hit adds 3 Crushed stacks at once, +15% armor ignore vs controlled.
 //
 // "Controlled" = any effect in ::NWM.ControlEffects (nwm/controlled.nut).
 // =====================================================================================================
@@ -28,8 +29,8 @@
 	ConcussiveControlledFatigueRefund = 0.25,	// 1H: share of the skill's Fatigue cost refunded on a hit against one
 	ConcussiveShockwaveDazeTurns = 1,	// 2H: shockwave daze when stunning or killing in melee range
 	ConcussiveShockwaveResolveMult = 0.25,	// 2H: share of the user's Resolve that everyone but the closest enemy gets as a penalty to the check
-	CrushedMaxStacks1H = 5,
-	CrushedMaxStacks2H = 3,
+	CrushedMaxStacks = 5,				// Bone Breaker: maximum Crushed stacks, one- and two-handed alike
+	CrushedHeadHitStacks2H = 3,			// 2H: Crushed stacks a hit to the head applies at once (other hits: 1)
 	WindedMaxStacks = 5,				// 1H Bone Breaker
 	BoneBreakerArmorIgnore = 0.15,		// 2H: additional damage ignoring armor vs controlled targets
 
