@@ -74,10 +74,45 @@
 			return false;
 
 		target.m.RiposteSkillCounter = skillCounter;
+		local tagged = false;
 		if (!target.isHiddenToPlayer())
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " strikes first (Chance: " + chance + ", Rolled: " + roll + ")");
+		{
+			// With Compact Combat Log the note goes into the counter-attack's own line; without it, a line of its own
+			tagged = this.tagStrikeFirstInCompactLog(target, user, chance, roll);
+			if (!tagged)
+				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " strikes first (Chance: " + chance + ", Rolled: " + roll + ")");
+		}
 		counter.useForFree(user.getTile());
+		if (tagged)
+			::CompactLog.clearAttackTag(target);
 		return true;
+	}
+
+	// Compact Combat Log (0.7.5+): "strikes first" in the line of the counter-attack, the numbers in its tooltip.
+	// Returns false when that mod is missing, too old or switched off.
+	function tagStrikeFirstInCompactLog( _defender, _attacker, _chance, _roll )
+	{
+		if (!("CompactLog" in ::getroottable()) || !("tagNextAttack" in ::CompactLog) || !("clearAttackTag" in ::CompactLog))
+			return false;
+
+		local own = _defender.getInitiative();
+		local theirs = _attacker.getInitiative();
+		local sum = own + " + " + this.StrikeFirstBonus + " - " + theirs + " = " + (own + this.StrikeFirstBonus - theirs);
+		local raw = own + this.StrikeFirstBonus - theirs;
+		if (raw > this.StrikeFirstMaxChance)
+			sum += ", maximum " + this.StrikeFirstMaxChance;
+		local dice = "Text" in ::CompactLog && "Dice" in ::CompactLog.Text ? ::CompactLog.Text.Dice : "ui/icons/special.png";
+		return ::CompactLog.tagNextAttack(_defender, {
+			Label = "strikes first",
+			Icon = "ui/icons/initiative.png",
+			Title = _defender.getName() + ": Tempo, strike first",
+			Lines = [
+				{ Icon = "ui/icons/initiative.png", Text = "Initiative " + own },
+				{ Icon = "ui/icons/initiative.png", Text = "Attacker's Initiative " + theirs + " (" + _attacker.getName() + ")" },
+				{ Icon = "ui/icons/hitchance.png", Text = "Chance " + _chance + "%: " + sum },
+				{ Icon = dice, Text = "Roll: " + _roll + " (strikes first on " + _chance + " or lower)" }
+			]
+		});
 	}
 
 	function isFencingWeapon( _item )

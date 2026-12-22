@@ -387,6 +387,9 @@ Safe to add to or remove from an existing savegame.
 
 ## Changelog
 
+**0.5.1** – Strike First in the combat log
+- With Compact Combat Log (0.7.5 or later), "strikes first" is part of the counter-attack's line; hover it for the chance and roll. Without it, the log line stays as before
+
 **0.5.0** – Tempo: Strike First
 - Tempo: while Riposte is active, you may strike first when an adjacent enemy attacks you in melee (your Initiative + 10 − theirs, up to 95%). If your counter-attack kills them, their attack never lands
 
