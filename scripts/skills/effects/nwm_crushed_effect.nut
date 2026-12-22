@@ -1,6 +1,6 @@
 // Crushed (applied by every mace hit with the reworked Bone Breaker perk,
 // see nwm/mace/hooks/skills/perks/perk_rf_bone_breaker.nut)
-// Per stack: -5 Melee Skill and -5 Initiative for the rest of the battle.
+// Per stack: -5 Melee Skill and -5 Initiative until the battle ends or the character uses Recover.
 // Up to ::NWM.Mace.CrushedMaxStacks (5) stacks, from one- and two-handed maces alike.
 this.nwm_crushed_effect <- ::inherit("scripts/skills/skill", {
 	m = {
@@ -14,7 +14,7 @@ this.nwm_crushed_effect <- ::inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "effects.nwm_crushed";
 		this.m.Name = "Crushed";
-		this.m.Description = "Bones have been cracked and joints battered. This character moves and strikes noticeably worse for the rest of the battle.";
+		this.m.Description = "Bones have been cracked and joints battered. This character moves and strikes noticeably worse until they take a moment to steady themselves.";
 		this.m.Icon = "skills/nwm_crushed.png";		// gfx/skills
 		this.m.IconMini = "nwm_crushed_mini";		// shown above the HP bar (brushes/nwm_icons.brush)
 		this.m.Type = ::Const.SkillType.StatusEffect;
@@ -60,6 +60,12 @@ this.nwm_crushed_effect <- ::inherit("scripts/skills/skill", {
 				type = "text",
 				icon = "ui/icons/special.png",
 				text = "Lasts until the end of the battle. Up to " + ::NWM.Mace.CrushedMaxStacks + " stacks"
+			},
+			{
+				id = 13,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = ::Reforged.Mod.Tooltips.parseString("Removed when this character uses [Recover|Skill+recover_skill]")
 			}
 		]);
 		return ret;
@@ -69,5 +75,13 @@ this.nwm_crushed_effect <- ::inherit("scripts/skills/skill", {
 	{
 		_properties.MeleeSkill -= this.m.MeleeSkillPerStack * this.m.Stacks;
 		_properties.Initiative -= this.m.InitiativePerStack * this.m.Stacks;
+	}
+
+	// Steadying yourself: using Recover removes all stacks, like Winded (MSU event, fires after the skill was used).
+	// A plain removeSelf is safe with Stack Based Skills: it leaves status effects to the original removeSelf.
+	function onAnySkillExecuted( _skill, _targetTile, _targetEntity, _forFree )
+	{
+		if (_skill.getID() == "actives.recover")
+			this.removeSelf();
 	}
 });

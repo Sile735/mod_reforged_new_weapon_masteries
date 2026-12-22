@@ -57,7 +57,7 @@ local getDescriptions = function()
 				Effects = [{
 					Type = ::UPD.EffectType.Passive,
 					Description = [
-						"Every hit applies [Crushed|Skill+nwm_crushed_effect] for the rest of the battle, up to " + ::MSU.Text.colorPositive(M.CrushedMaxStacks) + " stacks. Works even on targets that cannot be stunned.",
+						"Every hit applies [Crushed|Skill+nwm_crushed_effect], up to " + ::MSU.Text.colorPositive(M.CrushedMaxStacks) + " stacks. Works even on targets that cannot be stunned.",
 						"One-handed: every hit also applies [Winded|Skill+nwm_winded_effect], up to " + ::MSU.Text.colorPositive(M.WindedMaxStacks) + " stacks.",
 						"Two-handed: a hit to the head applies " + ::MSU.Text.colorPositive(M.CrushedHeadHitStacks2H) + " stacks of Crushed at once. Attacks against " + controlled + " targets ignore an additional " + pct(::Math.round(M.BoneBreakerArmorIgnore * 100)) + " of armor."
 					]
