@@ -49,6 +49,26 @@ local getDescriptions = function()
 			})
 		},
 		{
+			// Reforged's text plus the Strike First rider
+			ID = "perk.rf_tempo",
+			Key = "RF_Tempo",
+			Description = ::UPD.getDescription({
+				Fluff = "By keeping ahead of your opponent, you set the terms of engagement!",
+				Requirement = "Sword",
+				Effects = [
+					{
+						Type = ::UPD.EffectType.Passive,
+						Description = [
+							"Gain " + ::MSU.Text.colorPositive(1) + " stack for every hit or miss against any target during your [turn|Concept.Turn].",
+							"Each stack increases your [Initiative|Concept.Initiative] by " + ::MSU.Text.colorPositive("+15") + ". This bonus is carried over into your next [turn|Concept.Turn] but only until the first skill used or upon [waiting|Concept.Wait] that [turn|Concept.Turn].",
+							"During a [turn|Concept.Turn] gain " + ::MSU.Text.colorPositive("half") + " of the stacks gained during the previous [turn|Concept.Turn] as additional [Action Points|Concept.ActionPoints] and attacks build up " + ::MSU.Text.colorPositive("5%") + " less [Fatigue|Concept.Fatigue] per such stack.",
+							"While [$ $|Skill+riposte_effect] is active, you may strike first when an adjacent enemy attacks you in melee. The chance is your [Initiative|Concept.Initiative] " + ::MSU.Text.colorPositive("+" + ::NWM.Sword.StrikeFirstBonus) + " minus the attacker\'s, up to " + ::MSU.Text.colorPositive(::NWM.Sword.StrikeFirstMaxChance + "%") + "."
+						]
+					}
+				]
+			})
+		},
+		{
 			ID = "perk.rf_passing_step",
 			Key = "RF_PassingStep",
 			Description = ::UPD.getDescription({

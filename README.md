@@ -274,6 +274,20 @@ Sword Mastery's **Passing Step** is unlocked by a successful sword attack agains
 damage type (Reforged: a cutting attack). Fencing swords, a Swordstaff's Prong used up close and the Ancient Sword's
 Stab now work too. **Lunge** opens it after landing its strike.
 
+### Tempo: Strike First
+
+While **Riposte** is active, an adjacent enemy who attacks you in melee may be struck first:
+
+**Chance = your Initiative + 10 − the attacker's Initiative**, from 0% up to **95%**.
+
+The numbers are the current Initiative of both sides, as shown in battle (after armor weight, Fatigue and Tempo stacks).
+On a success your counter-attack lands before their attack. If it kills them, their attack never happens. If not, they
+still attack, and a miss gives no second counter-attack. Rolled once per attack, against its main target. Enemies
+with Tempo and Riposte use it too.
+
+Rarely works for slow, heavily armored brothers; an Initiative build (light armor, Skirmisher, Tempo stacks) makes it
+reliable against all but the fastest enemies.
+
 ---
 
 ## Reach masteries
@@ -372,6 +386,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.5.0** – Tempo: Strike First
+- Tempo: while Riposte is active, you may strike first when an adjacent enemy attacks you in melee (your Initiative + 10 − theirs, up to 95%). If your counter-attack kills them, their attack never lands
 
 **0.4.32** – Crushed and Recover
 - Crushed is removed when the character uses Recover, like Winded

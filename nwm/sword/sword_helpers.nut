@@ -16,6 +16,12 @@
 //    - Unlocked by a successful sword attack against an ADJACENT enemy; no damage type requirement any more
 //      (Reforged: a cutting attack). Lunge works: it strikes after landing next to its target.
 //    - The landing of a dash that just unlocked it (Lunge) no longer closes it again.
+//  Tempo rider - Strike First:
+//    - While Riposte is active, an adjacent enemy's melee attack on its own turn rolls first:
+//      chance = own Initiative + 10 - attacker's Initiative, 0% to 95% (current Initiative, as on the character sheet).
+//    - On success the riposting character makes its free attack before the enemy attack starts. If that kills the
+//      attacker, the attack never happens. Otherwise it goes on, and missing does not give a second counter-attack.
+//    - Rolled once per skill use, against the attack's main target. Works for everyone with Tempo (enemies too).
 // =====================================================================================================
 
 ::NWM.Sword <- {
@@ -23,6 +29,56 @@
 	FencingHitChance = 10,			// Sword Thrust and Lunge, player characters only
 	FencingFatigueMult = 0.8,		// Sword Thrust, Lunge and Riposte of fencing swords
 	FencingSkills = ["actives.rf_sword_thrust", "actives.lunge", "actives.riposte"],
+	StrikeFirstBonus = 10,			// Tempo rider: added to the riposting character's Initiative
+	StrikeFirstMaxChance = 95,
+
+	function getStrikeFirstChance( _defender, _attacker )
+	{
+		return ::Math.max(0, ::Math.min(this.StrikeFirstMaxChance, _defender.getInitiative() + this.StrikeFirstBonus - _attacker.getInitiative()));
+	}
+
+	// Called at the start of _skill.use(), before the attacker pays for it. Returns true when the defender struck first.
+	function tryStrikeFirst( _skill, _targetTile, _forFree )
+	{
+		if (_targetTile == null || ::MSU.isNull(_skill.getContainer()) || !_skill.isAttack() || _skill.isRanged() || !_skill.isTargeted() || _skill.isIgnoringRiposte() || !_targetTile.IsOccupiedByActor)
+			return false;
+
+		local user = _skill.getContainer().getActor();
+		local target = _targetTile.getEntity();
+		if (::MSU.isNull(user) || ::MSU.isNull(target) || !user.isAlive() || !target.isAlive() || !user.isPlacedOnMap() || !target.isPlacedOnMap())
+			return false;
+		if (!::Tactical.TurnSequenceBar.isActiveEntity(user) || user.isAlliedWith(target) || user.getTile().getDistanceTo(_targetTile) != 1)
+			return false;
+
+		local props = target.getCurrentProperties();
+		if (!props.IsRiposting || props.IsStunned)
+			return false;
+		local tempo = target.getSkills().getSkillByID("perk.rf_tempo");
+		if (tempo == null || !tempo.isEnabled())
+			return false;
+		local counter = target.getSkills().getAttackOfOpportunity();
+		if (counter == null)
+			return false;
+
+		// The attacker's own use() counts this skill use (unless it is free); the normal Riposte after a miss checks
+		// against that number, so setting it here allows only one counter-attack per enemy attack.
+		local skillCounter = _forFree ? ::Const.SkillCounter : ::Const.SkillCounter + 1;
+		if (target.m.RiposteSkillCounter == skillCounter)
+			return false;
+
+		local chance = this.getStrikeFirstChance(target, user);
+		if (chance <= 0)
+			return false;
+		local roll = ::Math.rand(1, 100);
+		if (roll > chance)
+			return false;
+
+		target.m.RiposteSkillCounter = skillCounter;
+		if (!target.isHiddenToPlayer())
+			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " strikes first (Chance: " + chance + ", Rolled: " + roll + ")");
+		counter.useForFree(user.getTile());
+		return true;
+	}
 
 	function isFencingWeapon( _item )
 	{
