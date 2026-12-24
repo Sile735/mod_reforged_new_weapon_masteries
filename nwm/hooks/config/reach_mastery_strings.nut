@@ -1,6 +1,6 @@
 // Descriptions of the masteries that are Reforged's except for the reach weapon changes: Polearm, Axe, Spear and Flail.
 // Reforged's text without the "no penalty against adjacent targets" line (nwm/hooks/skills/reach_weapon_penalty.nut),
-// plus the per-class 2-tile AP discount (nwm/reach_mastery.nut; not for flails).
+// plus the per-class 2-tile AP discount (nwm/reach_mastery.nut).
 // Cleaver, Hammer and Mace Mastery have their own strings files.
 local discount = function( _class )
 {
@@ -87,7 +87,8 @@ local getDescriptions = function()
 						"[$ $|Skill+lash_skill] and [$ $|Skill+hail_skill] ignore the defense bonus granted by shields but not by [$ $|Skill+shieldwall_effect].",
 						"Gain the [$ $|Perk+perk_rf_from_all_sides] perk.",
 						"[$ $|Skill+pound] ignores an additional " + ::MSU.Text.colorPositive("+10%") + " of armor on head hits.",
-						"[$ $|Skill+thresh] gains " + ::MSU.Text.colorPositive("+5%") + " chance to hit."
+						"[$ $|Skill+thresh] gains " + ::MSU.Text.colorPositive("+5%") + " chance to hit.",
+						discount("Flail")
 					]
 				}]
 			})

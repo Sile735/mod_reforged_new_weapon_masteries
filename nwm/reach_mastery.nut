@@ -6,8 +6,9 @@
 // Polehammer, Mace Mastery for the Polemace, and so on.
 // No double dipping: a weapon of several classes (e.g. the Halberd: Polearm / Axe / Hammer) gets the discount once,
 // from the first matching mastery in the list below, however many of them the character has.
-// Flail and Sword Mastery are not in the list: the poleflails' 2-tile skills already cost 5 AP, and the 2-tile sword
-// weapons (Swordstaff) are spears too.
+// Flail Mastery is in the list for the censers (Censer of the Diviner: Strike and Castigate reach 2 tiles at 6 AP);
+// the poleflails' 2-tile skills already cost 5 AP, so they are unaffected. Sword Mastery is not in the list: the 2-tile
+// sword weapons (Swordstaff) are spears too.
 // =====================================================================================================
 
 ::NWM.ReachMastery <- {
@@ -21,7 +22,8 @@
 		{ ID = "perk.mastery.cleaver", Script = "scripts/skills/perks/perk_mastery_cleaver", WeaponType = ::Const.Items.WeaponType.Cleaver },
 		{ ID = "perk.mastery.hammer", Script = "scripts/skills/perks/perk_mastery_hammer", WeaponType = ::Const.Items.WeaponType.Hammer },
 		{ ID = "perk.mastery.mace", Script = "scripts/skills/perks/perk_mastery_mace", WeaponType = ::Const.Items.WeaponType.Mace },
-		{ ID = "perk.mastery.spear", Script = "scripts/skills/perks/perk_mastery_spear", WeaponType = ::Const.Items.WeaponType.Spear }
+		{ ID = "perk.mastery.spear", Script = "scripts/skills/perks/perk_mastery_spear", WeaponType = ::Const.Items.WeaponType.Spear },
+		{ ID = "perk.mastery.flail", Script = "scripts/skills/perks/perk_mastery_flail", WeaponType = ::Const.Items.WeaponType.Flail }
 	],
 
 	// The discount's line in each mastery's description. _class: "Polearm", "Axe", ...
