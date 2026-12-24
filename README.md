@@ -303,6 +303,7 @@ Now each mastery does this for its own reach weapons only:
 | **Hammer Mastery** | Polehammer, Halberd (Demolish Armor costs **5**) |
 | **Mace Mastery** | Polemace |
 | **Spear Mastery** | Spetum, Warfork, Swordstaff |
+| **Flail Mastery** | Censer of the Diviner (Strike and Castigate cost **5**) |
 
 **No double dipping:** a weapon of several classes (the Halberd is a Polearm, Axe and Hammer) gets the discount
 only once, however many of its masteries the character has.
@@ -386,6 +387,9 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.5.2** – Flail Mastery: the reach discount
+- Flail Mastery now lowers 2-tile flail skills that cost 6 AP to 5 AP, like the other reach masteries: the Censer of the Diviner's Strike and Castigate. No double dipping, as for the others
 
 **0.5.1** – Strike First in the combat log
 - With Compact Combat Log (0.7.5 or later), "strikes first" is part of the counter-attack's line; hover it for the chance and roll. Without it, the log line stays as before
