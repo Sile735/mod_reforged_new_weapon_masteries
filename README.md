@@ -130,7 +130,7 @@ Sleeping, Netted, Webbed and Rooted; Staggered, Rattled, Disarmed and Distracted
 
 The dash of **Swift Stab** and of the fencing swords' **Lunge** counts as movement for Ghostlike: dash next to a
 surrounded enemy and the strike already gets Ghostlike's +25% damage and +20% armor ignore. Weapons above Reach 4
-(the Épée, the Estoc) still don't get Ghostlike's damage bonus, as in Reforged.
+(the Rapier, the Estoc) still don't get Ghostlike's damage bonus, as in Reforged.
 
 ### How each dagger plays (9 AP, Dagger Mastery + Swift Stabs)
 
@@ -232,24 +232,20 @@ unlike the spear's own throw. No enemy gets Heavy Hand.
 
 ## Fencing swords
 
-Two fencing swords get new names:
+The fencing swords are the one-handed **Rapier** and the two-handed **Estoc**, plus their named versions. The base
+game's one-handed Fencing Sword is renamed the **Rapier**. Since Reforged 0.10.0 the Estoc is Reforged's two-handed
+fencing sword, with Sword Thrust, Skewer and Riposte.
 
-| Weapon | Was | Now |
-|---|---|---|
-| Reforged's two-handed fencing sword | Estoc | **Épée** |
-| One-handed fencing sword | Fencing Sword | **Rapier** |
-
-"Estoc" now only names the base game's two-handed dagger.
-
-The **Rapier** (and the Named Rapier) has **Reach 5**, up from 4, the same as the Épée.
+The **Rapier** (and the Named Rapier) has **Reach 5**, up from 4, the same as the Estoc.
 
 ### Fencing sword attacks
 
-Fencing swords hit as surely as they cut deep. On the Rapier, the Épée and their named versions:
+Fencing swords hit as surely as they cut deep. On every fencing sword, for everyone who wields one:
 
 | | Reforged | Now |
 |---|---|---|
-| **Sword Thrust**, **Lunge** chance to hit | −20% | **+10%** |
+| **Sword Thrust** chance to hit | 0% | **+10%** |
+| **Lunge** chance to hit | −10% | **+10%** |
 | **Sword Thrust**, **Lunge**, **Riposte** Fatigue | – | **20% less** |
 
 Enemies with fencing swords attack at +0%, as before.
@@ -259,12 +255,14 @@ Enemies with fencing swords attack at +0%, as before.
 Fencer is no longer a perk you roll or pick. It sits in the **Sword** group at **tier 7**, next to En Garde, and is
 always greyed out. **Sword Mastery** grants it while you hold a fencing sword, and the tree lights it up.
 
-| | Fencer now |
-|---|---|
-| One-handed fencing sword | Sword Thrust, Riposte and Lunge cost **1 AP less** |
-| Two-handed fencing sword | Lunge reaches **1 tile further** |
+It does what Reforged's Fencer does, added to the swords' own bonuses above without counting anything twice:
 
-Its old Fatigue and hit chance bonuses are now part of the swords (above), and Passing Step no longer needs it.
+| | Fencer |
+|---|---|
+| **Perforate** | You gain the Perforate skill |
+| Fatigue | **Skewer**, **Perforate** and the sword's other skills build up **20% less** Fatigue, like Sword Thrust, Lunge and Riposte |
+| Chance to hit | **Skewer** gains **+10%**, like Sword Thrust and Lunge |
+
 The Fencer special perk group is gone. Brothers who picked Fencer in an older save get the perk point back once.
 The Old Swordmaster keeps their own Fencer.
 
@@ -387,6 +385,11 @@ Safe to add to or remove from an existing savegame.
 ---
 
 ## Changelog
+
+**0.5.3** – Reforged 0.10.0: Estoc and Fencer
+- For Reforged 0.10.0, which replaced its own two-handed fencing sword with the base game's Estoc: the Épée name is gone, the two-handed fencing sword is the Estoc
+- Fencer (still granted by Sword Mastery while holding a fencing sword) now does what Reforged's Fencer does: gain Perforate; Skewer, Perforate and the sword's other skills build up 20% less Fatigue; Skewer gains +10% chance to hit. Nothing counts twice with the swords' own bonuses on Sword Thrust, Lunge and Riposte
+- Fencer no longer lowers AP costs with the Rapier or gives Lunge 1 more tile
 
 **0.5.2** – Flail Mastery: the reach discount
 - Flail Mastery now lowers 2-tile flail skills that cost 6 AP to 5 AP, like the other reach masteries: the Censer of the Diviner's Strike and Castigate. No double dipping, as for the others

@@ -1,12 +1,14 @@
 // =====================================================================================================
 // Sword rework - fencing swords, Fencer and Passing Step
 // =====================================================================================================
-//  Fencing swords (Rapier, Epee and their named versions, i.e. every RF_Fencing weapon):
-//    - Sword Thrust and Lunge: +10% chance to hit for player characters (Reforged: -20%). Enemies stay at +0%,
+//  Fencing swords (Rapier, Estoc and their named versions, i.e. every RF_Fencing weapon):
+//    - Sword Thrust and Lunge: +10% chance to hit for player characters (Reforged: 0% / -10%). Enemies stay at +0%,
 //      as in Reforged, whose hit modifier on these two skills only ever applied to player characters.
 //    - Sword Thrust, Lunge and Riposte build up 20% less Fatigue (was Fencer's; now every wielder).
 //  Fencer:
-//    - Keeps only: one-handed fencing sword -1 AP on its skills; two-handed fencing sword +1 Lunge range.
+//    - Reforged's Fencer (Perforate, 20% less Fatigue, +10% to hit with Lunge and Skewer), combined with the
+//      fencing swords' own bonuses above without stacking: the other skills (Skewer, Perforate) get 20% less
+//      Fatigue and Skewer gets +10% (nwm/sword/hooks/skills/perk_rf_fencer.nut). No AP or Lunge range riders.
 //    - Its special perk group is gone. Fencer sits in the Sword group at tier 7 (next to En Garde), always locked:
 //      it cannot be picked. Sword Mastery grants it while a fencing sword is wielded, and the tree then shows it
 //      as owned. A granted Fencer is not saved and cannot be refunded.
@@ -28,7 +30,8 @@
 	// ---- Numbers (all tunable here)
 	FencingHitChance = 10,			// Sword Thrust and Lunge, player characters only
 	FencingFatigueMult = 0.8,		// Sword Thrust, Lunge and Riposte of fencing swords
-	FencingSkills = ["actives.rf_sword_thrust", "actives.lunge", "actives.riposte"],
+	FencingSkills = ["actives.rf_sword_thrust", "actives.lunge", "actives.riposte"],	// get FencingFatigueMult from the sword
+	FencerHitSkills = ["actives.skewer"],		// Fencer's +10% chance to hit (Reforged: Lunge and Skewer; Lunge has it from the sword)
 	StrikeFirstBonus = 10,			// Tempo rider: added to the riposting character's Initiative
 	StrikeFirstMaxChance = 95,
 
