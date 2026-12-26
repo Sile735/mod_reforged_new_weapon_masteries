@@ -38,13 +38,21 @@ local getDescriptions = function()
 			Description = ::UPD.getDescription({
 				Fluff = "Master the art of fighting with a nimble sword.",
 				Requirement = "Fencing Sword",
-				Effects = [{
-					Type = ::UPD.EffectType.Passive,
-					Description = [
-						"When using a one-handed fencing sword, the [Action Point|Concept.ActionPoints] costs of [$ $|Skill+rf_sword_thrust_skill], [$ $|Skill+riposte] and [$ $|Skill+lunge_skill] are reduced by " + ::MSU.Text.colorPositive(1) + ".",
-						"When using a two-handed fencing sword, the range of [$ $|Skill+lunge_skill] is increased by " + ::MSU.Text.colorPositive(1) + " tile."
-					]
-				}],
+				Effects = [
+					{
+						Type = ::UPD.EffectType.Passive,
+						Description = [
+							"[$ $|Skill+skewer_skill], [$ $|Skill+perforate_skill] and the fencing sword\'s other skills build up " + ::MSU.Text.colorPositive("20%") + " less [Fatigue|Concept.Fatigue], like its [$ $|Skill+rf_sword_thrust_skill], [$ $|Skill+lunge_skill] and [$ $|Skill+riposte].",
+							"[$ $|Skill+skewer_skill] gains " + ::MSU.Text.colorPositive("+10%") + " chance to hit, like [$ $|Skill+rf_sword_thrust_skill] and [$ $|Skill+lunge_skill]."
+						]
+					},
+					{
+						Type = ::UPD.EffectType.Active,
+						Description = [
+							"Gain the [$ $|Skill+perforate_skill] skill."
+						]
+					}
+				],
 				Footer = ::MSU.Text.colorNegative("Cannot be picked. Granted by Sword Mastery while wielding a fencing sword.")
 			})
 		},

@@ -1,11 +1,26 @@
-// Fencer keeps only its weapon-specific riders; its 20% less Fatigue and +10% chance to hit moved onto the fencing
-// swords themselves (nwm/sword/hooks/skills/fencing_skills.nut), and Passing Step no longer needs it.
-//  - one-handed fencing sword: its skills cost 1 AP less
-//  - two-handed fencing sword: Lunge reaches 1 tile further
+// Fencer is Reforged's Fencer (0.10.0), still granted by Sword Mastery while a fencing sword is wielded (below).
+// The fencing swords themselves already give Sword Thrust, Lunge and Riposte 20% less Fatigue and Sword Thrust and
+// Lunge +10% chance to hit, for every wielder (nwm/sword/hooks/skills/fencing_skills.nut). Fencer adds Reforged's
+// bonuses on top of that without stacking them:
+//  - 20% less Fatigue on the fencing sword's other skills (Skewer, Perforate ...)
+//  - +10% chance to hit with Skewer (player characters, as in Reforged)
+//  - Perforate and Passing Step: Reforged's own code, unchanged
+// No more AP reduction for one-handed fencing swords or extra Lunge range for two-handed ones (NWM before 0.5.3).
 ::NWM.HooksMod.hook("scripts/skills/perks/perk_rf_fencer", function(q) {
-	q.onUpdate = @() { function onUpdate( _properties )
+	// One Perforate per weapon: Sword Mastery can grant Fencer while the weapon is being equipped, so both Fencer's
+	// onAdded and the equip event may get here for the same weapon
+	q.onEquip = @(__original) { function onEquip( _item )
 	{
-	}}.onUpdate;
+		if (_item.isItemType(::Const.Items.ItemType.Weapon))
+		{
+			foreach (s in _item.getSkills())
+			{
+				if (s.getID() == "actives.perforate")
+					return;
+			}
+		}
+		__original(_item);
+	}}.onEquip;
 
 	q.onAfterUpdate = @() { function onAfterUpdate( _properties )
 	{
@@ -15,20 +30,21 @@
 		local weapon = this.getContainer().getActor().getMainhandItem();
 		foreach (skill in weapon.getSkills())
 		{
-			if (weapon.isItemType(::Const.Items.ItemType.OneHanded))
-			{
-				skill.m.ActionPointCost -= 1;
-			}
-			else if (skill.getID() == "actives.lunge")
-			{
-				skill.m.MaxRange += 1;
-				skill.m.Description = "A swift lunge towards a target up to 3 tiles away, followed by a precise thrusting attack to catch them unprepared. The faster you are, the more damage you do.";
-			}
+			if (::NWM.Sword.FencingSkills.find(skill.getID()) == null)
+				skill.m.FatigueCostMult *= this.m.FatigueMult;
 		}
 	}}.onAfterUpdate;
 
 	q.onAnySkillUsed = @() { function onAnySkillUsed( _skill, _targetEntity, _properties )
 	{
+		if (!this.getContainer().getActor().isPlayerControlled() || !this.isEnabled())
+			return;
+
+		if (::NWM.Sword.FencerHitSkills.find(_skill.getID()) != null)
+		{
+			_properties.MeleeSkill += this.m.Bonus;
+			_skill.m.HitChanceBonus += this.m.Bonus;
+		}
 	}}.onAnySkillUsed;
 });
 
